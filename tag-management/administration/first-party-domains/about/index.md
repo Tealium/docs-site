@@ -33,7 +33,7 @@ When you configure first-party domains for the `tags.tiqcdn.com` subdomain, Teal
 
 For the `collect.tealiumiq.com` subdomain, Tealium provides A records that must be added to your DNS configuration. An A record maps a subdomain name to the IP address for the domain. Two IP addresses for A records are provided for each subdomain configured for first-party domains. These two A records are used for load balancing of DNS servers.
 
-You will need an SSL/TLS certificate for your first-party domain to ensure that the traffic between the user's browser and your website is encrypted. You can choose to have Tealium manage your certificates or you can manage your own certificates. A CAA record, which is a DNS record that specifies which certificate authorities (CAs) are allowed to issue certificates for your domain, is required in your DNS configuration to allow Tealium to manage your certificates.
+You will need an SSL/TLS certificate for your first-party domain to ensure that the traffic between the user's browser and your website is encrypted. You can choose to have Tealium manage your certificates or you can manage your own certificates. A Certificate Authority Authorization (CAA) record is a DNS record that specifies which certificate authorities (CAs) are allowed to issue certificates for your domain. CAA records are optional. If your DNS configuration includes CAA records, they must authorize Amazon for Tealium to manage your certificates.
 
 For more information about updating your DNS configuration, see [Update endpoint configurations]().
 
@@ -53,7 +53,7 @@ You must have access to edit your DNS entries or have access to receive email me
 
 Tealium provisions and automatically renews domain certificates using Amazon Web Services (AWS). This option meets standard security and compliance requirements and reduces operational overhead.
 
-To allow Tealium to generate your certificates, your DNS configuration must include Certificate Authority Authorization (CAA) records for at least one of the following:
+If your domain has no CAA records, you don't need to add one. If your DNS configuration includes CAA records, add a CAA record that authorizes at least one of the following:
 
 * `amazon.com`
 * `amazontrust.com`
@@ -91,7 +91,7 @@ The certificate files must meet the following requirements:
 
 For more information about certificate requirements, see [AWS: Prerequisites for importing certificates](https://docs.aws.amazon.com/acm/latest/userguide/import-certificate-prerequisites.html).
 
-Ensure that you set the appropriate CAA records in DNS to allow your chosen certificate authority (CA) to issue certificates for your domain.
+If your DNS configuration includes CAA records, ensure that they allow your chosen certificate authority (CA) to issue certificates for your domain.
 
 #### Renew self-managed certificates
 

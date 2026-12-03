@@ -12,7 +12,7 @@ The Context API module (formerly Moments API) provides integration with the [Tea
 Add the `prism-context-api` dependency to your `build.gradle` file:
 
 ```kotlin
-implementation(platform("com.tealium.prism:prism-bom:0.7.0"))
+implementation(platform("com.tealium.prism:prism-bom:0.8.0"))
 implementation("com.tealium.prism:prism-context-api")
 ```
 

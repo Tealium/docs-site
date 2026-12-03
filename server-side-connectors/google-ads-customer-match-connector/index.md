@@ -68,7 +68,7 @@ If an action uses a **Customer ID Override**, create a product link for each cus
 Use this option to create the product link in Google Ads without using the Google OAuth flow in Tealium.
 
 1. Sign in to Google Ads.
-1. Go to **Tools > Data manager**.
+1. Go to **Tools > Data manager > Connected products**.
 1. Click **+ Connect product**.
 1. Select Tealium from the available products.
 1. If prompted, select **Audiences** as the use case.

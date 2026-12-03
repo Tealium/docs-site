@@ -59,7 +59,7 @@ By default, the following variables are added only to lifecycle events. To add t
 Add the `prism-lifecycle` dependency to your `build.gradle` file:
 
 ```kotlin
-implementation(platform("com.tealium.prism:prism-bom:0.7.0"))
+implementation(platform("com.tealium.prism:prism-bom:0.8.0"))
 implementation("com.tealium.prism:prism-lifecycle")
 ```
 

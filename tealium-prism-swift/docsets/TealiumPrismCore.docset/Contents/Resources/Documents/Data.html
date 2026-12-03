@@ -806,7 +806,13 @@
                     <a href="TealiumPrismCore/Enums/CommandError.html" class="db link pr2 pv2 text-color-primary hover-primary-color">CommandError</a>
                   </li>
                   <li class="nav-group-task relative w-100 hover-accent-color-light fw3 f5 ind2">
+                    <a href="TealiumPrismCore/Enums/ComparableUtils.html" class="db link pr2 pv2 text-color-primary hover-primary-color">ComparableUtils</a>
+                  </li>
+                  <li class="nav-group-task relative w-100 hover-accent-color-light fw3 f5 ind2">
                     <a href="TealiumPrismCore/Enums/ConversionError.html" class="db link pr2 pv2 text-color-primary hover-primary-color">ConversionError</a>
+                  </li>
+                  <li class="nav-group-task relative w-100 hover-accent-color-light fw3 f5 ind2">
+                    <a href="TealiumPrismCore/Enums/ExtractionError.html" class="db link pr2 pv2 text-color-primary hover-primary-color">ExtractionError</a>
                   </li>
                   <li class="nav-group-task relative w-100 hover-accent-color-light fw3 f5 ind2">
                     <a href="TealiumPrismCore/Enums/LenientConverters.html" class="db link pr2 pv2 text-color-primary hover-primary-color">LenientConverters</a>
@@ -1265,6 +1271,14 @@ components required to create a new instance of type <code>Convertible</code>.</
 <p>Stored data requires an <code><a href="TealiumPrismCore/Enums/Expiry.html">Expiry</a></code> to be provided when storing, and expired data will not be
  included in any retrieval operations; that is, expired data won&rsquo;t be returned by <code>get</code> or <code>getAll</code>
  but it will also not be included in any aggregate methods such as <code>keys</code> or <code>count</code>.</p>
+<div class="aside aside-warning">
+    <p class="aside-title">Warning</p>
+    This protocol is not thread-safe. Its methods, and the <code><a href="TealiumPrismCore/Protocols/DataStoreEditor.html">DataStoreEditor</a></code> returned by <code>edit()</code>, must be
+called from the Tealium queue, which is where a module&rsquo;s methods are called, so a module can use its <code>DataStore</code>
+directly from them. <code>onDataUpdated</code> and <code>onDataRemoved</code> notify their subscribers synchronously, on the queue that
+made the change.
+
+</div>
 
                         <a href="TealiumPrismCore/Protocols/DataStore.html" class="slightly-smaller">See more</a>
                       </div>
@@ -1321,6 +1335,14 @@ components required to create a new instance of type <code>Convertible</code>.</
                       <div class="pointer"></div>
                       <div class="abstract">
                         <p>Enables editing multiple entries in the module storage in a transactional way.</p>
+
+<p>Storing a value whose <code><a href="TealiumPrismCore/Enums/Expiry.html">Expiry</a></code> has already passed removes any existing value at that key and stores nothing.</p>
+<div class="aside aside-warning">
+    <p class="aside-title">Warning</p>
+    Like the <code><a href="TealiumPrismCore/Protocols/DataStore.html">DataStore</a></code> that created it, a <code>DataStoreEditor</code> is not thread-safe and must only be used from the
+Tealium queue.
+
+</div>
 
                         <a href="TealiumPrismCore/Protocols/DataStoreEditor.html" class="slightly-smaller">See more</a>
                       </div>
@@ -1664,6 +1686,7 @@ produces a fresh <code><a href="TealiumPrismCore/Enums/Expiry.html">Expiry</a></
                           <p class="aside-title">Swift</p>
                           <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">struct</span> <span class="kt">JSONPath</span><span class="o">&lt;</span><span class="kt">Root</span><span class="o">&gt;</span> <span class="k">where</span> <span class="kt">Root</span> <span class="p">:</span> <span class="kt"><a href="Data.html#/s:16TealiumPrismCore8PathRootP">PathRoot</a></span></code></pre>
 <pre class="highlight swift"><code><span class="kd">extension</span> <span class="kt">JSONPath</span><span class="p">:</span> <span class="kt">Equatable</span></code></pre>
+<pre class="highlight swift"><code><span class="kd">extension</span> <span class="kt">JSONPath</span><span class="p">:</span> <span class="kt"><a href="TealiumPrismCore/Protocols/JSONObjectPathConvertible.html">JSONObjectPathConvertible</a></span> <span class="k">where</span> <span class="kt">Root</span> <span class="o">==</span> <span class="kt"><a href="Data.html#/s:16TealiumPrismCore10ObjectRootO">ObjectRoot</a></span></code></pre>
 
                         </div>
                       </div>
@@ -2080,7 +2103,7 @@ let dictionary = try! decoder.decode([String: AnyCodable].self, from: json)</p>
         </div>
         <div class="mv30 nested-links overflow-hidden dn-p">
         <section id="footer">
-          <p>&copy; 2026 <a class="link" href="https://www.tealium.com" target="_blank" rel="external noopener">Tealium</a>. All rights reserved. (Last updated: 2026-10-16)</p>
+          <p>&copy; 2026 <a class="link" href="https://www.tealium.com" target="_blank" rel="external noopener">Tealium</a>. All rights reserved. (Last updated: 2026-11-23)</p>
           <p>Generated by <a class="link" href="https://github.com/realm/jazzy" target="_blank" rel="external noopener">jazzy ♪♫ v0.15.4</a>, a <a class="link" href="https://realm.io" target="_blank" rel="external noopener">Realm</a> project.</p>
         </section>
         </div>

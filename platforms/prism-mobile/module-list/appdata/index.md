@@ -14,7 +14,7 @@ The AppData module is a collector that automatically enriches tracking data with
 The AppData module is included in `prism-core`. Add it to your `build.gradle` file:
 
 ```kotlin
-implementation(platform("com.tealium.prism:prism-bom:0.7.0"))
+implementation(platform("com.tealium.prism:prism-bom:0.8.0"))
 implementation("com.tealium.prism:prism-core")
 ```
 

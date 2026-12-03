@@ -57,6 +57,7 @@ Behavior:
 
 * Blocks dispatches until queue size reaches the configured batch size.
 * Uses `Dispatcher.dispatchLimit` as batch size if the configured value exceeds it.
+* Sends at most 50 events per batch to a dispatcher, even when `Dispatcher.dispatchLimit` is higher.
 * Uses batch size of 1 if the configured value is negative or zero.
 * Always flushable during flush operations.
 

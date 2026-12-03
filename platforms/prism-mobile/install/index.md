@@ -55,7 +55,7 @@ To install the Tealium Prism Kotlin library with Maven:
 1. In your project module's `build.gradle` file, add the following dependencies. You only need to specify the version number for the `platform()` entry:
 
     ```kotlin
-    implementation(platform("com.tealium.prism:prism-bom:0.7.0"))
+    implementation(platform("com.tealium.prism:prism-bom:0.8.0"))
     implementation("com.tealium.prism:prism-core")
     implementation("com.tealium.prism:prism-lifecycle")
     implementation("com.tealium.prism:prism-context-api")

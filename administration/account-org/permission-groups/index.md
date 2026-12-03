@@ -12,7 +12,7 @@ A permission group consists of the following components:
 * A list of product features and permissions for those product features, which includes publishing rights for client-side profiles.
 * Publishing rights for server-side profiles.
 
-Permission groups can be granted the following feature permissions:
+You can assign the following feature permissions to a permission group:
 
 * **No Access**: The permission group does not have access to the feature and it will not appear in their navigation.
 * **View**: The permission group can view the feature and data it contains, but they cannot edit it.
@@ -65,7 +65,7 @@ Carefully consider when you set a user to **No Access** for a feature or product
 
 #### Tealium Insights permissions
 
-Insights user roles are managed through the **Analyze > Insights > QuickSight Users** page. However, Insights users must also be a member of a permission group with view access to the Insights feature.
+To assign or change Insights user roles, [contact support](https://docs.tealium.com/support/). Insights users must also be a member of a permission group with view access to the Insights feature.
 
 For more information, see [About Tealium Insights](https://docs.tealium.com/about-data-insights/#author-and-reader-roles).
 
@@ -78,7 +78,7 @@ Permission groups also manage publishing permissions on the client-side and serv
 
 Permission groups have publishing rights on the profiles to which you give them access.
 
-Remember, a permission group can also be granted publishing rights for server-side profiles. Users who are members of a permission group with server-side publishing rights have full access to all server-side products and features.
+You can also grant a permission group publishing rights for server-side profiles. Users who are members of a permission group with server-side publishing rights have full access to all server-side products and features.
 
 <!-- #### Publishing changes to features in multiple products
 
@@ -127,7 +127,7 @@ To create a permission group, set the access level for each product feature, and
     * **Blank Group** - Start a permission group without any existing settings.
     * **Duplicate an Existing Group** - Start a new permission group with the same permissions, profiles, and users of the permission group that you select.
 1. Click **Next**. The **Set Account Permissions** slideout appears.
-1. If you want to give the group permission to publish profile changes, under **Server-Side** select **Publish.** Remember that server-side publishing rights include full access to all server-side products and features.
+1. If you want to give the group permission to publish profile changes, under **Server-Side** select **Publish**. Server-side publishing rights include full access to all server-side products and features.
 1. Select the products you want the permission group to access.
 1. Click **Next**. The **Feature Permissions** slideout appears.
 1. Under **Feature Permissions**, select the access level for each product feature.
@@ -156,7 +156,7 @@ To edit a permission group:
 
 ### Manage user permission groups
 
-To manage permission group membership from a user’s profile:
+To manage permission group membership from a user's profile:
 
 1. From the admin menu, click **Manage Permissions**. The **Manage Permissions** screen appears.
 1. Click the **User** tab.

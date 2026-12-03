@@ -61,7 +61,7 @@ iOS apps can enable attributes to track memory usage. These memory attributes ar
 The DeviceData module is included in `prism-core`. Add it to your `build.gradle` file:
 
 ```kotlin
-implementation(platform("com.tealium.prism:prism-bom:0.7.0"))
+implementation(platform("com.tealium.prism:prism-bom:0.8.0"))
 implementation("com.tealium.prism:prism-core")
 ```
 

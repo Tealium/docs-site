@@ -133,7 +133,7 @@ Use the following controls to filter recommendations:
 * **Similarity Score**: Select one or more similarity levels to filter recommendations based on their similarity to existing audiences. Options include **Completely Unique**, **Mid-match**, and **Almost Identical**.
 * **Audience Size**: Enter a minimum audience size, a maximum audience size, or both, then click **Apply**.
 
-A warning icon appears on the tab if profile changes have been published since the last refresh. This indicates that the recommendations may not reflect the current profile.
+A warning icon appears on the tab if profile changes have been published since the last refresh. This warning indicates that the recommendations may not reflect the current profile.
 
 ![](https://docs.tealium.com/images/server-side/audiences/ai-recommendations-tab.png)
 
@@ -142,9 +142,9 @@ A warning icon appears on the tab if profile changes have been published since t
 To create an audience from a recommendation:
 
 1. On the **AI Recommendations** tab, find the recommendation you want to use.
-1. Click **Create Audience**.
+1. Click **Review & Create**.
 1. In the **New Audience** slideout, review the prefilled conditions and modify them as needed.
-1. Click **Done**.
+1. Click **Create Audience**.
 1. Save and publish your changes to activate the audience.
 
 The new audience appears on the **Audiences** tab with the **AI Recommended** label. The recommendation is removed from the **AI Recommendations** tab.

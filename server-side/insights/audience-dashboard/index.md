@@ -15,7 +15,7 @@ The audience dashboard provides prebuilt visuals for monitoring audience sizes o
 
 The audience dashboard requires the Audience Dashboard feature to be enabled on your profile. To enable this feature, contact your Tealium Account Manager.
 
-The audience dashboard is not available in the `ap-southeast-1` (Hong Kong) region.
+The audience dashboard is not available for accounts provisioned in the `ap-east-1` (Hong Kong) region.
 
 ## Generate the dashboard
 

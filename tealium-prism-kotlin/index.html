@@ -116,6 +116,7 @@ var utag_data = {
           <p class="paragraph">Android: 23.0+</p>
         </li>
       </ul>
+      <p class="paragraph">Apps with a <code class="lang-kotlin">minSdk</code> below 26 that use JavaScript transformations also need core library desugaring (see JavaScript transformations below).</p>
       <h2 class="">Installation</h2>
       <h3 class="">Maven/Gradle</h3>
       <p class="paragraph">tealium-prism is currently available via our Maven repository. To install:</p>
@@ -127,11 +128,24 @@ var utag_data = {
         </span></div>
       <p class="paragraph">Then add your required tealium-prism dependencies</p>
       <div class="sample-container">
-        <pre><code class="block lang-kotlin" theme="idea">implementation(platform(&quot;com.tealium.prism:prism-bom:0.7.0&quot;))<br>implementation(&quot;com.tealium.prism:prism-core&quot;)<br>implementation(&quot;com.tealium.prism:prism-lifecycle&quot;)<br>implementation(&quot;com.tealium.prism:prism-context-api&quot;) </code></pre>
+        <pre><code class="block lang-kotlin" theme="idea">implementation(platform(&quot;com.tealium.prism:prism-bom:0.8.0&quot;))<br>implementation(&quot;com.tealium.prism:prism-core&quot;)<br>implementation(&quot;com.tealium.prism:prism-lifecycle&quot;)<br>implementation(&quot;com.tealium.prism:prism-context-api&quot;) </code></pre>
 <span class="top-right-position"><span class="copy-icon"></span>
           <div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div>
         </span></div>
       <p class="paragraph">And re-sync your Gradle projects</p>
+      <h3 class="">JavaScript transformations</h3>
+      <p class="paragraph">To run JavaScript transformations, add the Rhino module next to the dependencies above:</p>
+      <div class="sample-container">
+        <pre><code class="block lang-kotlin" theme="idea">implementation(&quot;com.tealium.prism:prism-js-transformer-rhino&quot;)</code></pre>
+<span class="top-right-position"><span class="copy-icon"></span>
+          <div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div>
+        </span></div>
+      <p class="paragraph">If your app's <code class="lang-kotlin">minSdk</code> is below 26, also enable core library desugaring in your app module's <code class="lang-kotlin">build.gradle.kts</code>, using <code class="lang-kotlin">desugar_jdk_libs</code> 2.1.5 or later. Without it, Tealium fails to initialize on Android 6.0 to 7.1 (API 23 to 25), even if no JavaScript transformation is configured, because the Rhino module registers itself automatically:</p>
+      <div class="sample-container">
+        <pre><code class="block lang-kotlin" theme="idea">android {<br>    compileOptions { isCoreLibraryDesugaringEnabled = true }<br>}<br>dependencies {<br>    coreLibraryDesugaring(&quot;com.android.tools:desugar_jdk_libs:2.1.5&quot;)<br>}</code></pre>
+<span class="top-right-position"><span class="copy-icon"></span>
+          <div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div>
+        </span></div>
       <h2 class="">Usage</h2>
       <p class="paragraph">To start using the library:</p>
       <ol>
@@ -248,7 +262,7 @@ var utag_data = {
                 <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
               </span></span></div>
           <div><span class="brief-comment">
-              <p class="paragraph">The Core module defines all the common features required for setting up the Tealium Prism<br>SDK. It contains several of the most common Module implementations for enriching events and for distributing them to other Tealium services.</p>
+              <p class="paragraph">The VisitorId module is a <code class="lang-kotlin">Collector</code> module that owns the anonymous visitor ID: it creates and persists it, adds it to every tracking event, and can switch it automatically when an identity stored in the data layer changes (Visitor Switching). It is enabled by default. Apps read and observe the visitor ID through <code class="lang-kotlin">tealium.visitorId</code>, a <code class="lang-kotlin">VisitorIdManager</code>. Other modules read it synchronously through the <code class="lang-kotlin">VisitorIdProvider</code> interface, obtained from the <code class="lang-kotlin">ModuleManager</code>.</p>
             </span></div>
         </div>
       </div>

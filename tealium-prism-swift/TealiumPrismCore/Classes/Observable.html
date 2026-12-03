@@ -806,7 +806,13 @@
                     <a href="../../TealiumPrismCore/Enums/CommandError.html" class="db link pr2 pv2 text-color-primary hover-primary-color">CommandError</a>
                   </li>
                   <li class="nav-group-task relative w-100 hover-accent-color-light fw3 f5 ind2">
+                    <a href="../../TealiumPrismCore/Enums/ComparableUtils.html" class="db link pr2 pv2 text-color-primary hover-primary-color">ComparableUtils</a>
+                  </li>
+                  <li class="nav-group-task relative w-100 hover-accent-color-light fw3 f5 ind2">
                     <a href="../../TealiumPrismCore/Enums/ConversionError.html" class="db link pr2 pv2 text-color-primary hover-primary-color">ConversionError</a>
+                  </li>
+                  <li class="nav-group-task relative w-100 hover-accent-color-light fw3 f5 ind2">
+                    <a href="../../TealiumPrismCore/Enums/ExtractionError.html" class="db link pr2 pv2 text-color-primary hover-primary-color">ExtractionError</a>
                   </li>
                   <li class="nav-group-task relative w-100 hover-accent-color-light fw3 f5 ind2">
                     <a href="../../TealiumPrismCore/Enums/LenientConverters.html" class="db link pr2 pv2 text-color-primary hover-primary-color">LenientConverters</a>
@@ -1637,8 +1643,18 @@ to avoid blocking the thread in which this operator is being called.
  or when the predicate returns <code>false</code>.</p>
 <div class="aside aside-warning">
     <p class="aside-title">Warning</p>
-    If the underlying observable always emits a new event and the condition is always met, this will end up calling endlessly until, eventually, the app will crash for stack overflow or out of memory exceptions.
-You need to treat the underlying observable as a recursive function and make sure there is an exit condition.
+    <p>If the underlying observable always emits a new event and the condition is always met, this will end up calling endlessly until, eventually, the app will crash for stack overflow or out of memory exceptions.
+You need to treat the underlying observable as a recursive function and make sure there is an exit condition.</p>
+
+</div><div class="aside aside-warning">
+    <p class="aside-title">Warning</p>
+    <p>Deprecated, with known issues, so it shouldn&rsquo;t be relied upon:</p>
+
+<ul>
+<li>a source that emits synchronously on subscription resubscribes recursively, one level per emission,
+and so can overflow the stack;</li>
+<li>disposing the subscription while an emission is being delivered downstream still resubscribes once to the source.</li>
+</ul>
 
 </div>
 
@@ -1647,7 +1663,8 @@ You need to treat the underlying observable as a recursive function and make sur
                         <h4>Declaration</h4>
                         <div class="language">
                           <p class="aside-title">Swift</p>
-                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">resubscribingWhile</span><span class="p">(</span><span class="n">_</span> <span class="nv">isIncluded</span><span class="p">:</span> <span class="kd">@escaping</span> <span class="p">(</span><span class="kt">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Observable</span><span class="o">&lt;</span><span class="kt">Element</span><span class="o">&gt;</span></code></pre>
+                          <pre class="highlight swift"><code><span class="kd">@available</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">deprecated</span><span class="p">,</span> <span class="nv">message</span><span class="p">:</span> <span class="s">"No longer used by the SDK. It will be removed in a future version."</span><span class="p">)</span>
+<span class="kd">func</span> <span class="nf">resubscribingWhile</span><span class="p">(</span><span class="n">_</span> <span class="nv">isIncluded</span><span class="p">:</span> <span class="kd">@escaping</span> <span class="p">(</span><span class="kt">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Observable</span><span class="o">&lt;</span><span class="kt">Element</span><span class="o">&gt;</span></code></pre>
 
                         </div>
                       </div>
@@ -1895,7 +1912,7 @@ Each call to this block is expected to complete only once. Further completion ca
                             </tr>
                             <tr>
                               <td><code>queue</code></td>
-                              <td><p>The queue on which the debouncer is working on.</p></td>
+                              <td><p>The queue on which the elements are emitted.</p></td>
                             </tr>
                           </tbody>
                         </table>
@@ -2032,7 +2049,7 @@ and disposal thread are the same.</p>
         </div>
         <div class="mv30 nested-links overflow-hidden dn-p">
         <section id="footer">
-          <p>&copy; 2026 <a class="link" href="https://www.tealium.com" target="_blank" rel="external noopener">Tealium</a>. All rights reserved. (Last updated: 2026-10-16)</p>
+          <p>&copy; 2026 <a class="link" href="https://www.tealium.com" target="_blank" rel="external noopener">Tealium</a>. All rights reserved. (Last updated: 2026-11-23)</p>
           <p>Generated by <a class="link" href="https://github.com/realm/jazzy" target="_blank" rel="external noopener">jazzy ♪♫ v0.15.4</a>, a <a class="link" href="https://realm.io" target="_blank" rel="external noopener">Realm</a> project.</p>
         </section>
         </div>

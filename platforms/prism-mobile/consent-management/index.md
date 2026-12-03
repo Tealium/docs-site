@@ -36,3 +36,5 @@ await tealium.dataLayer.put("consent_categories", ["analytics", "marketing"], "f
 
 
 Server-side enforcement applies to events that reach Tealium. On-device dispatchers, such as Firebase, send data directly to the vendor. Use the vendor's own consent controls for those dispatchers.
+
+For the Apple App Tracking Transparency (ATT) prompt, see [App Tracking Transparency](https://docs.tealium.com/platforms/prism-mobile/app-tracking-transparency/).

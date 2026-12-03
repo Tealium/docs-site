@@ -3,7 +3,7 @@ title: Context API モジュール
 description: Tealium Prism SDK の Context API モジュール（旧 Moments API）を使用して、リアルタイムの訪問プロファイルデータを取得します。
 url: https://docs.tealium.com/ja/platforms/prism-mobile/module-list/context-api/
 ---
-Context API モジュール（旧 Moments API）は、[Tealium Context API サービス](https://docs.tealium.com/about-context-api/)との統合を提供します。パーソナライゼーションや分析情報の取得に使用するリアルタイムの訪問プロファイルデータを取得できます。このモジュールは、構成済みの Context API エンジンからオーディエンス、バッジ、属性を返します。
+Context API モジュール（旧 Moments API）は、[Tealium Context API サービス](https://docs.tealium.com/about-context-api/)との統合を提供します。パーソナライゼーションやインサイトの取得に使用する、リアルタイムの訪問プロファイルデータを取得できます。このモジュールは、構成済みの Context API エンジンからオーディエンス、バッジ、属性を返します。
 
 ## インストール
 
@@ -12,12 +12,12 @@ Context API モジュール（旧 Moments API）は、[Tealium Context API サ�
 `build.gradle` ファイルに `prism-context-api` 依存関係を追加します。
 
 ```kotlin
-implementation(platform("com.tealium.prism:prism-bom:0.7.0"))
+implementation(platform("com.tealium.prism:prism-bom:0.8.0"))
 implementation("com.tealium.prism:prism-context-api")
 ```
 
 
-リポジトリ URL `https://github.com/Tealium/tealium-prism-swift` を使用して、`TealiumPrismContextAPI` を Swift Package Manager の依存関係として追加するか、CocoaPods 用の Podfile に追加します。
+リポジトリ URL `https://github.com/Tealium/tealium-prism-swift` を使用して、`TealiumPrismContextAPI` を Swift Package Manager の依存関係として追加するか、CocoaPods の Podfile に追加します。
 
 ```ruby
 pod 'tealium-prism'
@@ -31,7 +31,7 @@ pod 'tealium-prism'
 
 
 <blockquote>
-Moments API モジュールを初期化するには、リージョンを構成する必要があります。
+Context API モジュールを初期化するには、リージョンを構成する必要があります。
 </blockquote>
 
 
@@ -70,7 +70,7 @@ let config = TealiumConfig(
 
 ## 訪問データの取得
 
-エンジン ID を指定して `fetchEngineResponse()` を呼び出し、訪問プロファイルデータを取得します。このメソッドはリアクティブな `Single` を返します。これをサブスクライブして結果を取得します。
+エンジン ID を指定して `fetchEngineResponse()` を呼び出し、訪問プロファイルデータを取得します。このメソッドは、結果を受け取るためにサブスクライブするリアクティブな `Single` を返します。
 
 
 
@@ -114,9 +114,9 @@ tealium.contextAPI().fetchEngineResponse(engineID: "your-engine-id").subscribe {
 
 `EngineResponse` オブジェクトには、Context API エンジンから返された訪問属性が含まれます。
 
-| プロパティ | Kotlin の型 | Swift の型 | 説明 |
+| プロパティ | Kotlin 型 | Swift 型 | 説明 |
 |:---------|:------------|:-----------|:------------|
-| `audiences` | `List<String>?` | `[String]?` | 訪問が割り当てられているオーディエンス。 |
+| `audiences` | `List<String>?` | `[String]?` | 訪問に割り当てられているオーディエンス。 |
 | `badges` | `List<String>?` | `[String]?` | 訪問に割り当てられているバッジ。 |
 | `flags` | `Map<String, Boolean>?` | `[String: Bool]?` | 訪問に割り当てられているブール属性。 |
 | `dates` | `Map<String, Long>?` | `[String: Int64]?` | 訪問に割り当てられている日付属性（ミリ秒精度の Unix タイムスタンプ）。 |
@@ -127,9 +127,9 @@ tealium.contextAPI().fetchEngineResponse(engineID: "your-engine-id").subscribe {
 
 ### リージョン
 
-[Context API エンジンのエンドポイント](https://docs.tealium.com/context-api-endpoint/)と一致するリージョンを構成します。
+[Context API エンジンのエンドポイント](https://docs.tealium.com/context-api-endpoint/)に一致するリージョンを構成します。
 
-| Kotlin | Swift | 生の値 |
+| Kotlin | Swift | Raw 値 |
 |:-------|:------|:----------|
 | `ContextApiRegion.Germany` | `.germany` | `eu-central-1` |
 | `ContextApiRegion.UsEast` | `.usEast` | `us-east-1` |
@@ -157,7 +157,7 @@ Modules.contextAPI(forcingSettings: { builder in
 
 ### リファラー
 
-セキュリティをエンリッチメントするには、リファラー URL を構成します。リファラー URL は[ドメイン許可リスト](https://docs.tealium.com/about-context-api/#domain-allow-list)と一致している必要があります。一致しない場合、Moments API はデータを返しません。
+セキュリティをエンリッチメントするには、リファラー URL を構成します。リファラー URL は[ドメイン許可リスト](https://docs.tealium.com/about-context-api/#domain-allow-list)と一致する必要があります。一致しない場合、Context API はデータを返しません。
 
 デフォルトのリファラー URL は次のとおりです。
 ```
@@ -189,18 +189,18 @@ Modules.contextAPI(forcingSettings: { builder in
 
 | メソッド | 説明 |
 |:-------|:------------|
-| `setRegion(region: ContextApiRegion)` | Moments API エンジンのリージョンを構成します。必須です。 |
-| `setReferrer(referrer: String)` | Moments API リクエストのリファラー URL を構成します。 |
+| `setRegion(region: ContextApiRegion)` | Context API エンジンのリージョンを構成します。必須です。 |
+| `setReferrer(referrer: String)` | Context API リクエストのリファラー URL を構成します。 |
 | `setEnabled(enabled: Boolean)` | モジュールを永続的に有効または無効にします。 |
-| `setOrder(order: Int)` | モジュールを初期化する順序を構成します。 |
+| `setOrder(order: Int)` | モジュールが初期化される順序を構成します。 |
 
 
 詳細については、[`ContextAPISettingsBuilder`](https://docs.tealium.com/tealium-prism-swift/TealiumPrismContextAPI/Classes/ContextAPISettingsBuilder.html)を参照してください。
 
 | メソッド | 説明 |
 |:-------|:------------|
-| `setRegion(_:)` | Moments API エンジンのリージョンを構成します。必須です。 |
-| `setReferrer(_:)` | Moments API リクエストのリファラー URL を構成します。 |
+| `setRegion(_:)` | Context API エンジンのリージョンを構成します。必須です。 |
+| `setReferrer(_:)` | Context API リクエストのリファラー URL を構成します。 |
 | `setEnabled(_:)` | モジュールを永続的に有効または無効にします。 |
-| `setOrder(_:)` | モジュールを初期化する順序を構成します。 |
+| `setOrder(_:)` | モジュールが初期化される順序を構成します。 |
 

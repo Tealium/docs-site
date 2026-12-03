@@ -9,7 +9,7 @@ This connector uses the following vendor API:
 
 * API Name: Criteo API
 * API Version: 2026-01
-* API Endpoint: `https://api.criteo.com/2025-07/marketing-solutions`
+* API Endpoint: `https://api.criteo.com/2026-07/marketing-solutions`
 * Documentation: [Criteo Audiences API](https://developers.criteo.com/marketing-solutions/docs/audiences)
 
 ## Batch limits

@@ -28,8 +28,8 @@ After you configure the connector, click **Done**.
 
 | Action name | Visitor profile | Event data |
 | --- | :---: | :---: |
-| Send Event to Initiate Journey | ✓ | ✗ |
-| Send Event to Initiate Journey (Batched) | ✓ | ✗ |
+| Send Event to Initiate Journey | ✓ | ✓ |
+| Send Event to Initiate Journey (Batched) | ✓ | ✓ |
 
 ### Send Event to Initiate Journey
 

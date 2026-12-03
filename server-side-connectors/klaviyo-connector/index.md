@@ -8,11 +8,11 @@ url: https://docs.tealium.com/server-side-connectors/klaviyo-connector/
 This connector uses the following vendor API:
 
 * API Name: Klaviyo API
-* API Version: 2026-01-15
+* API Version: 2026-10-15
 * API Endpoint: `https://a.klaviyo.com/api/`
 * Documentation: [Klaviyo API Reference](https://developers.klaviyo.com/en/reference/api_overview)
 
-## Configure Settings
+## Configure settings
 
 Go to the connector marketplace and add a new connector. For more information, see [about-connectors](https://docs.tealium.com/about-connectors/).
 
@@ -26,9 +26,9 @@ After adding the connector, configure the following settings:
 
 If you do not already have a list at Klaviyo or you need to create a new one, use the following steps to create a list:
 
-1. In the **Connector Configuration** window, click **Create List**. The **Create List** window is displayed..
-2. Under **List Name**, enter the list name.
-3. Click **Create** and then click **Done**.
+1. In the **Connector Configuration** window, click **Create List**. The **Create List** window opens.
+1. Under **List Name**, enter the list name.
+1. Click **Create** and then click **Done**.
 
 ## Actions
 
@@ -66,22 +66,22 @@ Optional parameters:
 | Email | The individual's email address. |
 | Phone Number | The individual's phone number in [E.164](https://en.wikipedia.org/wiki/E.164) format. |
 | External ID | A unique identifier used to associate Klaviyo user profiles with user profiles in an external system, such as a point-of-sale system. Format varies based on the external system. |
-| Anonymous ID | For mobile app profiles, if Klaviyo cannot associate the user with an email address, an anonymous mobile app ID will represent the iOS profile. |
+| Anonymous ID | For mobile app profiles, if Klaviyo cannot associate the user with an email address, an anonymous mobile app ID represents the iOS profile. |
 | First Name | Individual's first name. |
 | Last Name | Individual's last name. |
 | Organization | Name of the company or organization within the company for whom the individual works. |
 | Title | Individual's job title. |
 | Image | URL pointing to the location of a profile image. |
-| Address 1 | First line of street address. |
-| Address 2 | Second line of street address. |
+| Address Line 1 | First line of street address. |
+| Address Line 2 | Second line of street address. |
 | City | City name. |
 | Country | Country name. |
 | Latitude | Latitude coordinate. We recommend a precision of four decimal places. |
 | Longitude | Longitude coordinate. We recommend a precision of four decimal places. | 
 | Region | Region within a country, such as a state or province. |
-| Zip | Zip code. |
+| Zip Code | Zip code. |
 | Timezone | Time zone name. We recommend time zones from the [IANA Time Zone Database](https://www.iana.org/time-zones). |
-| Custom Properties | Map any custom properties assigned to this profile. Date attributes will be converted to ISO 8601 format. For example: `2021-09-15 13:34:08+00:00`.|
+| Custom Properties | Map any custom properties assigned to this profile. Date attributes are converted to ISO 8601 format. For example: `2021-09-15 13:34:08+00:00`.|
 
 ### Action - Add User to List (Real-Time)
 
@@ -89,7 +89,7 @@ Optional parameters:
 
 | **Parameter** | **Description** |
 | --- | --- |
-| List | Select the list to add the user to. |
+| List | The list to add the user to. |
 
 #### User Identifier
 
@@ -106,7 +106,7 @@ Select one of the following identifiers to look up the user:
 
 #### Batch Limits
 
-This action uses batched requests to support high-volume data transfers to the vendor. For more information, see [Batched Actions](https://docs.tealium.com/batched-actions/). Requests are queued until one of the following thresholds is met or the profile is published:
+This action uses batched requests to support high-volume data transfers to the vendor. For more information, see [Batched Actions](https://docs.tealium.com/batched-actions/). Requests queue until one of the following thresholds is met or the profile is published:
 
 * Maximum number of requests: 1000
 * Maximum time since oldest request: 10 minutes
@@ -116,7 +116,7 @@ This action uses batched requests to support high-volume data transfers to the v
 
 | **Parameter** | **Description** |
 | --- | --- |
-| List | Select the list to add the user to. |
+| List | The list to add the user to. |
 
 #### User Identifier
 
@@ -135,7 +135,7 @@ Select one of the following identifiers to look up the user:
 
 | **Parameter** | **Description** |
 | --- | --- |
-| List | Select the list to add the user to. |
+| List | The list to remove the user from. |
 
 #### User Identifier
 
@@ -152,7 +152,7 @@ Select one of the following identifiers to look up the user:
 
 #### Batch Limits
 
-This action uses batched requests to support high-volume data transfers to the vendor. For more information, see [Batched Actions](https://docs.tealium.com/batched-actions/). Requests are queued until one of the following thresholds is met or the profile is published:
+This action uses batched requests to support high-volume data transfers to the vendor. For more information, see [Batched Actions](https://docs.tealium.com/batched-actions/). Requests queue until one of the following thresholds is met or the profile is published:
 
 * Maximum number of requests: 1000
 * Maximum time since oldest request: 10 minutes
@@ -162,7 +162,7 @@ This action uses batched requests to support high-volume data transfers to the v
 
 | **Parameter** | **Description** |
 | --- | --- |
-| List | Select the list to add the user to. |
+| List | The list to remove the user from. |
 
 #### User Identifier
 
@@ -190,14 +190,14 @@ Select one of the following identifiers to look up the user:
 | Organization | Name of the company or organization within the company for whom the individual works. |
 | Title | Individual's job title. |
 | Image | URL of a profile image. |
-| Address 1 | First line of street address. |
-| Address 2 | Second line of street address. |
+| Address Line 1 | First line of street address. |
+| Address Line 2 | Second line of street address. |
 | City | City name. |
 | Country | Country name. |
 | Latitude | Latitude coordinate. We recommend a precision of four decimal places. |
 | Longitude | Longitude coordinate. We recommend a precision of four decimal places. | 
 | Region | Region within a country, such as a state or province. |
-| Zip | Zip code or postal code. |
+| Zip Code | Zip code or postal code. |
 | Timezone | Time zone name. We recommend using time zone names from the [IANA Time Zone Database](https://www.iana.org/time-zones). |
 | Custom Properties | Map any custom properties assigned to this profile. Date attributes are converted to ISO 8601 format. For example: `2021-09-15 13:34:08+00:00`.|
 
@@ -211,7 +211,7 @@ Select one of the following identifiers to look up the user:
 | Email Address | Individual's email address. |
 | Phone Number |Individual's phone number in [E.164](https://en.wikipedia.org/wiki/E.164) format. |
 | External ID | A unique identifier used to associate Klaviyo profiles with profiles in an external system, such as a point-of-sale system. Format varies based on the external system. | 
-| Anonymous ID| An ID that can be used to identify a profile when other identifiers are not available. | 
+| Anonymous ID| An ID for identifying a profile when other identifiers are not available. | 
 | Exchange ID| Also known as the `exchange_id`, this is an encrypted identifier used for identifying a profile by Klaviyo's web tracking. You can use this field as a filter when retrieving profiles through the Get Profiles endpoint.| 
 | First Name| Individual's first name. | 
 | Last Name| Individual's last name. | 
@@ -230,6 +230,6 @@ Select one of the following identifiers to look up the user:
 | Timezone| Time zone name. We recommend using time zones from the [IANA Time Zone Database](https://www.iana.org/time-zones). | 
 | IP Address | IP Address. |
 | Custom Properties | Map any custom properties assigned to this profile. Date attributes are converted to ISO 8601 format. For example: `2021-09-1513:34:08+00:00`. |
-| Meta Append Properties | Select a simple value or values to append to this property array. |
-| Meta Unappend Properties | Select a simple value or values to remove from this property array. |
-| Meta Unset | Select a key or keys to completely remove from properties with their values. |
+| Meta Append Properties | A simple value or values to append to this property array. |
+| Meta Unappend Properties | A simple value or values to remove from this property array. |
+| Meta Unset | A key or keys to completely remove from properties with their values. |

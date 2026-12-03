@@ -23,7 +23,7 @@ Tealium authenticates using its own approved Google Data Partner credentials. Yo
 Link Tealium to the Google Ads account that receives conversion events before configuring the connector.
 
 1. Sign in to Google Ads.
-1. Go to **Tools > Data Manager > Connected Products**.
+1. Go to **Tools > Data manager > Connected products**.
 1. Click **+ Connect product** and select Tealium.
 1. Complete the product link.
 1. Return to Tealium and click **Check Product Link Status** in the connector configuration to verify the connection.
@@ -32,6 +32,30 @@ The account where you create the link determines which account IDs to enter in t
 
 * **Customer account**: If you link Tealium directly to the customer account that owns the conversion action, enter that account ID in **Customer ID**.
 * **Manager account**: If you link Tealium through a manager account, enter the customer account ID in **Customer ID** and the manager account ID in **Customer Manager ID**.
+
+## Adjust a conversion
+
+To update a conversion that you sent previously, send a new event with the **Send Offline Conversion** or **Send Online Conversion** action. The Data Manager API processes conversion uploads and adjustments through the same `events:ingest` method. Unlike the [Google Ads Conversions connector](https://docs.tealium.com/google-ads-conversions-connector/), this connector has no separate restatement or retraction action.
+
+Google Ads matches the new event to the original conversion by **Transaction ID** and conversion action:
+
+* **Match found**: If the transaction ID matches an existing conversion for the same conversion action, Google Ads treats the event as an adjustment.
+* **No match found**: Google Ads records the event as a new conversion. To avoid creating a duplicate conversion, send the same transaction ID and conversion action ID as the original event.
+
+For a matched conversion, Google Ads applies the event fields as follows:
+
+* **Conversion value and currency**: The new values replace the recorded values. The conversion count does not increase.
+* **User data**: Google Ads adds the new user data only if the original conversion had no user data. Otherwise, Google Ads ignores the new user data.
+* **Other fields**: Google Ads keeps the values from the original event, including ad identifiers such as GCLID.
+
+Google validates each event before it looks for a matching transaction ID. Map the same fields that a new conversion requires, including at least one identifier. Google recommends sending the same identifiers as the original event.
+
+The following limitations apply:
+
+* The Data Manager API does not support conversion retractions. Restating a conversion value does not remove the conversion or reduce its conversion count.
+* For Google Ads multi-source conversions, Google disables value updates during the initial 14-day trial period. During this period, events from Tealium do not overwrite the value reported by the Google tag.
+
+For more information, see [Google: Conversion adjustments](https://developers.google.com/data-manager/api/devguides/events/google-ads/conversion-adjustments).
 
 ## API information
 
@@ -117,7 +141,7 @@ Provide these values in their original format. Do not hash ad identifiers.
 
 | **Parameter** | **Description** |
 | --- | --- |
-| Transaction ID | A unique identifier for the conversion event. Recommended when available. |
+| Transaction ID | A unique identifier for the conversion event. Recommended when available. Required to adjust the conversion later. For more information, see [Adjust a conversion](#adjust-a-conversion). |
 | Conversion Time | The date and time when the conversion occurred. Use RFC 3339 format, such as `2026-08-21T18:30:00Z` or `2026-08-21T18:30:00-08:00`. If no value is provided, the connector uses the event time. |
 | Event Source | (Required) The source of the conversion event. Valid values are `WEB`, `APP`, `PHONE`, `IN_STORE`, `MESSAGE`, and `OTHER`. |
 | Last Updated Time | The date and time when the conversion record was last updated. Use RFC 3339 format. Provide this value only when it differs from Conversion Time. |
@@ -261,7 +285,7 @@ Provide these values in their original format. Do not hash ad identifiers.
 
 | **Parameter** | **Description** |
 | --- | --- |
-| Transaction ID | (Required) A unique identifier for the conversion event. Google uses this value to deduplicate Data Manager API events with conversions received from the Google tag. |
+| Transaction ID | (Required) A unique identifier for the conversion event. Google uses this value to deduplicate Data Manager API events with conversions received from the Google tag. Google also uses this value to match adjustments. For more information, see [Adjust a conversion](#adjust-a-conversion). |
 | Conversion Time | The date and time when the conversion occurred. Use RFC 3339 format, such as `2026-08-21T18:30:00Z` or `2026-08-21T18:30:00-08:00`. If no value is provided, the connector uses the event time. |
 | Event Source | The source of the conversion event. If provided, the value must be `WEB`. |
 | Last Updated Time | The date and time when the conversion record was last updated. Use RFC 3339 format. Provide this value only when it differs from Conversion Time. |

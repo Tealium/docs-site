@@ -54,7 +54,7 @@ Insights datasets are automatically created when predefined dashboards are gener
 
 
 <blockquote>
-Insights users must also be a member of a permission group with view access to the Insights feature. For more information, see [Admin roles](https://docs.tealium.com/admin-roles/#user-admin) and [Permission groups](https://docs.tealium.com/permission-groups/). To manage Insights user roles, [contact support](https://docs.tealium.com/support/).
+To assign or change Insights user roles, [contact support](https://docs.tealium.com/support/). Insights users must also be a member of a permission group with view access to the Insights feature. For more information about permission groups, see [Admin roles](https://docs.tealium.com/admin-roles/#user-admin) and [Permission groups](https://docs.tealium.com/permission-groups/).
 </blockquote>
 
 

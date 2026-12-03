@@ -806,7 +806,13 @@
                     <a href="../../TealiumPrismCore/Enums/CommandError.html" class="db link pr2 pv2 text-color-primary hover-primary-color">CommandError</a>
                   </li>
                   <li class="nav-group-task relative w-100 hover-accent-color-light fw3 f5 ind2">
+                    <a href="../../TealiumPrismCore/Enums/ComparableUtils.html" class="db link pr2 pv2 text-color-primary hover-primary-color">ComparableUtils</a>
+                  </li>
+                  <li class="nav-group-task relative w-100 hover-accent-color-light fw3 f5 ind2">
                     <a href="../../TealiumPrismCore/Enums/ConversionError.html" class="db link pr2 pv2 text-color-primary hover-primary-color">ConversionError</a>
+                  </li>
+                  <li class="nav-group-task relative w-100 hover-accent-color-light fw3 f5 ind2">
+                    <a href="../../TealiumPrismCore/Enums/ExtractionError.html" class="db link pr2 pv2 text-color-primary hover-primary-color">ExtractionError</a>
                   </li>
                   <li class="nav-group-task relative w-100 hover-accent-color-light fw3 f5 ind2">
                     <a href="../../TealiumPrismCore/Enums/LenientConverters.html" class="db link pr2 pv2 text-color-primary hover-primary-color">LenientConverters</a>
@@ -1010,7 +1016,7 @@ Registered in <code>CommandRegistry</code> with O(1) lookup by name.</p>
                       <div class="pointer"></div>
                       <div class="abstract">
                         <p>Command name used for routing by <code>CommandRegistry</code>.
-The registry normalizes names by trimming whitespace and lowercasing before lookup,
+The registry matches commands by their name trimmed of whitespace and lowercased,
 so implementations should provide a logical, case-insensitive name without leading/trailing whitespace.</p>
 
                       </div>
@@ -1028,9 +1034,9 @@ so implementations should provide a logical, case-insensitive name without leadi
                 <li class="item">
                   <div>
                     <code>
-                    <a name="/s:16TealiumPrismCore7CommandP7execute7payload10completionAA10Disposable_pAA10DataObjectV_yAA0D5ErrorOSgctF"></a>
+                    <a name="/s:16TealiumPrismCore7CommandP7execute7payload10completionAA10Disposable_pAA10DataObjectV_ys5Error_pSgctF"></a>
                     <a name="//apple_ref/swift/Method/execute(payload:completion:)" class="dashAnchor"></a>
-                    <a class="token" href="#/s:16TealiumPrismCore7CommandP7execute7payload10completionAA10Disposable_pAA10DataObjectV_yAA0D5ErrorOSgctF">execute(payload:<wbr>completion:<wbr>)</a>
+                    <a class="token" href="#/s:16TealiumPrismCore7CommandP7execute7payload10completionAA10Disposable_pAA10DataObjectV_ys5Error_pSgctF">execute(payload:<wbr>completion:<wbr>)</a>
                     </code>
                   </div>
                   <div class="height-container">
@@ -1045,7 +1051,7 @@ so implementations should provide a logical, case-insensitive name without leadi
                         <h4>Declaration</h4>
                         <div class="language">
                           <p class="aside-title">Swift</p>
-                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">execute</span><span class="p">(</span><span class="nv">payload</span><span class="p">:</span> <span class="kt"><a href="../../TealiumPrismCore/Structs/DataObject.html">DataObject</a></span><span class="p">,</span> <span class="nv">completion</span><span class="p">:</span> <span class="kd">@escaping</span> <span class="p">(</span><span class="kt"><a href="../../TealiumPrismCore/Enums/CommandError.html">CommandError</a></span><span class="p">?)</span> <span class="o">-&gt;</span> <span class="kt">Void</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">any</span> <span class="kt"><a href="../../TealiumPrismCore/Protocols/Disposable.html">Disposable</a></span></code></pre>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">execute</span><span class="p">(</span><span class="nv">payload</span><span class="p">:</span> <span class="kt"><a href="../../TealiumPrismCore/Structs/DataObject.html">DataObject</a></span><span class="p">,</span> <span class="nv">completion</span><span class="p">:</span> <span class="kd">@escaping</span> <span class="p">(</span><span class="kt">Error</span><span class="p">?)</span> <span class="o">-&gt;</span> <span class="kt">Void</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">any</span> <span class="kt"><a href="../../TealiumPrismCore/Protocols/Disposable.html">Disposable</a></span></code></pre>
 
                         </div>
                       </div>
@@ -1064,7 +1070,11 @@ so implementations should provide a logical, case-insensitive name without leadi
                             </tr>
                             <tr>
                               <td><code>completion</code></td>
-                              <td><p>Called exactly once with <code>nil</code> on success or a <code><a href="../../TealiumPrismCore/Enums/CommandError.html">CommandError</a></code> on failure.</p></td>
+                              <td><p>Called exactly once with <code>nil</code> on success or the error on failure.
+When the SDK runs the command, the error is reported as a <code><a href="../../TealiumPrismCore/Enums/CommandError.html">CommandError</a></code>:
+a <code><a href="../../TealiumPrismCore/Enums/CommandError.html">CommandError</a></code> as is, an <code><a href="../../TealiumPrismCore/Enums/ExtractionError.html">ExtractionError</a></code> as <code>CommandError.invalidPayload</code>,
+and anything else as <code>CommandError.underlyingError</code>.
+A command can therefore call the <code><a href="../../TealiumPrismCore/Protocols/DataItemExtractor.html">DataItemExtractor</a></code> helpers and complete with whatever they throw.</p></td>
                             </tr>
                           </tbody>
                         </table>
@@ -1082,7 +1092,7 @@ so implementations should provide a logical, case-insensitive name without leadi
         </div>
         <div class="mv30 nested-links overflow-hidden dn-p">
         <section id="footer">
-          <p>&copy; 2026 <a class="link" href="https://www.tealium.com" target="_blank" rel="external noopener">Tealium</a>. All rights reserved. (Last updated: 2026-10-16)</p>
+          <p>&copy; 2026 <a class="link" href="https://www.tealium.com" target="_blank" rel="external noopener">Tealium</a>. All rights reserved. (Last updated: 2026-11-23)</p>
           <p>Generated by <a class="link" href="https://github.com/realm/jazzy" target="_blank" rel="external noopener">jazzy ♪♫ v0.15.4</a>, a <a class="link" href="https://realm.io" target="_blank" rel="external noopener">Realm</a> project.</p>
         </section>
         </div>

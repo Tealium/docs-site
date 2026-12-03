@@ -806,7 +806,13 @@
                     <a href="../../TealiumPrismCore/Enums/CommandError.html" class="db link pr2 pv2 text-color-primary hover-primary-color">CommandError</a>
                   </li>
                   <li class="nav-group-task relative w-100 hover-accent-color-light fw3 f5 ind2">
+                    <a href="../../TealiumPrismCore/Enums/ComparableUtils.html" class="db link pr2 pv2 text-color-primary hover-primary-color">ComparableUtils</a>
+                  </li>
+                  <li class="nav-group-task relative w-100 hover-accent-color-light fw3 f5 ind2">
                     <a href="../../TealiumPrismCore/Enums/ConversionError.html" class="db link pr2 pv2 text-color-primary hover-primary-color">ConversionError</a>
+                  </li>
+                  <li class="nav-group-task relative w-100 hover-accent-color-light fw3 f5 ind2">
+                    <a href="../../TealiumPrismCore/Enums/ExtractionError.html" class="db link pr2 pv2 text-color-primary hover-primary-color">ExtractionError</a>
                   </li>
                   <li class="nav-group-task relative w-100 hover-accent-color-light fw3 f5 ind2">
                     <a href="../../TealiumPrismCore/Enums/LenientConverters.html" class="db link pr2 pv2 text-color-primary hover-primary-color">LenientConverters</a>
@@ -1403,6 +1409,33 @@ Dates will be converted to Strings in the following format: yyyy-MM-dd&rsquo;T&#
                 <li class="item">
                   <div>
                     <code>
+                    <a name="/s:16TealiumPrismCore10DataObjectV14getConvertible9converterxSgAA0D13ItemConverter_px0G0Rts_XP_tlF"></a>
+                    <a name="//apple_ref/swift/Method/getConvertible(converter:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:16TealiumPrismCore10DataObjectV14getConvertible9converterxSgAA0D13ItemConverter_px0G0Rts_XP_tlF">getConvertible(converter:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section prose">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Converts the current <code>DataObject</code> using the provided converter.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="n">getConvertible</span><span class="o">&lt;</span><span class="kt">T</span><span class="o">&gt;</span><span class="p">(</span><span class="nv">converter</span><span class="p">:</span> <span class="n">any</span> <span class="kt"><a href="../../TealiumPrismCore/Protocols/DataItemConverter.html">DataItemConverter</a></span><span class="o">&lt;</span><span class="kt">T</span><span class="o">&gt;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">T</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
                     <a name="/s:16TealiumPrismCore10DataObjectV9buildPath_6andSetyAA8JSONPathVyAA0E4RootOG_AA0D4ItemVtF"></a>
                     <a name="//apple_ref/swift/Method/buildPath(_:andSet:)" class="dashAnchor"></a>
                     <a class="token" href="#/s:16TealiumPrismCore10DataObjectV9buildPath_6andSetyAA8JSONPathVyAA0E4RootOG_AA0D4ItemVtF">buildPath(_:<wbr>andSet:<wbr>)</a>
@@ -1665,6 +1698,119 @@ or a <a href="doc:JSONParsingError/invalidJSON(_:)"><code>JSONParsingError.inval
                 <li class="item">
                   <div>
                     <code>
+                    <a name="/s:16TealiumPrismCore10DataObjectV9deepMerge4with5depthA2C_SitF"></a>
+                    <a name="//apple_ref/swift/Method/deepMerge(with:depth:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:16TealiumPrismCore10DataObjectV9deepMerge4with5depthA2C_SitF">deepMerge(with:<wbr>depth:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section prose">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Deep merges two <code>DataObject</code>s together, returning a new <code>DataObject</code> containing the merged data.</p>
+
+<p>This method will merge data according to the following rules</p>
+
+<ul>
+<li><code>DataObject</code>s - will have all keys from <code>self</code> and <code>other</code> in the returned <code>DataObject</code></li>
+<li>Arrays - will always prefer the value in the <code>other</code> object if present. Array contents are never merged.</li>
+</ul>
+
+<p>The <code>depth</code> parameter controls how many levels of <code>DataObject</code> nesting should be merged. After
+ the given depth, if a <code>DataObject</code> is found in both <code>self</code> and <code>other</code> objects, then the
+ latter is chosen in its entirety.</p>
+
+<p>Example</p>
+<pre class="highlight swift"><code> <span class="k">let</span> <span class="nv">lhs</span><span class="p">:</span> <span class="kt">DataObject</span> <span class="o">=</span> <span class="p">[</span>
+     <span class="s">"key1"</span><span class="p">:</span> <span class="s">"string"</span><span class="p">,</span>
+     <span class="s">"key2"</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+     <span class="s">"lvl-1"</span><span class="p">:</span> <span class="k">try</span> <span class="kt">DataItem</span><span class="p">(</span><span class="nv">jsonValue</span><span class="p">:</span> <span class="p">[</span>
+         <span class="s">"key1"</span><span class="p">:</span> <span class="s">"string"</span><span class="p">,</span>
+         <span class="s">"key2"</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+         <span class="s">"lvl-2"</span><span class="p">:</span> <span class="p">[</span>
+             <span class="s">"key1"</span><span class="p">:</span> <span class="s">"string"</span><span class="p">,</span>
+             <span class="s">"key2"</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+             <span class="s">"lvl-3"</span><span class="p">:</span> <span class="p">[</span>
+                 <span class="s">"key1"</span><span class="p">:</span> <span class="s">"string"</span><span class="p">,</span>
+                 <span class="s">"key2"</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+             <span class="p">]</span>
+         <span class="p">]</span>
+     <span class="p">])</span>
+ <span class="p">]</span>
+
+ <span class="k">let</span> <span class="nv">rhs</span><span class="p">:</span> <span class="kt">DataObject</span> <span class="o">=</span> <span class="p">[</span>
+     <span class="s">"key1"</span><span class="p">:</span> <span class="s">"new string"</span><span class="p">,</span>
+     <span class="s">"lvl-1"</span><span class="p">:</span> <span class="k">try</span> <span class="kt">DataItem</span><span class="p">(</span><span class="nv">jsonValue</span><span class="p">:</span> <span class="p">[</span>
+         <span class="s">"key1"</span><span class="p">:</span> <span class="s">"new string"</span><span class="p">,</span>
+         <span class="s">"lvl-2"</span><span class="p">:</span> <span class="p">[</span>
+             <span class="s">"key1"</span><span class="p">:</span> <span class="s">"new string"</span><span class="p">,</span>
+             <span class="s">"lvl-3"</span><span class="p">:</span> <span class="p">[</span>
+                 <span class="s">"key1"</span><span class="p">:</span> <span class="s">"new string"</span><span class="p">,</span>
+             <span class="p">]</span>
+         <span class="p">]</span>
+     <span class="p">])</span>
+ <span class="p">]</span>
+ <span class="k">let</span> <span class="nv">merged</span> <span class="o">=</span> <span class="n">lhs</span><span class="o">.</span><span class="nf">deepMerge</span><span class="p">(</span><span class="nv">with</span><span class="p">:</span> <span class="n">rhs</span><span class="p">)</span>
+
+ <span class="c1">// merged will be the equivalent of this:</span>
+
+ <span class="k">let</span> <span class="nv">result</span><span class="p">:</span> <span class="kt">DataObject</span> <span class="o">=</span> <span class="p">[</span>
+     <span class="s">"key1"</span><span class="p">:</span> <span class="s">"new string"</span><span class="p">,</span>            <span class="c1">// from rhs</span>
+     <span class="s">"key2"</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>                    <span class="c1">// from lhs</span>
+     <span class="s">"lvl-1"</span><span class="p">:</span> <span class="k">try</span> <span class="kt">DataItem</span><span class="p">(</span><span class="nv">jsonValue</span><span class="p">:</span> <span class="p">[</span>
+         <span class="s">"key1"</span><span class="p">:</span> <span class="s">"new string"</span><span class="p">,</span>        <span class="c1">// from rhs</span>
+         <span class="s">"key2"</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>                <span class="c1">// from lhs</span>
+         <span class="s">"lvl-2"</span><span class="p">:</span> <span class="p">[</span>
+             <span class="s">"key1"</span><span class="p">:</span> <span class="s">"new string"</span><span class="p">,</span>    <span class="c1">// from rhs</span>
+             <span class="s">"key2"</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>            <span class="c1">// from lhs</span>
+             <span class="s">"lvl-3"</span><span class="p">:</span> <span class="p">[</span>
+                 <span class="s">"key1"</span><span class="p">:</span> <span class="s">"new string"</span><span class="p">,</span><span class="c1">// from rhs</span>
+                 <span class="s">"key2"</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>        <span class="c1">// from lhs</span>
+             <span class="p">]</span>
+         <span class="p">]</span>
+     <span class="p">])</span>
+ <span class="p">]</span>
+</code></pre>
+
+<p>The default value for <code>depth</code> is <code>Int.max</code>, and will deep merge all levels. Zero or
+ negative values will be equivalent to the <code>DataObject.plus</code> operator.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">deepMerge</span><span class="p">(</span><span class="n">with</span> <span class="nv">other</span><span class="p">:</span> <span class="kt">DataObject</span><span class="p">,</span> <span class="nv">depth</span><span class="p">:</span> <span class="kt">Int</span> <span class="o">=</span> <span class="kt">Int</span><span class="o">.</span><span class="n">max</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">DataObject</span></code></pre>
+
+                        </div>
+                      </div>
+                      <div>
+                        <table>
+                          <thead>
+                            <tr>
+                              <th>Parameter</th>
+                              <th>Description</th>
+                            </tr>
+                          </thead>            
+                          <tbody>
+                            <tr>
+                              <td><code>other</code></td>
+                              <td><p>The incoming object, whose key/values are to merged into the current object.</p></td>
+                            </tr>
+                            <tr>
+                              <td><code>depth</code></td>
+                              <td><p>Optional limit on the number of levels deep to merge.</p></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
                     <a name="/s:SQ2eeoiySbx_xtFZ"></a>
                     <a name="//apple_ref/swift/Method/==(_:_:)" class="dashAnchor"></a>
                     <a class="token" href="#/s:SQ2eeoiySbx_xtFZ">==(_:<wbr>_:<wbr>)</a>
@@ -1694,7 +1840,7 @@ or a <a href="doc:JSONParsingError/invalidJSON(_:)"><code>JSONParsingError.inval
         </div>
         <div class="mv30 nested-links overflow-hidden dn-p">
         <section id="footer">
-          <p>&copy; 2026 <a class="link" href="https://www.tealium.com" target="_blank" rel="external noopener">Tealium</a>. All rights reserved. (Last updated: 2026-10-16)</p>
+          <p>&copy; 2026 <a class="link" href="https://www.tealium.com" target="_blank" rel="external noopener">Tealium</a>. All rights reserved. (Last updated: 2026-11-23)</p>
           <p>Generated by <a class="link" href="https://github.com/realm/jazzy" target="_blank" rel="external noopener">jazzy ♪♫ v0.15.4</a>, a <a class="link" href="https://realm.io" target="_blank" rel="external noopener">Realm</a> project.</p>
         </section>
         </div>

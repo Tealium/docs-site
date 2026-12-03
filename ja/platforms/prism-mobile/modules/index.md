@@ -1,9 +1,9 @@
 ---
 title: モジュール
-description: Kotlin、Swift、React Native向けTealium Prism SDKで利用可能なモジュールの一覧です。
+description: Kotlin、Swift、React Native向けTealium Prism SDKで利用可能なモジュールの一覧。
 url: https://docs.tealium.com/ja/platforms/prism-mobile/modules/
 ---
-Tealium Prismライブラリはモジュール式アーキテクチャを採用しています。リソース使用量を抑えるため、必要なモジュールのみをインストールしてください。すべてのモジュールはCoreモジュールに依存します。
+Tealium Prismライブラリはモジュール式のアーキテクチャを採用しています。リソースの使用量を抑えるため、必要なモジュールのみをインストールしてください。すべてのモジュールはCoreモジュールに依存します。
 
 ## 利用可能なモジュール
 
@@ -12,40 +12,40 @@ Tealium Prismライブラリはモジュール式アーキテクチャを採用�
 | モジュール | パッケージ | 説明 |
 | :--- | :--- | :--- |
 | Core | `prism-core` | 必須。Tealiumインスタンス、構成、トラッキング、データレイヤーを提供します。 |
-| [Lifecycle](https://docs.tealium.com/ja/platforms/prism-mobile/module-list/lifecycle/) | `prism-lifecycle` | 起動、ウェイク、スリープなど、アプリのライフサイクルイベントを追跡します。 |
-| [Context API](https://docs.tealium.com/ja/platforms/prism-mobile/module-list/context-api/) | `prism-context-api` | 顧客データプラットフォーム（CDP）からリアルタイムの訪問プロファイルにアクセスできるようにします。 |
+| [Lifecycle](https://docs.tealium.com/ja/platforms/prism-mobile/module-list/lifecycle/) | `prism-lifecycle` | 起動、復帰、スリープなど、アプリのライフサイクルイベントをトラッキングします。 |
+| [Context API](https://docs.tealium.com/ja/platforms/prism-mobile/module-list/context-api/) | `prism-context-api` | リアルタイムの訪問プロファイルへのアクセスを提供します。 |
 | [AppData](https://docs.tealium.com/ja/platforms/prism-mobile/module-list/appdata/) | `prism-core` | アプリ名、バージョン、ビルド番号など、アプリレベルのデータを収集します。 |
 | [Collect](https://docs.tealium.com/ja/platforms/prism-mobile/module-list/collect/) | `prism-core` | イベントをTealium Collectエンドポイントに送信します。 |
-| [ConnectivityData](https://docs.tealium.com/ja/platforms/prism-mobile/module-list/connectivitydata/) | `prism-core` | ネットワークタイプなど、デバイスの接続情報を収集します。 |
+| [ConnectivityData](https://docs.tealium.com/ja/platforms/prism-mobile/module-list/connectivitydata/) | `prism-core` | ネットワークの種類など、デバイスの接続情報を収集します。 |
 | [DeepLink](https://docs.tealium.com/ja/platforms/prism-mobile/module-list/deep-link/) | `prism-core` | ディープリンクURLを処理し、ディープリンクデータをデータレイヤーに渡します。 |
-| [DeviceData](https://docs.tealium.com/ja/platforms/prism-mobile/module-list/devicedata/) | `prism-core` | モデル、OSバージョン、画面解像度などのデバイス情報を収集します。 |
+| [DeviceData](https://docs.tealium.com/ja/platforms/prism-mobile/module-list/devicedata/) | `prism-core` | モデル、OSバージョン、画面解像度など、デバイス情報を収集します。 |
 | [TimeData](https://docs.tealium.com/ja/platforms/prism-mobile/module-list/timedata/) | `prism-core` | トラッキング呼び出しにタイムスタンプデータを追加します。 |
-| Trace | `prism-core` | デバッグと検証に使用するトレースセッションを有効にします。 |
+| Trace | `prism-core` | デバッグと検証のためのトレースセッションを有効にします。 |
 
 
 | モジュール | パッケージ | 説明 |
 | :--- | :--- | :--- |
 | Core | `TealiumPrismCore` | 必須。Tealiumインスタンス、構成、トラッキング、データレイヤーを提供します。 |
-| [Lifecycle](https://docs.tealium.com/ja/platforms/prism-mobile/module-list/lifecycle/) | `TealiumPrismLifecycle` | 起動、ウェイク、スリープなど、アプリのライフサイクルイベントを追跡します。 |
-| [Context API](https://docs.tealium.com/ja/platforms/prism-mobile/module-list/context-api/) | `TealiumPrismContextAPI` | CDPからリアルタイムの訪問プロファイルにアクセスできるようにします。 |
+| [Lifecycle](https://docs.tealium.com/ja/platforms/prism-mobile/module-list/lifecycle/) | `TealiumPrismLifecycle` | 起動、復帰、スリープなど、アプリのライフサイクルイベントをトラッキングします。 |
+| [Context API](https://docs.tealium.com/ja/platforms/prism-mobile/module-list/context-api/) | `TealiumPrismContextAPI` | リアルタイムの訪問プロファイルへのアクセスを提供します。 |
 | [AppData](https://docs.tealium.com/ja/platforms/prism-mobile/module-list/appdata/) | `TealiumPrismCore` | アプリ名、バージョン、ビルド番号など、アプリレベルのデータを収集します。 |
 | [Collect](https://docs.tealium.com/ja/platforms/prism-mobile/module-list/collect/) | `TealiumPrismCore` | イベントをTealium Collectエンドポイントに送信します。 |
-| [ConnectivityData](https://docs.tealium.com/ja/platforms/prism-mobile/module-list/connectivitydata/) | `TealiumPrismCore` | ネットワークタイプなど、デバイスの接続情報を収集します。 |
+| [ConnectivityData](https://docs.tealium.com/ja/platforms/prism-mobile/module-list/connectivitydata/) | `TealiumPrismCore` | ネットワークの種類など、デバイスの接続情報を収集します。 |
 | [DeepLink](https://docs.tealium.com/ja/platforms/prism-mobile/module-list/deep-link/) | `TealiumPrismCore` | ディープリンクURLを処理し、ディープリンクデータをデータレイヤーに渡します。 |
-| [DeviceData](https://docs.tealium.com/ja/platforms/prism-mobile/module-list/devicedata/) | `TealiumPrismCore` | モデル、OSバージョン、画面解像度などのデバイス情報を収集します。 |
+| [DeviceData](https://docs.tealium.com/ja/platforms/prism-mobile/module-list/devicedata/) | `TealiumPrismCore` | モデル、OSバージョン、画面解像度など、デバイス情報を収集します。 |
 | DataLayer | `TealiumPrismCore` | 拡張データレイヤー操作と永続化を提供します。 |
 | [TimeData](https://docs.tealium.com/ja/platforms/prism-mobile/module-list/timedata/) | `TealiumPrismCore` | トラッキング呼び出しにタイムスタンプデータを追加します。 |
-| Trace | `TealiumPrismCore` | デバッグと検証に使用するトレースセッションを有効にします。 |
+| Trace | `TealiumPrismCore` | デバッグと検証のためのトレースセッションを有効にします。 |
 
 
 React Nativeモジュールはnpmパッケージです。アプリに必要なパッケージのみをインストールしてください。
 
 | モジュール | パッケージ | 説明 |
 | :--- | :--- | :--- |
-| Core | `@tealium/prism-react-native` | 必須。ネイティブのiOSおよびAndroid Prism SDKをラップし、Tealiumインスタンス、トラッキング、データレイヤーを提供します。 |
-| Lifecycle | `@tealium/prism-react-native-lifecycle` | 起動、ウェイク、スリープなど、アプリのライフサイクルイベントを追跡します。 |
+| Core | `@tealium/prism-react-native` | 必須。iOSおよびAndroidのネイティブPrism SDKをラップし、Tealiumインスタンス、トラッキング、データレイヤーを提供します。 |
+| Lifecycle | `@tealium/prism-react-native-lifecycle` | 起動、復帰、スリープなど、アプリのライフサイクルイベントをトラッキングします。 |
 
-モジュールの有効化は個々のパッケージではなく、Tealium構成JSONによって制御されます。
+モジュールの有効化は、個別のパッケージではなくTealium構成JSONによって制御されます。
 
 
 
@@ -56,16 +56,16 @@ React Nativeモジュールはnpmパッケージです。アプリに必要な�
 Prism BOMと必要なモジュールを`build.gradle`ファイルに追加します。
 
 ```kotlin
-implementation(platform("com.tealium.prism:prism-bom:0.7.0"))
+implementation(platform("com.tealium.prism:prism-bom:0.8.0"))
 implementation("com.tealium.prism:prism-core")
 implementation("com.tealium.prism:prism-lifecycle")
 ```
 
 
-Swiftパッケージの依存関係を追加するときに必要なモジュールを選択するか、CocoaPodsのPodfileで指定します。
+Swiftパッケージの依存関係を追加するときに必要なモジュールを選択するか、CocoaPods用のPodfileで指定します。
 
 
-npmを使用してCoreパッケージをインストールします。
+npmを使用してコアパッケージをインストールします。
 
 ```bash
 npm install @tealium/prism-react-native
@@ -77,7 +77,7 @@ Lifecycleモジュールを追加するには、次のコマンドを実行し�
 npm install @tealium/prism-react-native-lifecycle
 ```
 
-ネイティブiOSの依存関係をインストールします。
+iOSのネイティブ依存関係をインストールします。
 
 ```bash
 cd ios && pod install
@@ -94,7 +94,7 @@ UIでモジュールを追加するには、次の手順を実行します。
 1. Tealiumモバイルプロファイルに移動します。
 1. **モジュール**に移動します。
 1. **モジュールを追加**を選択し、マーケットプレイスからモジュールを選択します。
-1. モジュール構成を構成します。
+1. モジュールの構成を構成します。
 1. 変更を保存してパブリッシュします。
 
 SDKは、次回のリモート構成の更新時またはアプリの起動時に、更新されたモジュール構成を取得します。

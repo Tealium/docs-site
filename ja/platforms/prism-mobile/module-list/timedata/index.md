@@ -11,11 +11,11 @@ TimeDataモジュールは、すべてのトラッキング呼び出しにタイ
 
 | 変数 | 説明 | 例 |
 | :--- | :--- | :--- |
-| `tealium_timestamp_epoch` | 秒単位のUnixタイムスタンプ | `1746547200` |
-| `tealium_timestamp_epoch_milliseconds` | ミリ秒単位のUnixタイムスタンプ | `1746547200000` |
+| `tealium_timestamp_epoch` | Unixタイムスタンプ（秒単位） | `1746547200` |
+| `tealium_timestamp_epoch_milliseconds` | Unixタイムスタンプ（ミリ秒単位） | `1746547200000` |
 | `tealium_timestamp_local` | ISO 8601形式のローカル時刻 | `"2025-05-06T07:30:45"` |
-| `tealium_timestamp_local_with_offset` | タイムゾーンオフセットを含むISO 8601形式のローカル時刻 | `"2025-05-06T07:30:45-07:00"` |
-| `tealium_timestamp_offset` | 10進数の時間単位で表したタイムゾーンオフセット | `-7` |
+| `tealium_timestamp_local_with_offset` | タイムゾーンオフセット付きのISO 8601形式のローカル時刻 | `"2025-05-06T07:30:45-07:00"` |
+| `tealium_timestamp_offset` | 10進数の時間単位によるタイムゾーンオフセット | `-7` |
 | `tealium_timestamp_timezone` | タイムゾーン識別子 | `"America/Los_Angeles"` |
 | `tealium_timestamp_utc` | ISO 8601形式のUTC時刻 | `"2025-05-06T14:30:45Z"` |
 
@@ -26,7 +26,7 @@ TimeDataモジュールは、すべてのトラッキング呼び出しにタイ
 TimeDataモジュールは`prism-core`に含まれています。`build.gradle`ファイルに追加します。
 
 ```kotlin
-implementation(platform("com.tealium.prism:prism-bom:0.7.0"))
+implementation(platform("com.tealium.prism:prism-bom:0.8.0"))
 implementation("com.tealium.prism:prism-core")
 ```
 

@@ -34,6 +34,8 @@ Studio requires the following:
 * Tealium Studio enabled for your profile.
 * **Viewer** access to Tealium Studio.
 
+Studio is not currently available for accounts provisioned in the `ap-east-1` (Hong Kong) region.
+
 For instructions on enabling AI features, see [Tealium AI Features](https://docs.tealium.com/ai-features/).
 
 ## Enable Studio

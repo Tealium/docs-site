@@ -56,7 +56,7 @@ Module enablement is controlled by your Tealium settings JSON, not by individual
 Add the Prism BOM and the modules you need to your `build.gradle` file:
 
 ```kotlin
-implementation(platform("com.tealium.prism:prism-bom:0.7.0"))
+implementation(platform("com.tealium.prism:prism-bom:0.8.0"))
 implementation("com.tealium.prism:prism-core")
 implementation("com.tealium.prism:prism-lifecycle")
 ```

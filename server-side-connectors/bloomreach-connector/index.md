@@ -24,9 +24,9 @@ The API secret.
 * **Project token**  
 Your project token. You can find this in the Engagement web app under **Project settings > Access management > API**.
 * **API Domain**  
+Your Bloomreach API domain. The default value is `https://api-engagement.bloomreach.com`.
 
 After you configure the connector, click **Done**.
-Your Bloomreach API domain. The default value is `https://api-engagement.bloomreach.com`.
 
 ## Batch limits
 
@@ -40,8 +40,8 @@ This action uses batched requests to support high-volume data transfers to the v
 
 | Action name | Visitor profile | Event data |
 | --- | :---: | :---: |
-| Update Customer Properties | ✓ | ✗ |
-| Update Customer Properties Batch | ✓ | ✗ |
+| Update Customer Properties | ✓ | ✓ |
+| Update Customer Properties Batch | ✓ | ✓ |
 | Add Event | ✓ | ✓ |
 | Add Event Batch | ✓ | ✓ |
 | Trigger Transactional Email | ✓ | ✓ |
@@ -53,11 +53,20 @@ The following section describes how to set up parameters and options for each ac
 
 ### Update Customer Properties
 
+Update customer properties in Bloomreach. With Event Streaming, this action is triggered for every matching event, so limit the trigger to events that change a customer property. For high event volumes, use the **Update Customer Properties Batch** action.
+
 #### Customer IDs
 
 | **Parameter** | **Description** |
 | --- | --- |
-| Registered | (Required) Hard or soft IDs. |
+| Registered | (Required) One or more hard or soft IDs. Select **Registered**, or type another ID name configured in your Bloomreach project (for example, `email` or `cookie`). |
+
+You can map multiple customer IDs in a single action. The connector sends all mapped IDs in the same request so Bloomreach can link anonymous and known profiles:
+
+* The ID name must match the name in the Bloomreach project exactly. The connector sends the value as typed.
+* Bloomreach hard IDs are case-sensitive. Lowercase values such as email addresses or registered IDs before mapping.
+* If a mapped ID has no value for an event, the connector omits that ID and still sends the others. At least one ID must have a value or the action fails.
+* Each ID name must be unique within an action. A second row with the same name replaces the first.
 
 #### Properties
 
@@ -77,11 +86,20 @@ The following section describes how to set up parameters and options for each ac
 
 ### Update Customer Properties Batch
 
+Update customer properties in Bloomreach in batches. With Event Streaming, this action is triggered for every matching event, so limit the trigger to events that change a customer property.
+
 #### Customer IDs
 
 | **Parameter** | **Description** |
 | --- | --- |
-| Registered | (Required) Hard or soft IDs. |
+| Registered | (Required) One or more hard or soft IDs. Select **Registered**, or type another ID name configured in your Bloomreach project (for example, `email` or `cookie`). |
+
+You can map multiple customer IDs in a single action. The connector sends all mapped IDs in the same request so Bloomreach can link anonymous and known profiles:
+
+* The ID name must match the name in the Bloomreach project exactly. The connector sends the value as typed.
+* Bloomreach hard IDs are case-sensitive. Lowercase values such as email addresses or registered IDs before mapping.
+* If a mapped ID has no value for an event, the connector omits that ID and still sends the others. At least one ID must have a value or the action fails.
+* Each ID name must be unique within an action. A second row with the same name replaces the first.
 
 #### Properties
 
@@ -111,13 +129,20 @@ The following section describes how to set up parameters and options for each ac
 
 | **Parameter** | **Description** |
 | --- | --- |
-| Registered | (Required) Hard or soft IDs. |
+| Registered | (Required) One or more hard or soft IDs. Select **Registered**, or type another ID name configured in your Bloomreach project (for example, `email` or `cookie`). |
+
+You can map multiple customer IDs in a single action. The connector sends all mapped IDs in the same request so Bloomreach can link anonymous and known profiles:
+
+* The ID name must match the name in the Bloomreach project exactly. The connector sends the value as typed.
+* Bloomreach hard IDs are case-sensitive. Lowercase values such as email addresses or registered IDs before mapping.
+* If a mapped ID has no value for an event, the connector omits that ID and still sends the others. At least one ID must have a value or the action fails.
+* Each ID name must be unique within an action. A second row with the same name replaces the first.
 
 #### Properties
 
 | **Parameter** | **Description** |
 | --- | --- |
-| Timestamp | UNIX timestamp of when the event was created (seconds). If not provided, the current time is used. Timestamp supports a date-time in an ISO 8601 format. The value should be in seconds as there is no automatic recognition of milliseconds based on character number. |
+| Timestamp | UNIX timestamp of when the event was created (seconds). If not provided, the current time is used. Timestamp supports a date-time in ISO 8601 format. Use seconds. The connector does not detect milliseconds automatically. |
 
 ### Add Event Batch
 
@@ -131,13 +156,20 @@ The following section describes how to set up parameters and options for each ac
 
 | **Parameter** | **Description** |
 | --- | --- |
-| Registered | (Required) Hard or soft IDs. |
+| Registered | (Required) One or more hard or soft IDs. Select **Registered**, or type another ID name configured in your Bloomreach project (for example, `email` or `cookie`). |
+
+You can map multiple customer IDs in a single action. The connector sends all mapped IDs in the same request so Bloomreach can link anonymous and known profiles:
+
+* The ID name must match the name in the Bloomreach project exactly. The connector sends the value as typed.
+* Bloomreach hard IDs are case-sensitive. Lowercase values such as email addresses or registered IDs before mapping.
+* If a mapped ID has no value for an event, the connector omits that ID and still sends the others. At least one ID must have a value or the action fails.
+* Each ID name must be unique within an action. A second row with the same name replaces the first.
 
 #### Properties
 
 | **Parameter** | **Description** |
 | --- | --- |
-| Timestamp | UNIX timestamp of when the event was created (seconds). If not provided, the current time is used. Timestamp supports a date-time in an ISO 8601 format. The value should be in seconds as there is no automatic recognition of milliseconds based on character number. |
+| Timestamp | UNIX timestamp of when the event was created (seconds). If not provided, the current time is used. Timestamp supports a date-time in ISO 8601 format. Use seconds. The connector does not detect milliseconds automatically. |
 
 ### Trigger Transactional Email
 
@@ -145,48 +177,48 @@ The following section describes how to set up parameters and options for each ac
 
 | **Parameter** | **Description** |
 | --- | --- |
-| Integration ID | The ID of your email service provider integration. This can be found in the URL of the selected integration. |
+| Integration ID | The ID of your email service provider integration. The ID appears in the URL of the selected integration. |
 
 #### Integrations
 
 | **Parameter** | **Description** |
 | --- | --- |
 | ID | (Required) The ID of the email service provider integration. |
-| Sender Address | (Required) Email address that will be used as the email’s sender for this integration, overriding any other ways of supplying this parameter. |
+| Sender Address | (Required) The email address used as the sender for this integration, overriding any other sender settings. |
 
 #### Email Content
 
 | **Parameter** | **Description** |
 | --- | --- |
-| Template ID | The ID of the email template that you want to send out. This can be found in the URL in the selected predefined template. |
-| Subject | Define the email subject. Jinja is not evaluated in this field. |
+| Template ID | The ID of the email template to send. The ID appears in the URL of the selected template. |
+| Subject | The email subject. Jinja is not evaluated in this field. |
 | Sender Address | The email address of the sender. |
-| Sender Name | This is usually a first name of the sender. |
+| Sender Name | The sender's first name. |
 | Attachments Filename | The name of the attachment. |
 | Attachments Content | Base64 encoded content of your file. |
 | Attachments Content Type | The format of your attachments. |
-| Html | Define the content of the email between the `<html>` and `</html>` tags. You can include CSS content. is also accepted. Jinja is not evaluated in this field. |
-| Email Content Parameters | Provide all the required data for email personalization used in the template. Format: `param_name`:"value". For example: `first_name`:"Marian" |
+| HTML | The HTML content of the email, between the `<html>` and `</html>` tags. CSS is supported. Jinja is not evaluated in this field. |
+| Email Content Parameters | Data for email personalization used in the template. Format: `param_name`:"value". For example: `first_name`:"Marian". |
 | Campaign Name | The name of the email campaign. |
 
 #### Recipient
 
 | **Parameter** | **Description** |
 | --- | --- |
-| Email | Specify the email of the customer. If the email is not provided, it is taken from the customer profile in Bloomreach Engagement based on the customer ID. |
+| Email | The customer's email address. If not provided, it is taken from the customer profile in Bloomreach Engagement based on the customer ID. |
 | Language | Language version of your template. If the template has several language versions created, you can choose which one to use for this email. |
 
-#### Recipient Customer IDs
+#### Recipient customer IDs
 
 | **Parameter** | **Description** |
 | --- | --- |
-| Transfer Identity | Whether link transfer ability should be enabled. Possible values:<ul><li>`Enabled` - default value, appends `iitt` parameter, which identifies on all clicks.</li><li>`Disabled` - appends nothing to the links, no identity transfer.</li><li>`First Click` - appends `xnpe_tifc`, which identifies on first click only.</li></ul> |
+| Transfer Identity | Whether link transfer is enabled. Possible values:<ul><li>`Enabled` - default value, appends `iitt` parameter, which identifies on all clicks.</li><li>`Disabled` - appends nothing to the links, no identity transfer.</li><li>`First Click` - appends `xnpe_tifc`, which identifies on first click only.</li></ul> |
 
-#### Email Template Settings
+#### Email template settings
 
 | **Parameter** | **Description** |
 | --- | --- |
-| Transfer User Identity | Whether link transfer ability should be enabled. Possible values:<ul><li>`enabled` (default value)</li><li>`disabled`</li><li>`iitt` - do not transfer identity into the link.</li></ul> This setting is the same as the `transferidentity` parameter directly in the body of the request. Note that only one can be specified. Specifying transfer identity as part of the settings as well as alone will result in an error. |
+| Transfer User Identity | Whether link transfer is enabled. Possible values:<ul><li>`enabled` (default value)</li><li>`disabled`</li><li>`iitt`: do not transfer identity into the link.</li></ul> This setting is the same as the `transferidentity` parameter directly in the body of the request. Specify it in one place only. Specifying transfer identity in both places causes an error. |
 | Consent Category | To respect the consent in the Engagement platform, specify the consent category of the customer. |
 | Consent Category Tracking | To respect the tracking consent in the Engagement platform, specify the tracking consent category of the customer. |
 | Email Template Custom Event Properties | Custom attributes. |
@@ -195,34 +227,42 @@ The following section describes how to set up parameters and options for each ac
 
 ### Trigger Transactional SMS
 
-#### SmsContent
+#### SMS Content
 
 | **Parameter** | **Description** |
 | --- | --- |
-| Template ID | The ID of the SMS template you want to send. This can be found in the URL in the selected predefined template. |
+| Template ID | The ID of the SMS template to send. The ID appears in the URL of the selected template. |
 | Message | Content of the SMS message. |
 | Max Message Parts | The maximum allowed number of message parts. If exceeded, the SMS message is not sent. Minimum value: `1`, Maximum value: `8`, Default value: `8`. |
 | Sender | Your sender phone number. |
-| Sms Content Parameters | Provide all the required data for SMS personalization used in the template. Format: `param_name`:"value". For example: `first_name`:"Marian". |
+| SMS Content Parameters | Data for SMS personalization used in the template. Format: `param_name`:"value". For example: `first_name`:"Marian". |
 | Campaign Name | Name of the SMS campaign. |
 
 #### Recipient
 
 | **Parameter** | **Description** |
 | --- | --- |
-| Phone | Specify the phone number of the customer. If the phone number is not provided, it is taken from the customer profile in Bloomreach Engagement based on the customer ID. |
+| Phone | The customer's phone number. If not provided, it is taken from the customer profile in Bloomreach Engagement based on the customer ID. |
 | Language | Language version of your template. If the template has several language versions created, you can choose which one to use for this SMS. |
 
-#### Recipient Customer IDs
+#### Recipient customer IDs
 
 | **Parameter** | **Description** |
 | --- | --- |
+| Registered | (Required) One or more hard or soft IDs. Select **Registered**, or type another ID name configured in your Bloomreach project (for example, `email` or `cookie`). |
 
-#### SMS Template Settings
+You can map multiple customer IDs in a single action. The connector sends all mapped IDs in the same request so Bloomreach can link anonymous and known profiles:
+
+* The ID name must match the name in the Bloomreach project exactly. The connector sends the value as typed.
+* Bloomreach hard IDs are case-sensitive. Lowercase values such as email addresses or registered IDs before mapping.
+* If a mapped ID has no value for an event, the connector omits that ID and still sends the others. At least one ID must have a value or the action fails.
+* Each ID name must be unique within an action. A second row with the same name replaces the first.
+
+#### SMS template settings
 
 | **Parameter** | **Description** |
 | --- | --- |
-| Transfer User Identity | Whether link transfer ability should be enabled. Possible values:<ul><li>`enabled` (default value)</li><li>`disabled`</li><li>`iitt` - do not transfer identity into the link.</li></ul> This setting is the same as the `transferidentity` parameter directly in the body of the request. Note that only one can be specified. Specifying transfer identity as part of the settings as well as alone will result in an error. |
+| Transfer User Identity | Whether link transfer is enabled. Possible values:<ul><li>`enabled` (default value)</li><li>`disabled`</li><li>`iitt`: do not transfer identity into the link.</li></ul> This setting is the same as the `transferidentity` parameter directly in the body of the request. Specify it in one place only. Specifying transfer identity in both places causes an error. |
 | Consent Category | To respect the consent in the Engagement platform, specify the consent category of the customer. |
 | Consent Category Tracking | To respect the tracking consent in the Engagement platform, specify the tracking consent category of the customer. |
 | SMS Template Custom Event Properties | Custom attributes. |

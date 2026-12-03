@@ -97,7 +97,43 @@ For Classic actions, concurrent writing to the same table by more than one feed 
 
 Current (HPA) actions use Snowflake Elastic Channels, which support concurrent writers to the same pipe. The per-table concurrency recommendation does not apply to HPA actions.
 
-HPA delivery can result in duplicate rows. If Snowflake does not confirm a batch within 10 seconds, the connector retries the batch. If Snowflake later commits the original attempt, the rows land twice. We recommend that you deduplicate downstream on an event ID.
+### HPA delivery guarantee
+
+HPA uses at-least-once delivery. The connector does not guarantee exactly-once delivery, so duplicate rows can occur.
+
+The connector appends rows to the Elastic Channel (see [Architectures](#architectures)) without offset tokens. Snowflake uses offset tokens to detect and discard duplicate writes. However, using offset tokens with concurrent batches on the same pipe can cause batches to discard each other's data. To support concurrent writes, the connector omits offset tokens, which means the connector can write retried batches more than once.
+
+If Snowflake does not acknowledge a batch within 10 seconds, the connector retries the entire batch. If Snowflake commits the original batch after the timeout, the retry can create duplicate rows. Repeated timeouts can result in multiple copies of the same batch.
+
+The upstream delivery layer also uses at-least-once delivery, so duplicate events can reach the connector before it sends them to Snowflake.
+
+Using a named pipe (see [Create Pipe](#create-pipe)) instead of the default `<TABLE_NAME>-STREAMING` pipe does not prevent duplicates. Both pipe types use the same send path.
+
+### Deduplicate HPA rows
+
+We recommend deduplicating downstream using a unique identifier in the target table.
+
+For the **Send Entire Event Data** action, the connector includes a `tealium_event_id` UUID in the VARIANT payload for each event. Use this field to identify duplicate events:
+
+```sql
+QUALIFY ROW_NUMBER() OVER (
+  PARTITION BY <payload_column>:tealium_event_id
+  ORDER BY <timestamp_column>
+) = 1
+```
+
+For the **Send Entire Visitor Data** action, the connector does not add a unique identifier for each row. To keep the most recent snapshot for each visitor, use the `visitor_id` field in the VARIANT payload:
+
+```sql
+QUALIFY ROW_NUMBER() OVER (
+  PARTITION BY <payload_column>:visitor_id
+  ORDER BY <timestamp_column> DESC
+) = 1
+```
+
+Replace `<payload_column>` with the name of your VARIANT column and `<timestamp_column>` with the name of your timestamp column.
+
+For custom actions, use the column mapped to your unique identifier. You can apply these patterns in a downstream `MERGE` statement or dynamic table.
 
 ## Snowflake native app
 

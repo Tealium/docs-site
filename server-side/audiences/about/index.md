@@ -89,7 +89,7 @@ Fill an audience is not available in the following cases:
 
 * **Audience conditions with visit attributes**: Visit attributes are transitory and do not persist after the visitor's session ends, so they cannot be re-evaluated during an audience fill. If visit attributes are used in an audience condition, the **Fill Audience** checkbox is unavailable.
 * **Data Cloud Activation deployments**: Fill an audience is not supported for Data Cloud Activation.
-* **Unsupported regions**: Fill an audience is not available in the `ap-southeast-1` (Hong Kong) region or the `me-central-1` (UAE) region.
+* **Unsupported regions**: Fill an audience is not available for accounts provisioned in the `ap-east-1` (Hong Kong) region or the `me-central-1` (UAE) region.
 
 ## Audience conditions and segments
 

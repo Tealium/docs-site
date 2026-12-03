@@ -806,7 +806,13 @@
                     <a href="../../TealiumPrismCore/Enums/CommandError.html" class="db link pr2 pv2 text-color-primary hover-primary-color">CommandError</a>
                   </li>
                   <li class="nav-group-task relative w-100 hover-accent-color-light fw3 f5 ind2">
+                    <a href="../../TealiumPrismCore/Enums/ComparableUtils.html" class="db link pr2 pv2 text-color-primary hover-primary-color">ComparableUtils</a>
+                  </li>
+                  <li class="nav-group-task relative w-100 hover-accent-color-light fw3 f5 ind2">
                     <a href="../../TealiumPrismCore/Enums/ConversionError.html" class="db link pr2 pv2 text-color-primary hover-primary-color">ConversionError</a>
+                  </li>
+                  <li class="nav-group-task relative w-100 hover-accent-color-light fw3 f5 ind2">
+                    <a href="../../TealiumPrismCore/Enums/ExtractionError.html" class="db link pr2 pv2 text-color-primary hover-primary-color">ExtractionError</a>
                   </li>
                   <li class="nav-group-task relative w-100 hover-accent-color-light fw3 f5 ind2">
                     <a href="../../TealiumPrismCore/Enums/LenientConverters.html" class="db link pr2 pv2 text-color-primary hover-primary-color">LenientConverters</a>
@@ -989,10 +995,15 @@
 
                 </div>
               </div>
-            <p>Base class for synchronous commands that preserves typed throws.</p>
+            <p>Base class for synchronous commands.</p>
 
-<p>Subclass this and override <code>execute(payload:) throws(CommandError)</code> for commands
-that complete their work synchronously (e.g. setting a user property, logging an event).</p>
+<p>Subclass this and override <code>execute(payload:)</code> for commands that complete their work
+synchronously (e.g. setting a user property, logging an event).
+The override can call the <code><a href="../../TealiumPrismCore/Protocols/DataItemExtractor.html">DataItemExtractor</a></code> helpers directly and throw <code><a href="../../TealiumPrismCore/Enums/CommandError.html">CommandError</a></code>s.
+A thrown error is passed to the completion and reported as described on <code><a href="../../TealiumPrismCore/Protocols/Command.html">Command</a></code>.</p>
+
+<p>The override is untyped so that commands can mix helpers throwing <code><a href="../../TealiumPrismCore/Enums/ExtractionError.html">ExtractionError</a></code>
+with their own <code><a href="../../TealiumPrismCore/Enums/CommandError.html">CommandError</a></code>s without converting at each call site.</p>
 
 <p>The protocol requirement is handled by a <code>final</code> wrapper — subclasses cannot
 accidentally override the wrong overload.</p>
@@ -1073,9 +1084,9 @@ accidentally override the wrong overload.</p>
                 <li class="item">
                   <div>
                     <code>
-                    <a name="/s:16TealiumPrismCore11SyncCommandC7execute7payload10completionAA10Disposable_pAA10DataObjectV_yAA0E5ErrorOSgctF"></a>
+                    <a name="/s:16TealiumPrismCore11SyncCommandC7execute7payload10completionAA10Disposable_pAA10DataObjectV_ys5Error_pSgctF"></a>
                     <a name="//apple_ref/swift/Method/execute(payload:completion:)" class="dashAnchor"></a>
-                    <a class="token" href="#/s:16TealiumPrismCore11SyncCommandC7execute7payload10completionAA10Disposable_pAA10DataObjectV_yAA0E5ErrorOSgctF">execute(payload:<wbr>completion:<wbr>)</a>
+                    <a class="token" href="#/s:16TealiumPrismCore11SyncCommandC7execute7payload10completionAA10Disposable_pAA10DataObjectV_ys5Error_pSgctF">execute(payload:<wbr>completion:<wbr>)</a>
                     </code>
                   </div>
                   <div class="height-container">
@@ -1090,7 +1101,7 @@ accidentally override the wrong overload.</p>
                         <h4>Declaration</h4>
                         <div class="language">
                           <p class="aside-title">Swift</p>
-                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">final</span> <span class="kd">func</span> <span class="nf">execute</span><span class="p">(</span><span class="nv">payload</span><span class="p">:</span> <span class="kt"><a href="../../TealiumPrismCore/Structs/DataObject.html">DataObject</a></span><span class="p">,</span> <span class="nv">completion</span><span class="p">:</span> <span class="kd">@escaping</span> <span class="p">(</span><span class="kt"><a href="../../TealiumPrismCore/Enums/CommandError.html">CommandError</a></span><span class="p">?)</span> <span class="o">-&gt;</span> <span class="kt">Void</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">any</span> <span class="kt"><a href="../../TealiumPrismCore/Protocols/Disposable.html">Disposable</a></span></code></pre>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">final</span> <span class="kd">func</span> <span class="nf">execute</span><span class="p">(</span><span class="nv">payload</span><span class="p">:</span> <span class="kt"><a href="../../TealiumPrismCore/Structs/DataObject.html">DataObject</a></span><span class="p">,</span> <span class="nv">completion</span><span class="p">:</span> <span class="kd">@escaping</span> <span class="p">(</span><span class="kt">Error</span><span class="p">?)</span> <span class="o">-&gt;</span> <span class="kt">Void</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">any</span> <span class="kt"><a href="../../TealiumPrismCore/Protocols/Disposable.html">Disposable</a></span></code></pre>
 
                         </div>
                       </div>
@@ -1100,9 +1111,9 @@ accidentally override the wrong overload.</p>
                 <li class="item">
                   <div>
                     <code>
-                    <a name="/s:16TealiumPrismCore11SyncCommandC7execute7payloadyAA10DataObjectV_tAA0E5ErrorOYKF"></a>
+                    <a name="/s:16TealiumPrismCore11SyncCommandC7execute7payloadyAA10DataObjectV_tKF"></a>
                     <a name="//apple_ref/swift/Method/execute(payload:)" class="dashAnchor"></a>
-                    <a class="token" href="#/s:16TealiumPrismCore11SyncCommandC7execute7payloadyAA10DataObjectV_tAA0E5ErrorOYKF">execute(payload:<wbr>)</a>
+                    <a class="token" href="#/s:16TealiumPrismCore11SyncCommandC7execute7payloadyAA10DataObjectV_tKF">execute(payload:<wbr>)</a>
                     </code>
                   </div>
                   <div class="height-container">
@@ -1113,7 +1124,8 @@ accidentally override the wrong overload.</p>
                         <p>Override this for synchronous command logic.</p>
 <div class="aside aside-throws">
     <p class="aside-title">Throws</p>
-    <code><a href="../../TealiumPrismCore/Enums/CommandError.html">CommandError</a></code> if validation fails or required parameters are missing.
+    A <code><a href="../../TealiumPrismCore/Enums/CommandError.html">CommandError</a></code> if validation fails, an <code><a href="../../TealiumPrismCore/Enums/ExtractionError.html">ExtractionError</a></code> if a required parameter can&rsquo;t be read,
+or any other error. It is passed to the completion and reported as described on <code><a href="../../TealiumPrismCore/Protocols/Command.html">Command</a></code>.
 
 </div>
 
@@ -1122,7 +1134,7 @@ accidentally override the wrong overload.</p>
                         <h4>Declaration</h4>
                         <div class="language">
                           <p class="aside-title">Swift</p>
-                          <pre class="highlight swift"><code><span class="kd">open</span> <span class="kd">func</span> <span class="nf">execute</span><span class="p">(</span><span class="nv">payload</span><span class="p">:</span> <span class="kt"><a href="../../TealiumPrismCore/Structs/DataObject.html">DataObject</a></span><span class="p">)</span> <span class="nf">throws</span><span class="p">(</span><span class="kt"><a href="../../TealiumPrismCore/Enums/CommandError.html">CommandError</a></span><span class="p">)</span></code></pre>
+                          <pre class="highlight swift"><code><span class="kd">open</span> <span class="kd">func</span> <span class="nf">execute</span><span class="p">(</span><span class="nv">payload</span><span class="p">:</span> <span class="kt"><a href="../../TealiumPrismCore/Structs/DataObject.html">DataObject</a></span><span class="p">)</span> <span class="k">throws</span></code></pre>
 
                         </div>
                       </div>
@@ -1135,7 +1147,7 @@ accidentally override the wrong overload.</p>
         </div>
         <div class="mv30 nested-links overflow-hidden dn-p">
         <section id="footer">
-          <p>&copy; 2026 <a class="link" href="https://www.tealium.com" target="_blank" rel="external noopener">Tealium</a>. All rights reserved. (Last updated: 2026-10-16)</p>
+          <p>&copy; 2026 <a class="link" href="https://www.tealium.com" target="_blank" rel="external noopener">Tealium</a>. All rights reserved. (Last updated: 2026-11-23)</p>
           <p>Generated by <a class="link" href="https://github.com/realm/jazzy" target="_blank" rel="external noopener">jazzy ♪♫ v0.15.4</a>, a <a class="link" href="https://realm.io" target="_blank" rel="external noopener">Realm</a> project.</p>
         </section>
         </div>

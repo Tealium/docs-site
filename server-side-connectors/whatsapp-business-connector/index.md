@@ -8,7 +8,7 @@ url: https://docs.tealium.com/server-side-connectors/whatsapp-business-connector
 This connector uses the following vendor API:
 
 * API Name: Facebook Graph API - WhatsApp Business API
-* API Version: v25.0
+* API Version: v26.0
 * API Endpoint: `https://graph.facebook.com`
 * Documentation: [WhatsApp Business Platform Cloud API](https://developers.facebook.com/docs/whatsapp/cloud-api)
 

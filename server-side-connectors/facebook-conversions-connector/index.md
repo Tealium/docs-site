@@ -28,7 +28,7 @@ The Facebook Pixel tag automatically hashes user data. If you are converting Fac
 This connector uses the following vendor API:
 
 * API Name: Facebook Graph API - Facebook Pixel
-* API Version: v25.0
+* API Version: v26.0
 * API Endpoint: `https://graph.facebook.com`
 
 ## Configuration

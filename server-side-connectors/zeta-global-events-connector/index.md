@@ -78,7 +78,7 @@ Optional. Map Tealium attributes to keys in `activity.properties`.
 | Item URL | The item URL, mapped to `properties.items[].url`. |
 | Disable E-commerce Automapping | By default, Tealium e-commerce variables (`_corder`, `_cprod`, `_csku`, `_cprice`, `_cquan`, `_cprodname`, `_ccat`, `_ccat2`, `dom.url`) are automatically mapped into `activity.properties`. Select this checkbox to disable e-commerce automapping. Explicit Properties Data mappings always take precedence over automapping. |
 
-The Item fields (**Item ID** through **Item URL**) are combined by index position to build each item object in `properties.items[]`. Each Item attribute must resolve to an array, and all arrays must be the same length.
+The connector combines the Item fields (**Item ID** through **Item URL**) by index position to build each item object in `properties.items[]`. Each Item attribute must resolve to an array, and all arrays must be the same length.
 
 The connector places any custom key you add under `activity.properties`.
 
@@ -89,7 +89,7 @@ Use templates to build nested JSON structures that a flat key-to-attribute mappi
 | Parameter | Description |
 | --- | --- |
 | Template — nested value | Map a template to a custom key to nest its rendered JSON (object, array, or scalar) under that key in `properties`. |
-| Template — Items list | Map a template that renders a JSON array of item objects to the **Items** option to set the whole `properties.items[]` list at once, using Zeta item field names (`id`, `sku`, `resourceType`, `price`, `quantity`, `productname`, `category`, `subcategory`, `size`, `url`). A mapped Items list template replaces the individual Item field mappings. Both a mapped Items list and individual Item field mappings take precedence over e-commerce automapping. Automapping only fills `items[]` when no items are mapped explicitly. |
+| Template — Items list | Map a template that renders a JSON array of item objects to the **Items** option to set the whole `properties.items[]` list at once. The standard Zeta item field names are `id`, `sku`, `resourceType`, `price`, `quantity`, `productname`, `category`, `subcategory`, `size`, and `url`. Any other keys in each item object pass through to Zeta unchanged. A mapped Items list template replaces the individual Item field mappings. Both a mapped Items list and individual Item field mappings take precedence over e-commerce automapping. Automapping only fills `items[]` when no items are mapped explicitly. |
 
 ### Track Events (Batch)
 
@@ -147,7 +147,7 @@ Zeta associates contacts on new profiles only. An existing profile ignores the C
 | --- | --- |
 | Contact Value | (Required) The email address or phone number of the contact. Required whenever any other Contact field is mapped. |
 | Contact Type | The type of contact: `email` or `phone`. The default is `email`. |
-| Preferences | The contact preference, for example `standard` or `billing`. The default is `standard`. Additional preferences can be configured in ZMP. |
+| Preferences | The contact preference, for example `standard` or `billing`. The default is `standard`. Configure additional preferences in ZMP. |
 | Subscription Status | The subscription status: `new`, `active`, `inactive`, or blank. The default is `active`. A blank or null value retains the current status for an existing contact, or sets `new` for a new contact. The `new` status is retained until the contact is messaged. |
 | Force Active | When creating a contact, select this to bypass the default `new` status. |
 | Inactivity Reason | The reason an inactive contact is inactive, for example `unsubscribed`. |
@@ -167,7 +167,7 @@ Use templates to build nested JSON structures that a flat key-to-attribute mappi
 | Parameter | Description |
 | --- | --- |
 | Template — nested value | Map a template to a custom key to nest its rendered JSON under that key in `contact_properties`. |
-| Template — Contacts list | Map a template that renders a JSON array of contact objects to the **Contacts** option to set the whole `subscriber.contacts[]` list at once, using Zeta's contact field names. A mapped Contacts list template replaces the individual contact-field mappings. |
+| Template — Contacts list | Map a template that renders a JSON array of contact objects to the **Contacts** option to set the whole `subscriber.contacts[]` list at once, using Zeta contact field names. A mapped Contacts list template replaces the individual contact-field mappings. |
 
 #### Properties data
 
@@ -188,7 +188,7 @@ Optional. Map Tealium attributes to keys in `activity.properties`.
 | Item URL | The item URL, mapped to `properties.items[].url`. |
 | Disable E-commerce Automapping | By default, Tealium e-commerce variables (`_corder`, `_cprod`, `_csku`, `_cprice`, `_cquan`, `_cprodname`, `_ccat`, `_ccat2`, `dom.url`) are automatically mapped into `activity.properties`. Select this checkbox to disable e-commerce automapping. Explicit Properties Data mappings always take precedence over automapping. |
 
-The Item fields (**Item ID** through **Item URL**) are combined by index position to build each item object in `properties.items[]`. Each Item attribute must resolve to an array, and all arrays must be the same length.
+The connector combines the Item fields (**Item ID** through **Item URL**) by index position to build each item object in `properties.items[]`. Each Item attribute must resolve to an array, and all arrays must be the same length.
 
 The connector places any custom key you add under `activity.properties`.
 
@@ -199,4 +199,4 @@ Use templates to build nested JSON structures that a flat key-to-attribute mappi
 | Parameter | Description |
 | --- | --- |
 | Template — nested value | Map a template to a custom key to nest its rendered JSON (object, array, or scalar) under that key in `properties`. |
-| Template — Items list | Map a template that renders a JSON array of item objects to the **Items** option to set the whole `properties.items[]` list at once, using Zeta item field names (`id`, `sku`, `resourceType`, `price`, `quantity`, `productname`, `category`, `subcategory`, `size`, `url`). A mapped Items list template replaces the individual Item field mappings. Both a mapped Items list and individual Item field mappings take precedence over e-commerce automapping. Automapping only fills `items[]` when no items are mapped explicitly. |
+| Template — Items list | Map a template that renders a JSON array of item objects to the **Items** option to set the whole `properties.items[]` list at once. The standard Zeta item field names are `id`, `sku`, `resourceType`, `price`, `quantity`, `productname`, `category`, `subcategory`, `size`, and `url`. Any other keys in each item object pass through to Zeta unchanged. A mapped Items list template replaces the individual Item field mappings. Both a mapped Items list and individual Item field mappings take precedence over e-commerce automapping. Automapping only fills `items[]` when no items are mapped explicitly. |

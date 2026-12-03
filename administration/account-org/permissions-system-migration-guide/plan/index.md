@@ -188,7 +188,7 @@ Users that have **View &amp; Edit** or **View, Edit &amp; Delete** permission al
 | AudienceStore|No Access, View, View & Edit, View Edit & Delete|
 | EventStore|No Access, View, View & Edit, View Edit & Delete|
 
-\* Tealium Insights permissions can be set by user admins through the **Analyze > Insights > QuickSight Users** page. For more information, see [About Tealium Insights](https://docs.tealium.com/about-data-insights/).
+\* To assign or change Tealium Insights user roles, [contact support](https://docs.tealium.com/support/). For more information, see [About Tealium Insights](https://docs.tealium.com/about-data-insights/).
 
 #### Predict
 
