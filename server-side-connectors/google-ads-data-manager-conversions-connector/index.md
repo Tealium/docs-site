@@ -285,13 +285,25 @@ Provide these values in their original format. Do not hash ad identifiers.
 
 | **Parameter** | **Description** |
 | --- | --- |
-| Transaction ID | (Required) A unique identifier for the conversion event. Google uses this value to deduplicate Data Manager API events with conversions received from the Google tag. Google also uses this value to match adjustments. For more information, see [Adjust a conversion](#adjust-a-conversion). |
+| Transaction ID | A unique identifier for the conversion event. Google uses this value to deduplicate Data Manager API events with conversions received from the Google tag. Google also uses this value to match adjustments. For more information, see [Adjust a conversion](#adjust-a-conversion). Required unless automatic transaction ID provides a value at runtime. When both are available, the automatic value is used. |
 | Conversion Time | The date and time when the conversion occurred. Use RFC 3339 format, such as `2026-08-21T18:30:00Z` or `2026-08-21T18:30:00-08:00`. If no value is provided, the connector uses the event time. |
 | Event Source | The source of the conversion event. If provided, the value must be `WEB`. |
 | Last Updated Time | The date and time when the conversion record was last updated. Use RFC 3339 format. Provide this value only when it differs from Conversion Time. |
 | Conversion Value | The monetary value associated with the conversion. Do not include currency symbols. |
 | Conversion Currency | The three-letter ISO 4217 currency code associated with the conversion value, such as `USD` or `EUR`. |
 | Conversion Count | The number of conversions represented by this event. |
+
+#### Automatic Transaction ID
+
+Use **Automatic Transaction ID** to let the connector resolve the transaction ID from your client-side Google Ads tag instead of mapping it directly. This option is useful when migrating from the [Google Ads Enhanced Conversions for Web connector](https://docs.tealium.com/google-ads-enhanced-conversions-for-web-connector/), which uses the same lookup mechanism.
+
+When **Tealium iQ Tag ID** is provided, the connector looks up the transaction ID from `google_ec_transaction_id_<TAG ID>` using the configured tag ID. If a value is found, it is used as the event's transaction ID and takes precedence over any mapped **Transaction ID** value. If no value is found, the connector falls back to the mapped **Transaction ID**. If neither source provides a value at runtime, the event is not sent.
+
+The tag template must be a version after April 2023 and must have `transaction_id` or `order_id` mapped to use this feature.
+
+| **Parameter** | **Description** |
+| --- | --- |
+| Tealium iQ Tag ID | The unique identifier of the client-side Google Ads Conversion Tracking and Remarketing tag. The connector uses this value to look up the transaction ID sent from tag management. |
 
 #### Cart data
 

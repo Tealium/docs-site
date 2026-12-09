@@ -33,6 +33,8 @@ The Tealium Prism SDK is distributed as a set of modules. Install only the modul
 
 The Tealium Prism library is divided into modules. Install only the modules you need to maintain a smaller resource footprint. For a list of available modules, see [Modules](https://docs.tealium.com/modules/).
 
+To use extensions from your mobile profile, also install the Extensions module or the JavaScript Transformer module. For more information, see [Install transformer modules](https://docs.tealium.com/platforms/prism-mobile/transformations/#install-transformer-modules).
+
 
 
 ### Maven

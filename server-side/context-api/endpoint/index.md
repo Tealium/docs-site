@@ -34,7 +34,11 @@ This command uses the following parameters:
 |`identifier` |String<br>Path parameter| The Tealium anonymous visitor ID.|
 | `suppressNotFound`| Boolean<br>Query parameter | Determines the response type returned when a visitor is not found. The default is `false`. <ul><li>`true` - Returns an HTTP 200 code with an empty response body.</li><li>`false` - Returns an HTTP 404 code.</li></ul>|
 
-### Visitor ID attribute
+<a id="visitor-id-attribute"></a>
+
+### Attribute value lookup
+
+Use this method to retrieve a visitor by the value of a visitor ID attribute or a string attribute selected in the engine's **Secondary Visitor Lookups** settings. For more information about the engine configuration, see [Configure a secondary visitor lookup](https://docs.tealium.com/context-api-manage-engines/#configure-a-secondary-visitor-lookup).
 
 ```bash
 GET  https://personalization-api.{REGION}.prod.tealiumapis.com/personalization/accounts/{ACCOUNT}/profiles/{PROFILE}/engines/{ENGINE_ID}?attributeId={attributeId}&attributeValue={attributeValue}&suppressNotFound={SUPPRESS_NOT_FOUND}
@@ -44,9 +48,15 @@ This command uses the following parameters:
 
 | **Parameter** |**Type**| **Description**|
 |---| ---| ---|
-|`attributeId` |String<br>Query parameter| The numeric UID representing a [Visitor ID attribute](https://docs.tealium.com/visitor-id-attribute/) from your account.|
+|`attributeId` |String<br>Query parameter| The numeric UID of a lookup attribute from your account. The lookup attribute is either a [Visitor ID attribute](https://docs.tealium.com/visitor-id-attribute/) or a visitor-scoped string attribute selected in the engine's **String Attributes** drop-down. The lookup attribute does not have to be part of the engine response payload.|
 |`attributeValue`|String<br>Query parameter | The value to look up. Values containing special characters must be URL encoded. |
 | `suppressNotFound`| Boolean<br>Query parameter | Determines the response type returned when a visitor is not found. The default is `false`. <ul><li>`true` - Returns an HTTP 200 code with an empty response body.</li><li>`false` - Returns an HTTP 404 code.</li></ul>|
+
+The lookup returns one visitor's engine payload. When several visitors share the same attribute value, the lookup returns the visitor most recently written to the engine.
+
+String attributes do not stitch visitor profiles. A shared value does not merge the matching visitors into a single profile.
+
+When a visitor's attribute value changes, a lookup by the old value continues to return that visitor until another visitor is written to the engine with the same value. The response contains the payload captured before the change. For example, after a phone number is reassigned, the previous owner's payload is returned until the new owner is written to the engine with the same number.
 
 For more information about anonymous IDs and secondary visitor IDs, see [Anonymous IDs, user identifiers, and visitor ID attributes](https://docs.tealium.com/anonymous-user-visitor-id-attributes/).
 

@@ -27,12 +27,16 @@ addPersistentData(data)
 
 | Parameters | Type | Description  | Example |
 | --- | --- | --- | --- |
-| `data` | `Map<String, Object>` | Required map data to add to the existing persistent `Udo` | `["key":"value"]` |
+| `data` | `Udo` | Required `Udo` data to add to the existing persistent data | `udoObject` |
 
 ```java
 Udo data = new Udo();
 data.put("KEY", "VALUE");
-tealium.getDataManager().addPersistentData(data);
+try {
+    tealium.getDataManager().addPersistentData(data);
+} catch (UdoSerializationException e) {
+    // The library couldn't convert the persistent data to JSON
+}
 ```
 
 ### `deletePersistentData()`
@@ -48,9 +52,13 @@ deletePersistentData(list)
 | `list` |  `List<String>` | List of keys as Strings | `["key1", "key2"]` |
 
 ```java
-List<String> list = new List<>();
-list.append("key_to_delete");
-tealium.getDataManager().deletePersistentData(list);
+List<String> list = new ArrayList<>();
+list.add("key_to_delete");
+try {
+    tealium.getDataManager().deletePersistentData(list);
+} catch (UdoSerializationException e) {
+    // The library couldn't convert the persistent data to JSON
+}
 ```
 
 ### `getDataManager()`
@@ -66,7 +74,7 @@ getDataManager()
 | `DataManager` | Instance of the Tealium `DataManager` object |
 
 ```java
-DataManager dm = tealium.getDataManager()
+DataManager dm = tealium.getDataManager();
 ```
 
 
@@ -83,7 +91,7 @@ getPersistentData()
 | `Udo` | Universal Data Object (UDO) of persistent data | `["key1", "key2"]` |
 
 ```java
-Udo persistentData = tealium.getDataManager().getPersistentData()
+Udo persistentData = tealium.getDataManager().getPersistentData();
 ```
 
 ### `getSessionId()`
@@ -99,7 +107,7 @@ getSessionId()
 | `String` | Representation of a timestamp in milliseconds | `"1473371215123"` |
 
 ```java
-tealium.getDataManager().getSessionId() 
+tealium.getDataManager().getSessionId();
 ```
 
 
@@ -116,7 +124,7 @@ resetSessionId()
 | `String` | New String representation of a timestamp in milliseconds that is added to all dispatches for the remainder of the current session. The returned String is for monitoring convenience as it is automatically added to the volatile data store when this method is called. | `"1473371215123"` |
 
 ```java
-tealium.getDataManager().resetSessionId()
+tealium.getDataManager().resetSessionId();
 ```
 
 
@@ -134,11 +142,20 @@ Track events with optional parameters for data and a callback.
 track(eventTitle, data, callback)
 ```
 
+Track events with an event type, such as a view.
+
+```java
+track(eventType, eventTitle, data, callback)
+```
+
+The `track(eventTitle)` and `track(eventTitle, data, callback)` methods send the `activity` event type. To send another event type, use `track(eventType, eventTitle, data, callback)`. For examples, see [Track](https://docs.tealium.com/platforms/java/track/).
+
 | Parameter | Type | Description |  Example |
 |-----------|-------------|------| --- |
+| `eventType` | `String` | Event type (becomes the `tealium_event_type` event attribute value). Use one of the `DataManager.EventType` constants: `ACTIVITY`, `CONVERSION`, `DERIVED`, `INTERACTION`, or `VIEW`. | `DataManager.EventType.VIEW` |
 | `eventTitle` | `String` |Title of event (becomes the `tealium_event` and `event_name` event attribute values) |  `"Some Event"` |
-| `data`    | `Udo` |  (Optional) Universal Data Object (UDO) with event data as key-value pairs| `udoObject` |
-| `callback`| `DispatchCallback` |(Optional) Object with a function assigned to the "callback" key | `dispatchCallbackObject` |
+| `data`    | `Udo` |  (Optional) Universal Data Object (UDO) with event data as key-value pairs. If the event has no data, pass `null`. | `udoObject` |
+| `callback`| `DispatchCallback` |(Optional) Object whose `dispatchComplete()` method receives the result of the send. If you don't need the result, pass `null`. | `dispatchCallbackObject` |
 
 
 ## Class: `Tealium.Builder`
@@ -147,26 +164,28 @@ The following summarizes the commonly used methods of the Java `Tealium.Builder`
 
 | Method | Description |
 | ----- | ------ |
-| `build()` | Executes the build, and sets the persistent data and collect dispatcher |
-| `Builder()` | Constructor to instantiate a Tealium object |
+| `build()` | Executes the build and returns the `Tealium` object |
+| `Builder()` | Constructor to instantiate a `Tealium.Builder` object |
+| `setConnectTimeout()` | Sets the connect timeout |
 | `setDatasource()` | Data source key |
 | `setEnvironment()` | Sets the Tealium environment name |  
-| `setPersistentData()` | Sets the persistent data |
+| `setPersistentData()` | (Deprecated) Sets the persistent data |
+| `setTimeout()` | Sets the read timeout |
 
 ### `build()`
 
-Executes the build. Sets the persistent data if it hasn't been explicitly set with the `setPersistentData()` method. Sets the collect dispatcher if it hasn't been explicitly set with the setCollectDispatcher() method.
+Executes the build and returns the `Tealium` object.
 
 ```java
-tealium.build();
+Tealium tealium = builder.build();
 ```
 
 ### `Builder()`
 
-Constructor to instantiate a Tealium object.
+Constructor to instantiate a `Tealium.Builder` object. Configure the builder with its setter methods, then call `build()` to create the `Tealium` object.
 
 ```java
-Tealium.Builder(account, profile, environment).build()
+new Tealium.Builder(account, profile)
 ```
 
 ```java
@@ -181,42 +200,70 @@ Tealium tealium = new Tealium.Builder(account, profile)
 | --- | --- | --- | --- |
 | `account` |  `String` |Tealium account name | `"companyXYZ"` |
 | `profile` |  `String` |Tealium profile name  | `"main"` |
-| `environment` |  `String` |Tealium environment name  | [`"dev"`, `"qa"`, `"prod"`] |
-| `datasource` |  `String` |(Optional) data source key (Set to `null` if none)  | `"abc123"` |
 
-### `setDatasource() `  
+### `setConnectTimeout()`
 
-Sets the data source key. Set to `null` if none.
+Sets the connect timeout in milliseconds. The connect timeout limits how long the library waits to open a connection to Tealium Collect. The connect timeout has no default. For what applies without it and for recommended values, see [Usage notes](https://docs.tealium.com/platforms/java/usage-notes/#connect-timeout).
 
 ```java
-tealium.setEnvironment(datasource);
+builder.setConnectTimeout(10000);
 ```
 
 | Parameters | Type | Description | Example |
 | --- | --- | --- | --- |
-| `datasource` | `String` | Data source key (Set to `null` if none)  |  `"abc123"` |
+| `connectTimeout` | `int` | Connect timeout in milliseconds. Throws `IllegalArgumentException` for values of zero or less. | `10000` |
+
+### `setDatasource()`
+
+(Optional) Sets the data source key. If you don't have a data source, don't call this method.
+
+```java
+builder.setDatasource(datasource);
+```
+
+| Parameters | Type | Description | Example |
+| --- | --- | --- | --- |
+| `datasource` | `String` | Data source key. Throws `IllegalArgumentException` for `null`. |  `"abc123"` |
 
 ### `setEnvironment()`   
 
 Sets the Tealium environment name
 
 ```java
-tealium.setEnvironment(environment);
+builder.setEnvironment(environment);
 ```
 
 | Parameters | Type | Description | Example |
 | --- | --- | --- | --- |
-| `environment` | `String` |Tealium environment name |  [`"dev"`, `"qa"`, `"prod"`] |
+| `environment` | `String` |Tealium environment name. Throws `IllegalArgumentException` for `null`. |  [`"dev"`, `"qa"`, `"prod"`] |
 
 
 ### `setPersistentData()`   
 
+
+<blockquote>
+`setPersistentData()` is deprecated. A future release removes it from the public API. `PersistentUdo` isn't a public type, so callers outside the library can only pass `null`, which has no effect.
+</blockquote>
+
+
 Sets the persistent data.
 
 ```java
-tealium.setPersistentData(persistentData);
+builder.setPersistentData(persistentData);
 ```
 
 | Parameters | Type | Description |  Example |
 | --- | --- | --- | --- |
 | `persistentData` | `PersistentUdo` | Persistent Udo data object | `persistentUdoObj` |
+
+### `setTimeout()`
+
+Sets the read timeout in milliseconds. The read timeout limits how long each read waits for data from Tealium Collect, not the whole request. The default is 5000 ms. For recommended values, see [Usage notes](https://docs.tealium.com/platforms/java/usage-notes/#read-timeout).
+
+```java
+builder.setTimeout(30000);
+```
+
+| Parameters | Type | Description | Example |
+| --- | --- | --- | --- |
+| `timeout` | `int` | Read timeout in milliseconds. Throws `IllegalArgumentException` for values of zero or less. | `30000` |

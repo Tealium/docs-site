@@ -3,12 +3,6 @@ title: Functions writer AI assistant
 description: Use the functions writer AI assistant to generate, edit, and debug JavaScript code for data transformation, event, and visitor functions.
 url: https://docs.tealium.com/server-side/functions/ai-assistant/
 ---
-
-<blockquote>
-This feature is only available to select customers. If you are interested in trying this feature, [contact support](https://docs.tealium.com/support/).
-</blockquote>
-
-
 Functions writer is a capability of the AI assistant built specifically for the functions code editor.
 
 The functions AI assistant can:

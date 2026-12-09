@@ -3,12 +3,6 @@ title: 関数ライターAIアシスタント
 description: 関数ライターAIアシスタントを使用して、データ変換、イベント、および訪問関数のJavaScriptコードを生成、編集、デバッグします。
 url: https://docs.tealium.com/ja/server-side/functions/ai-assistant/
 ---
-
-<blockquote>
-この機能は選択した顧客のみが利用可能です。この機能を試してみたい場合は、[サポートに連絡してください](https://docs.tealium.com/support/)。
-</blockquote>
-
-
 関数ライターは、関数コードエディター専用に構築されたAIアシスタントの機能です。
 
 関数AIアシスタントは以下のことができます：

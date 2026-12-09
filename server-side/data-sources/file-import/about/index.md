@@ -109,6 +109,11 @@ Tealium uses the following order of operations to import files:
 The system checks the file transfer service for new files every 10 minutes.
 1. **Copy new files**  
 When a new file is detected, it is copied from the file transfer location and processed in the Customer Data Hub.
+    
+<blockquote>
+Do not delete a file until Tealium finishes processing it. Tealium may download the same file several times during processing. To check whether processing is complete, use the [Omnichannel File Status API](https://docs.tealium.com/about-omnichannel-file-status-api/). If you cannot use the API, wait at least 48 hours after Tealium downloads a file before you delete it.
+</blockquote>
+
 1. **Match Filename Prefix to File Import data source**  
 The prefix of the filename is used to identify which file import data source to use when importing the data in the file.
 1. **Process files**  

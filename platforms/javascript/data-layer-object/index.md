@@ -20,18 +20,18 @@ function(a, b) {
   try {
     if (typeof b['page_type'] == 'undefined') {
       b['page_type'] = "generic"
-    } catch (e) {
-        utag.DB(e);
     }
+  } catch (e) {
+    utag.DB(e);
   }
 }
 ```
 
-The `b` variable is a local reference to the data layer object and `b['page_type']` is a reference to the UDO variable `page_type`. Similarly, when you use custom JavaScript in an extension, you can reference any variable in the data layer object by using `b`.
+The `b` variable is a local reference to the data layer object and `b['page_type']` is a reference to the universal data object (UDO) variable `page_type`. Similarly, when you use custom JavaScript in an extension, you can reference any variable in the data layer object by using `b`.
 
 
 <blockquote>
-For `utag.js` version 4.39 or older, the content of the `b` object during tracking calls is a complete copy of `utag.data`. Learn more about this update in [release 4.40](https://docs.tealium.com/release-notes/?filter=tealium-universal-tag#tealium-universal-tag-2016-04-01).
+For `utag.js` version 4.39 or older, the content of the `b` object during tracking calls is a complete copy of `utag.data`. For more information, see [release 4.40](https://docs.tealium.com/release-notes/?filter=tealium-universal-tag#tealium-universal-tag-2016-04-01).
 </blockquote>
 
 
@@ -46,16 +46,14 @@ The `b` object is a locally scoped variable within specific sections of `utag.js
 
 The `b` object cannot be referenced in the following scopes:
 
-* **Pre Loader**  
-Extensions scoped to **Pre Loader** cannot reference the `b` object because they run before the `b` object is created.
-* **DOM Ready**  
-Extensions scoped to **DOM Ready** cannot reference the `b` object because they run outside of the main scope. 
+* **Pre Loader:** Extensions scoped to **Pre Loader** cannot reference the `b` object because they run before the `b` object is created.
+* **DOM Ready:** Extensions scoped to **DOM Ready** cannot reference the `b` object because they run outside of the main scope. 
 
 ### Scenario: Page load
 
 On a standard page load, the `b` object is a collection of all the data on the page, including the [universal data object](https://docs.tealium.com/universal-data-object/). 
 
-For example, in the following example, you could reference `b['page_type']` in an extension:
+In the following example, you could reference `b['page_type']` in an extension:
 
 ```html
 <script>
@@ -79,9 +77,9 @@ utag.link(tmp)
 utag.view({ tealium_event: "cart_add" })
 ```
 
-In this example, it's worth noting that `b['page_type']` would not be defined (even if it's defined in `utag_data`) because it is not part of the data object passed in the tracking call.
+In this example, `b['page_type']` is not defined (even if `utag_data` defines it) because it is not part of the data object passed in the tracking call.
 
-To reference other types data layer variables from the page, see [Usage](#usage).
+To reference other types of data layer variables from the page, see [Usage](#usage).
 
 
 <blockquote>
@@ -91,9 +89,9 @@ To include variables from `utag_data` in tracking calls use the [base variables 
 
 ### Tag scoped extensions
 
-In extensions scoped to specific tags, the `b` object is a local copy of the data layer object. This means that the `b` object values can be modified without affecting other tags.
+In extensions scoped to specific tags, the `b` object is a local copy of the data layer object. As a result, you can modify the `b` object values without affecting other tags.
 
-In these the examples, the data layer variable `order_id` is customized for each tag using a JavaScript Code extension. In each extension the `b` starts with the same value of `order_id`:
+In the following examples, a JavaScript Code extension customizes the data layer variable `order_id` for each tag. In each extension, the `b` object starts with the same value of `order_id`:
 
 ![](https://docs.tealium.com/images/platforms/javascript/b-object-tag-scope-example-fb.png)
 

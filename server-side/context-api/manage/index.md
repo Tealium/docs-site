@@ -41,6 +41,7 @@ Authentication and Allow PII are only available by request. If you are intereste
         * Turning off **Allow PII** removes all restricted attributes from the engine immediately. A confirmation dialog lists the affected attributes before the change takes effect. These attributes cannot be restored.
         * Turning off **Allow PII** does not delete previously saved PII. To make previously stored data inaccessible, purge the engine data after turning off **Allow PII**. For more information, see [Purge data](#purge-data).
         * Switching back to **Public** turns off **Allow PII** automatically and triggers the same confirmation dialog.
+    * **Secondary Visitor Lookups**: Set to **On** to add visitor ID attribute and string attribute lookups to this engine's endpoint, in addition to the Tealium anonymous ID lookup. For more information, see [Configure a secondary visitor lookup](#configure-a-secondary-visitor-lookup).
     * **Filter Rule**: Optionally add a rule to limit which visitors are written to and read from this engine. For more information, see [About Context API: Filter rule](https://docs.tealium.com/about-context-api/#filter-rule).
     * **Domain Allow List**: Specify domains that can use this endpoint. For more information, see [About Context API: Domain allow list](https://docs.tealium.com/about-context-api/#domain-allowlist).
 1. Click **Next**.
@@ -89,6 +90,32 @@ To add a filter rule to an existing engine:
 After the filter rule is active, only visitors that match the conditions are written to and returned from the engine. Visitors that do not match return a 404 on read.
 
 To remove a filter rule, open the **Filter Rule** section, click the drop-down arrow next to **+ Add Rule**, and select **Remove rule**.
+
+### Configure a secondary visitor lookup
+
+Secondary visitor lookups add two ways to retrieve a visitor from the engine endpoint beyond the Tealium anonymous ID:
+
+* **Visitor ID attribute**: Retrieve a visitor by the value of a visitor ID attribute.
+* **String attribute**: Retrieve a visitor by the value of a visitor-scoped string attribute, such as a phone number or account number.
+
+Both lookups use the same request shape. For more information, see [Context API endpoint: Attribute value lookup](https://docs.tealium.com/context-api-endpoint/#attribute-value-lookup).
+
+To configure a secondary visitor lookup:
+
+1. Go to **Activate > Context API** and click the engine you want to update.
+1. In the **Settings** tab, set the **Secondary Visitor Lookups** toggle to **On**.
+1. In the **String Attributes** drop-down, select one or more visitor-scoped string attributes to use as lookup keys. Attributes marked as PII are not available for selection, even when **Allow PII** is on.
+1. Click **Save and Publish**.
+
+
+<blockquote>
+Use string attributes with unique values per visitor. If multiple visitors share the same value, the lookup returns the visitor most recently written to the engine.
+</blockquote>
+
+
+Profiles that use cloud data activation (zero-copy) do not have a **Secondary Visitor Lookups** section.
+
+Setting **Secondary Visitor Lookups** to **Off** hides the **String Attributes** drop-down but keeps the selection. Setting the toggle back to **On** restores the same attributes.
 
 ## Purge data
 

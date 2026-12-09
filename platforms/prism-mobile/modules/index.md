@@ -14,6 +14,8 @@ The Tealium Prism library uses a modular architecture. Install only the modules 
 | Core | `prism-core` | Required. Provides the Tealium instance, configuration, tracking, and data layer. |
 | [Lifecycle](https://docs.tealium.com/platforms/prism-mobile/module-list/lifecycle/) | `prism-lifecycle` | Tracks app lifecycle events such as launch, wake, and sleep. |
 | [Context API](https://docs.tealium.com/platforms/prism-mobile/module-list/context-api/) | `prism-context-api` | Provides access to real-time visitor profiles. |
+| [Extensions](https://docs.tealium.com/platforms/prism-mobile/transformations/#install-transformer-modules) | `prism-extensions` | Runs the Lower-Casing, Persist Data Value, and Set Data Values extensions from your mobile profile. |
+| [JavaScript Transformer](https://docs.tealium.com/platforms/prism-mobile/transformations/#install-transformer-modules) | `prism-js-transformer-rhino` | Runs the JavaScript Code extension from your mobile profile. |
 | [AppData](https://docs.tealium.com/platforms/prism-mobile/module-list/appdata/) | `prism-core` | Collects app-level data such as app name, version, and build number. |
 | [Collect](https://docs.tealium.com/platforms/prism-mobile/module-list/collect/) | `prism-core` | Dispatches events to the Tealium Collect endpoint. |
 | [ConnectivityData](https://docs.tealium.com/platforms/prism-mobile/module-list/connectivitydata/) | `prism-core` | Collects device connectivity information such as network type. |
@@ -28,6 +30,8 @@ The Tealium Prism library uses a modular architecture. Install only the modules 
 | Core | `TealiumPrismCore` | Required. Provides the Tealium instance, configuration, tracking, and data layer. |
 | [Lifecycle](https://docs.tealium.com/platforms/prism-mobile/module-list/lifecycle/) | `TealiumPrismLifecycle` | Tracks app lifecycle events such as launch, wake, and sleep. |
 | [Context API](https://docs.tealium.com/platforms/prism-mobile/module-list/context-api/) | `TealiumPrismContextAPI` | Provides access to real-time visitor profiles. |
+| [Extensions](https://docs.tealium.com/platforms/prism-mobile/transformations/#install-transformer-modules) | `TealiumPrismExtensions` | Runs the Lower-Casing, Persist Data Value, and Set Data Values extensions from your mobile profile. |
+| [JavaScript Transformer](https://docs.tealium.com/platforms/prism-mobile/transformations/#install-transformer-modules) | `TealiumPrismJavaScriptTransformer` | Runs the JavaScript Code extension from your mobile profile. Not available on watchOS. |
 | [AppData](https://docs.tealium.com/platforms/prism-mobile/module-list/appdata/) | `TealiumPrismCore` | Collects app-level data such as app name, version, and build number. |
 | [Collect](https://docs.tealium.com/platforms/prism-mobile/module-list/collect/) | `TealiumPrismCore` | Dispatches events to the Tealium Collect endpoint. |
 | [ConnectivityData](https://docs.tealium.com/platforms/prism-mobile/module-list/connectivitydata/) | `TealiumPrismCore` | Collects device connectivity information such as network type. |
@@ -44,6 +48,8 @@ React Native modules are npm packages. Install only the packages your app needs.
 | :--- | :--- | :--- |
 | Core | `@tealium/prism-react-native` | Required. Wraps the native iOS and Android Prism SDKs. Provides the Tealium instance, tracking, and data layer. |
 | Lifecycle | `@tealium/prism-react-native-lifecycle` | Tracks app lifecycle events such as launch, wake, and sleep. |
+| [Extensions](https://docs.tealium.com/platforms/prism-mobile/transformations/#install-transformer-modules) | `@tealium/prism-react-native-extensions` | Runs the Lower-Casing, Persist Data Value, and Set Data Values extensions from your mobile profile. |
+| [JavaScript Transformer](https://docs.tealium.com/platforms/prism-mobile/transformations/#install-transformer-modules) | `@tealium/prism-react-native-js-transformer` | Runs the JavaScript Code extension from your mobile profile. |
 
 Module enablement is controlled by your Tealium settings JSON, not by individual packages.
 
@@ -77,6 +83,13 @@ To add the Lifecycle module:
 npm install @tealium/prism-react-native-lifecycle
 ```
 
+To run extensions from your mobile profile, add the transformer modules:
+
+```bash
+npm install @tealium/prism-react-native-extensions
+npm install @tealium/prism-react-native-js-transformer
+```
+
 Install the native iOS dependencies:
 
 ```bash
@@ -88,6 +101,12 @@ cd ios && pod install
 ## Configure modules in the UI
 
 SDK modules are available in your Tealium mobile profile as a marketplace, similar to tags. You can add, configure, and manage modules from the UI without changing your app code.
+
+
+<blockquote>
+Module settings from the UI apply only to modules that your app includes. To use a module that your app does not include yet, install the module and release a new app version. For the modules that extensions need, see [Install transformer modules](https://docs.tealium.com/platforms/prism-mobile/transformations/#install-transformer-modules).
+</blockquote>
+
 
 To add a module in the UI:
 

@@ -33,7 +33,7 @@ The following is a list of the attribute data types and the corresponding naming
 |Number|  <ul><li>**Table**: `metric_###`</li><li>**View**: `visitor - metric - metric_name (###)`</li><li>**Normalized**: `visitor - metric - metric_name`</li></ul> |
 |Set of Strings|  <ul><li>**Table**: `list_###`</li><li>**View**: `visitor list - set_name (###)`</li><li>**Normalized**: `visitor list - set_name`</li></ul> |
 |String|  <ul><li>**Table**: `property_###`</li><li>**View**: `visitor - property - property_name (###)`</li><li>**Normalized**: `visitor - property - property_name`</li></ul> |
-|Tally|  <ul><li>**Table**: `visitor_tally_###_key` `visitor_tally_###_value`</li><li>**View**: `visitor tally - tally_name (###) - key` "visitor tally - tally_name (###) - value"</li><li>**Normalized**: `visitor tally - tally_name - key` "visitor tally - tally_name - value"</li></ul> |
+|Tally|  <ul><li>**Table**: `visitor_tally_###_key` `visitor_tally_###_value`</li><li>**View**: `visitor tally - tally_name (###) - key` `visitor tally - tally_name (###) - value`</li><li>**Normalized**: `visitor tally - tally_name - key` `visitor tally - tally_name - value`</li></ul> |
 
 ## AudienceDB tables
 
@@ -55,11 +55,77 @@ AudienceDB exposes visitor data as a table, a view, and a normalized view. Each 
 
 | Table/View Name | Description |
 |---|---|
-| `visitors` (table) | Contains all historical rows for each visitor, including every state change. Column names use attributes IDs (for example, `badge_30`, `flag_5052`). Use this table for auditing and change-over-time queries. |
-| `visitors_view` (view) | Contains the latest state only (one row per visitor). Column names use attribute IDs and names (for example, `visitor - badge - VIP (13)`). Use this view for current-state reporting. |
+| `visitors` (table) | Contains all historical rows for each visitor, including every state change. Each row has an [`updated`](#the-updated-column) time. Column names use attributes IDs (for example, `badge_30`, `flag_5052`). Use this table for auditing and change-over-time queries. |
+| `visitors_view` (view) | Contains the latest state only (one row per visitor): the row with the latest [`updated`](#the-updated-column) time for each visitor. Column names use attribute IDs and names (for example, `visitor - badge - VIP (13)`). Use this view for current-state reporting. |
 | `visitors_view_normalized` (normalized view) | Contains the same rows as `visitors_view`, but column names omit the attribute ID (for example, `visitor - badge - VIP`). Use this view with BI tools and for stable dashboards where column names must remain consistent. |
 | `visitor_replaces` (table) | Contains all versions of stitched visitor ID mappings, including replaced IDs. Use this table for complete stitching history. |
 | `visitor_replaces_view` (view) | Contains only the latest, non-replaced visitor IDs. Use this view to resolve visitor IDs to their current profiles. |
+
+## Timestamps
+
+All AudienceDB timestamp columns use the Amazon Redshift™ type `TIMESTAMP` (without time zone). Values are in UTC and have millisecond precision.
+
+| Table column | View column (`*_view`) | Normalized view column (`visitors_view_normalized`) | Description |
+|---|---|---|---|
+| `updated` (visitors, visits, and side tables) | `updated` | `updated` | Time the visit that produced this row ended. For more information, see [The updated column](#the-updated-column). |
+| `visitor_created` (visitors) | `visitor - created` | `visitor - created` | Time the visitor profile was created. |
+| `expire_at` (visitors) | `visitor - expire at` | `visitor - expire at` | Time the visitor profile expires. |
+| `start_time` (visits) | `visit - start time` | n/a | Time the visit started. |
+| `last_event_time` (visits) | `visit - last event time` | n/a | Time of the last event in the visit. |
+| `date_###` (visitors, visits) | `visitor - date - date_name (###)`<br>`visit - date - date_name (###)` | `visitor - date - date_name` | Date attribute values, for example `visitor - date - first visit (23)` and `visitor - date - last visit (24)`. AudienceDB stores values outside `0001-01-01 00:00:00.000` to `9999-12-31 23:59:59.999` as NULL. |
+
+Visit data has no normalized view, so visit columns show n/a in the normalized view column.
+
+### The updated column
+
+Every row in the visitor and visit tables has an `updated` column. The `updated` column holds the time the visit that produced the row ended. When [Fill an audience](https://docs.tealium.com/about-audiences/#fill-an-audience) adds a visitor to an audience, AudienceDB gets a new visitor row. The `updated` value in that row holds the time the fill processed the visitor.
+
+The `updated` column does not hold:
+
+* The time of the last event in the visit. Use `visit - last event time` in `visits_view`, or `visitor - date - last visit` for visitors.
+* The time the row was loaded into AudienceDB.
+
+A visit ends some time after its last event, so `updated` is later than `visit - last event time`, usually by several minutes.
+
+In the `visitors` table, each state of a visitor is a separate row. For each visitor that is not stitched into another visitor, `visitors_view` and `visitors_view_normalized` return the row with the latest `updated` value.
+
+
+<blockquote>
+**Change in late October 2026:** Before this change, `updated` held the time of the last event in the visit, truncated to whole seconds. If you compare `updated` with values exported before the change, or use `updated` as a watermark for incremental exports, expect a one-time shift.
+</blockquote>
+
+
+### Work with millisecond values
+
+When Amazon Redshift™ converts a timestamp to text, it drops trailing zeros in the fractional seconds, so the length of the text varies:
+
+| Stored value | Text output | Length |
+|---|---|---|
+| 2026-10-29 08:33:20.170 | `2026-10-29 08:33:20.17` | 22 |
+| 2026-10-29 09:38:57.128 | `2026-10-29 09:38:57.128` | 23 |
+| 2026-10-29 10:00:00.000 | `2026-10-29 10:00:00` | 19 |
+
+Do not parse AudienceDB timestamps by position or fixed length. If your export or ETL process needs a fixed format, format the value in your query.
+
+The following example returns whole seconds as 19 characters, the format used before late October 2026:
+
+```sql
+SELECT TO_CHAR(updated, 'YYYY-MM-DD HH24:MI:SS') AS updated FROM visitors_view;
+```
+
+The following example always returns milliseconds as 23 characters:
+
+```sql
+SELECT TO_CHAR(updated, 'YYYY-MM-DD HH24:MI:SS.MS') AS updated FROM visitors_view;
+```
+
+The following example keeps the timestamp type and drops milliseconds:
+
+```sql
+SELECT DATE_TRUNC('second', updated) AS updated FROM visitors_view;
+```
+
+AudienceDB does not rewrite rows from before the change. Those rows contain whole seconds only.
 
 ## Sample database structures
 
@@ -93,7 +159,7 @@ myexample=# select visit_id, updated, visit_list_284 from visit_lists;
 
 ### Visit tallies
 
-The following example shows the basic formatting for the `visitor_tallies` table:
+The following example shows the basic formatting for the `visit_tallies` table:
 
 ```nohl
 myexample=# select visit_id, updated, visit_tally_5144_key, visit_tally_5144_value from visit_tallies;
@@ -115,7 +181,7 @@ The following example shows the basic formatting for the `visitor_arrays_view` t
 ```nohl
 myexample=# select "visitor - id", "index", "updated", "visitor array - cart product name (421)" from visitor_arrays_view;
 
- "visitor array - visitor id"      | index | updated                 | "visitor array - cart product name (421)"
+ "visitor - id"                    | index | updated                 | "visitor array - cart product name (421)"
  ----------------------------------+--------------------------------------------------------------------------
  13e1a63890793caa346f90607a76c1c98 | 0     | 2018-05-17 01:03:30.344 | Smartphone
  13e1a63890793caa346f90607a76c1c98 | 1     | 2018-05-17 01:03:30.344 | Phone Charger
@@ -167,7 +233,7 @@ myexample=# select visitor_id, updated, visitor_tally_57_key, visitor_tally_57_v
 015dcd068996007c1f95a24aa47002075008d06d0093c | 2017-09-01 03:14:18.519 | Safari               |                      8
 015e40b27e55004ec842e2b9d0f800090001c08800408 | 2017-09-02 13:35:40.834 | Chrome               |                      2
 015e34c9fd270014a6799597769a00088008808000408 | 2017-08-31 05:44:14.013 | Chrome               |                      1
-(5 rows)
+(3 rows)
 ```
 
 ### Visitors view
@@ -177,27 +243,27 @@ The following example shows the basic formatting for the `visitors_view` table:
 ```nohl
 select "visitor - id", "visitor - created", "updated", "visitor - audience - bedroom shoppers (myexample_main_102)" from visitors_view limit 1;
 
-                 visitor - id                  |  visitor - created  |        updated         | visitor - audience - bedroom shoppers (myexample_main_102)
------------------------------------------------+---------------------+------------------------+---------------------------------------------------------------
- 015de32cbb1e00265733c8c3c5bc00080001c07800976 | 2017-08-14 23:55:46 | 2017-08-20 15:27:48.75 | f
+                 visitor - id                  |    visitor - created    |        updated         | visitor - audience - bedroom shoppers (myexample_main_102)
+-----------------------------------------------+-------------------------+------------------------+---------------------------------------------------------------
+ 015de32cbb1e00265733c8c3c5bc00080001c07800976 | 2017-08-14 23:55:46.218 | 2017-08-20 15:27:48.75 | f
 (1 rows)
 
 ```
 
 ### Visits table
 
-The following example shows the basic formatting for the `visits` table:
+The following example shows the basic formatting for the `visits` table. The `updated` column holds the visit end time, so it is later than `last_event_time`.
 
 ```nohl
 myexample=# select visit_id, visitor_id, start_time, last_event_time, updated, property_5300, flag_5432 from visits limit 5;
 
-                       visit_id                                  | visitor_id                                    |     start_time      | last_event_time     | updated                 | property_5300 | flag_5432
------------------------------------------------------------------+-----------------------------------------------+---------------------+---------------------+-------------------------+---------------+-----------
-4af5f070998b6e471d05a809d55c62811784c57ee196c39a599c0a352e925e01 | 015c9e257f220048ebb26bfdb68405072001c06a00bd0 | 2017-07-18 17:04:31 | 2017-07-18 17:39:27 | 2017-07-18 18:09:28.994 |               |
-42fd5d3067b5472a57aa7fe6e8cf12d5d60ea2a9399d54de01bfb0b06e33bd73 | 015cc166a9b100028f7070a6e51d01049003e00d00bd0 | 2017-07-18 21:10:21 | 2017-07-18 21:13:32 | 2017-07-18 21:43:32.948 |               |
-9729e709ec80bc476dc6c36c6bf33f998f92c3f2e3af5509078c6402ceff29bf | 015d56a5ec3d00128011a73f446404079001c07100838 | 2017-07-19 18:28:26 | 2017-07-19 18:28:26 | 2017-07-19 18:38:27.903 |               |
-6d1c801fb894234347d27a61b9b0f82ac918bfdc36a0510ab3be8ea6a72b9038 | 015c662062aa00474d60cc4f7b4005072001c06a00bd0 | 2017-07-19 19:30:08 | 2017-07-19 19:30:08 | 2017-07-19 19:40:12.802 |               |
-c97a0a0c9dfc4cb58e23dbfdb98528cddc8a989c9d65f0e6fd89ffdc5e82c727 | 015c662062aa00474d60cc4f7b4005072001c06a00bd0 | 2017-07-19 21:33:00 | 2017-07-19 21:33:00 | 2017-07-19 21:43:02.803 |               |
+                       visit_id                                  | visitor_id                                    |       start_time        |     last_event_time     |         updated         | property_5300 | flag_5432
+-----------------------------------------------------------------+-----------------------------------------------+-------------------------+-------------------------+-------------------------+---------------+-----------
+4af5f070998b6e471d05a809d55c62811784c57ee196c39a599c0a352e925e01 | 015c9e257f220048ebb26bfdb68405072001c06a00bd0 | 2017-07-18 17:04:31.182 | 2017-07-18 17:39:27.516 | 2017-07-18 18:09:28.994 |               |
+42fd5d3067b5472a57aa7fe6e8cf12d5d60ea2a9399d54de01bfb0b06e33bd73 | 015cc166a9b100028f7070a6e51d01049003e00d00bd0 | 2017-07-18 21:10:21.407 | 2017-07-18 21:13:32.95  | 2017-07-18 21:43:32.948 |               |
+9729e709ec80bc476dc6c36c6bf33f998f92c3f2e3af5509078c6402ceff29bf | 015d56a5ec3d00128011a73f446404079001c07100838 | 2017-07-19 18:28:26.731 | 2017-07-19 18:28:26.731 | 2017-07-19 18:38:27.903 |               |
+6d1c801fb894234347d27a61b9b0f82ac918bfdc36a0510ab3be8ea6a72b9038 | 015c662062aa00474d60cc4f7b4005072001c06a00bd0 | 2017-07-19 19:30:08.64  | 2017-07-19 19:30:08.64  | 2017-07-19 19:40:12.802 |               |
+c97a0a0c9dfc4cb58e23dbfdb98528cddc8a989c9d65f0e6fd89ffdc5e82c727 | 015c662062aa00474d60cc4f7b4005072001c06a00bd0 | 2017-07-19 21:33:00.329 | 2017-07-19 21:33:00.329 | 2017-07-19 21:43:02.803 |               |
 (5 rows)
 ```
 
@@ -223,7 +289,7 @@ The above information can be used to join the `visitors` table to the `visits` t
 
 To join events from EventDB to AudienceDB:
 
-* Join `events_x` directly to the `visitors` table for non-stitched visitors, and;
+* Join `events_x` directly to the `visitors` table for non-stitched visitors.
 * Join through the `visitor_replaces` table for those that have been stitched, as shown in the following example:
 
 ```sql

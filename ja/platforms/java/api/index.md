@@ -1,72 +1,80 @@
 ---
 title: APIリファレンス
-description: TealiumがJava向けに提供するクラスメソッドのリファレンスガイド。
+description: TealiumがJava向けに提供するクラスおよびメソッドのリファレンスガイド。
 url: https://docs.tealium.com/ja/platforms/java/api/
 ---
-## クラス: `Tealium`
+## クラス：`Tealium`
 
-以下は、Javaの `Tealium` クラスの一般的に使用されるメソッドをまとめたものです。
+Javaの`Tealium`クラスで一般的に使用されるメソッドの概要を以下に示します。
 
 | メソッド | 説明 |
 | ----- | ------ |
-| `addPersistentData()` | `DataManager`を使用して、複数のアプリセッションセッションでデータを利用可能にします |
-| `deletePersistentData()` | `DataManager`を使用して、削除するキーのリストを提供することで、以前に永続化されたデータを削除します |
-| `getDataManager()` | コールタイムデータを処理し、永続データを処理する`DataManager`オブジェクトを取得します |
+| `addPersistentData()` | `DataManager`を使用して、複数のアプリセッションでデータを利用できるようにします |
+| `deletePersistentData()` | `DataManager`を使用し、削除するキーのリストを指定して、以前に永続化したデータを削除します |
+| `getDataManager()` | 呼び出し時のデータを処理し、永続データを管理する`DataManager`オブジェクトを取得します |
 | `getPersistentData()` | `DataManager`を使用して、永続化されたデータを取得します |
-| `getSessionId()` | `DataManager`を使用して、現在のセッションIDを取得します  |
+| `getSessionId()` | `DataManager`を使用して、現在のセッションIDを取得します |
 | `resetSessionId()` | `DataManager`を使用して、セッションIDをリセットします |
-| `track()` | イベントをトラックします |
+| `track()` | イベントをトラッキングします |
 
 ### `addPersistentData()`
 
-`DataManager`を使用して、複数のアプリセッションセッションでデータを利用可能にします。
+`DataManager`を使用して、複数のアプリセッションでデータを利用できるようにします。
 
 ```java
 addPersistentData(data)
 ```
 
-| パラメータ | タイプ | 説明  | 例 |
+| パラメータ | 型 | 説明 | 例 |
 | --- | --- | --- | --- |
-| `data` | `Map<String, Object>` | 既存の永続的な`Udo`に追加するための必須のマップデータ | `["key":"value"]` |
+| `data` | `Udo` | 既存の永続データに追加する必須の`Udo`データ | `udoObject` |
 
 ```java
 Udo data = new Udo();
 data.put("KEY", "VALUE");
-tealium.getDataManager().addPersistentData(data);
+try {
+    tealium.getDataManager().addPersistentData(data);
+} catch (UdoSerializationException e) {
+    // The library couldn't convert the persistent data to JSON
+}
 ```
 
 ### `deletePersistentData()`
 
-`DataManager`を使用して、削除するキーのリストを提供することで、以前に永続化されたデータを削除します。
+`DataManager`を使用し、削除するキーのリストを指定して、以前に永続化したデータを削除します。
 
 ```java
 deletePersistentData(list)
 ```
 
-| パラメータ |  タイプ |説明 | 例 |
+| パラメータ | 型 | 説明 | 例 |
 | --- | --- | --- | --- |
-| `list` |  `List<String>` | 文字列としてのキーのリスト | `["key1", "key2"]` |
+| `list` | `List<String>` | 文字列として指定されたキーのリスト | `["key1", "key2"]` |
 
 ```java
-List<String> list = new List<>();
-list.append("key_to_delete");
-tealium.getDataManager().deletePersistentData(list);
+List<String> list = new ArrayList<>();
+list.add("key_to_delete");
+try {
+    tealium.getDataManager().deletePersistentData(list);
+} catch (UdoSerializationException e) {
+    // The library couldn't convert the persistent data to JSON
+}
 ```
 
 ### `getDataManager()`
 
-コールタイムデータを処理し、永続データを処理する`DataManager`オブジェクトを取得します。
+呼び出し時のデータを処理し、永続データを管理する`DataManager`オブジェクトを取得します。
 
 ```java
 getDataManager()
 ```
 
-| 戻り値のタイプ | 説明 |
+| 戻り値の型 | 説明 |
 | --- | --- |
-| `DataManager` | Tealiumの `DataManager` オブジェクトのインスタンス |
+| `DataManager` | Tealiumの`DataManager`オブジェクトのインスタンス |
 
 ```java
-DataManager dm = tealium.getDataManager()
+DataManager dm = tealium.getDataManager();
 ```
 
 
@@ -78,12 +86,12 @@ DataManager dm = tealium.getDataManager()
 getPersistentData()
 ```
 
-| 戻り値のタイプ | 説明 | 例 |
+| 戻り値の型 | 説明 | 例 |
 | --- | --- | --- |
-| `Udo` | 永続データのユニバーサルデータオブジェクト (UDO) | `["key1", "key2"]` |
+| `Udo` | 永続データのユニバーサルデータオブジェクト（UDO） | `["key1", "key2"]` |
 
 ```java
-Udo persistentData = tealium.getDataManager().getPersistentData()
+Udo persistentData = tealium.getDataManager().getPersistentData();
 ```
 
 ### `getSessionId()`
@@ -94,12 +102,12 @@ Udo persistentData = tealium.getDataManager().getPersistentData()
 getSessionId()
 ```
 
-| 戻り値のタイプ | 説明 | 例  |
+| 戻り値の型 | 説明 | 例 |
 | --- | --- | --- |
-| `String` | ミリ秒単位のタイムスタンプの表現 | `"1473371215123"` |
+| `String` | ミリ秒単位のタイムスタンプを表す文字列 | `"1473371215123"` |
 
 ```java
-tealium.getDataManager().getSessionId() 
+tealium.getDataManager().getSessionId();
 ```
 
 
@@ -111,62 +119,73 @@ tealium.getDataManager().getSessionId()
 resetSessionId()
 ```
 
-| 戻り値のタイプ | 説明 | 例 |
+| 戻り値の型 | 説明 | 例 |
 | --- | --- | --- |
-| `String` | ミリ秒単位のタイムスタンプの新しい文字列表現。これは、現在のセッションの残りの期間、すべてのディスパッチに追加されます。このメソッドが呼び出されると、自動的に揮発性データストアに追加されるため、返される文字列は監視の便宜上です。 | `"1473371215123"` |
+| `String` | ミリ秒単位のタイムスタンプを表す新しい文字列。現在のセッションの残りの期間、すべてのディスパッチに追加されます。このメソッドの呼び出し時に揮発性データストアへ自動的に追加されるため、返される文字列はモニタリング用として提供されます。 | `"1473371215123"` |
 
 ```java
-tealium.getDataManager().resetSessionId()
+tealium.getDataManager().resetSessionId();
 ```
 
 
 ### `track()`
 
-イベントをトラックします。
+イベントをトラッキングします。
 
 ```java
 track(eventTitle)
 ```
 
-データとコールバックのオプションパラメータを持つイベントをトラックします。
+データとコールバックのオプションパラメータを指定してイベントをトラッキングします。
 
 ```java
 track(eventTitle, data, callback)
 ```
 
-| パラメータ | タイプ | 説明 |  例 |
+ビューなどのイベントタイプを指定してイベントをトラッキングします。
+
+```java
+track(eventType, eventTitle, data, callback)
+```
+
+`track(eventTitle)`および`track(eventTitle, data, callback)`メソッドは、`activity`イベントタイプを送信します。別のイベントタイプを送信するには、`track(eventType, eventTitle, data, callback)`を使用します。例については、[トラッキング](https://docs.tealium.com/platforms/java/track/)を参照してください。
+
+| パラメータ | 型 | 説明 | 例 |
 |-----------|-------------|------| --- |
-| `eventTitle` | `String` |イベントのタイトル（`tealium_event`と`event_name`イベント属性値になります） |  `"Some Event"` |
-| `data`    | `Udo` |  (オプション) キーと値のペアとしてのイベントデータを持つユニバーサルデータオブジェクト (UDO)| `udoObject` |
-| `callback`| `DispatchCallback` |(オプション) "callback"キーに関数が割り当てられたオブジェクト | `dispatchCallbackObject` |
+| `eventType` | `String` | イベントタイプ（`tealium_event_type`イベント属性の値になります）。`DataManager.EventType`定数の`ACTIVITY`、`CONVERSION`、`DERIVED`、`INTERACTION`、または`VIEW`のいずれかを使用します。 | `DataManager.EventType.VIEW` |
+| `eventTitle` | `String` | イベントのタイトル（`tealium_event`および`event_name`イベント属性の値になります） | `"Some Event"` |
+| `data` | `Udo` | （オプション）イベントデータをキーと値のペアとして格納するユニバーサルデータオブジェクト（UDO）。イベントにデータがない場合は、`null`を渡します。 | `udoObject` |
+| `callback` | `DispatchCallback` | （オプション）送信結果を`dispatchComplete()`メソッドで受け取るオブジェクト。結果が不要な場合は、`null`を渡します。 | `dispatchCallbackObject` |
 
 
-## クラス: `Tealium.Builder`
+## クラス：`Tealium.Builder`
 
-以下は、Javaの `Tealium.Builder` クラスの一般的に使用されるメソッドをまとめたものです。
+Javaの`Tealium.Builder`クラスで一般的に使用されるメソッドの概要を以下に示します。
 
 | メソッド | 説明 |
 | ----- | ------ |
-| `build()` | ビルドを実行し、永続データと収集ディスパッチャを構成します |
-| `Builder()` | Tealiumオブジェクトをインスタンス化するためのコンストラクタ |
-| `setDatasource()` | データソースキー |
-| `setEnvironment()` | Tealiumの環境名を構成します |  
-| `setPersistentData()` | 永続データを構成します |
+| `build()` | ビルドを実行し、`Tealium`オブジェクトを返します |
+| `Builder()` | `Tealium.Builder`オブジェクトをインスタンス化するコンストラクター |
+| `setConnectTimeout()` | 接続タイムアウトを構成します |
+| `setDatasource()` | データソースキーを構成します |
+| `setEnvironment()` | Tealium環境名を構成します |
+| `setPersistentData()` | （非推奨）永続データを構成します |
+| `setTimeout()` | 読み取りタイムアウトを構成します |
 
 ### `build()`
 
-ビルドを実行します。`setPersistentData()`メソッドで明示的に構成されていない場合、永続データを構成します。setCollectDispatcher()メソッドで明示的に構成されていない場合、収集ディスパッチャを構成します。
+ビルドを実行し、`Tealium`オブジェクトを返します。
 
 ```java
-tealium.build();
+Tealium tealium = builder.build();
 ```
 
 ### `Builder()`
 
-Tealiumオブジェクトをインスタンス化するためのコンストラクタ。
+`Tealium.Builder`オブジェクトをインスタンス化するコンストラクターです。setterメソッドを使用してビルダーを構成し、`build()`を呼び出して`Tealium`オブジェクトを作成します。
 
 ```java
-Tealium.Builder(account, profile, environment).build()
+new Tealium.Builder(account, profile)
 ```
 
 ```java
@@ -177,46 +196,73 @@ Tealium tealium = new Tealium.Builder(account, profile)
     .build();
 ```
 
-| パラメータ |  タイプ | 説明 |  例 |
+| パラメータ | 型 | 説明 | 例 |
 | --- | --- | --- | --- |
-| `account` |  `String` |Tealiumのアカウント名 | `"companyXYZ"` |
-| `profile` |  `String` |Tealiumのプロファイル名  | `"main"` |
-| `environment` |  `String` |Tealiumの環境名  | [`"dev"`, `"qa"`, `"prod"`] |
-| `datasource` |  `String` |(オプション) データソースキー（ない場合は`null`に構成）  | `"abc123"` |
+| `account` | `String` | Tealiumアカウント名 | `"companyXYZ"` |
+| `profile` | `String` | Tealiumプロファイル名 | `"main"` |
 
-### `setDatasource() `  
+### `setConnectTimeout()`
 
-データソースキーを構成します。ない場合は`null`に構成します。
+接続タイムアウトをミリ秒単位で構成します。接続タイムアウトは、ライブラリがTealium Collectへの接続を開始するまで待機する時間を制限します。接続タイムアウトにデフォルト値はありません。構成しなかった場合の動作と推奨値については、[使用上の注意](https://docs.tealium.com/platforms/java/usage-notes/#connect-timeout)を参照してください。
 
 ```java
-tealium.setEnvironment(datasource);
+builder.setConnectTimeout(10000);
 ```
 
-| パラメータ | タイプ | 説明 | 例 |
+| パラメータ | 型 | 説明 | 例 |
 | --- | --- | --- | --- |
-| `datasource` | `String` | データソースキー（ない場合は`null`に構成）  |  `"abc123"` |
+| `connectTimeout` | `int` | ミリ秒単位の接続タイムアウト。0以下の値を指定すると`IllegalArgumentException`がスローされます。 | `10000` |
 
-### `setEnvironment()`   
+### `setDatasource()`
 
-Tealiumの環境名を構成します
+（オプション）データソースキーを構成します。データソースがない場合は、このメソッドを呼び出さないでください。
 
 ```java
-tealium.setEnvironment(environment);
+builder.setDatasource(datasource);
 ```
 
-| パラメータ | タイプ | 説明 | 例 |
+| パラメータ | 型 | 説明 | 例 |
 | --- | --- | --- | --- |
-| `environment` | `String` |Tealiumの環境名 |  [`"dev"`, `"qa"`, `"prod"`] |
+| `datasource` | `String` | データソースキー。`null`を指定すると`IllegalArgumentException`がスローされます。 | `"abc123"` |
+
+### `setEnvironment()`
+
+Tealium環境名を構成します。
+
+```java
+builder.setEnvironment(environment);
+```
+
+| パラメータ | 型 | 説明 | 例 |
+| --- | --- | --- | --- |
+| `environment` | `String` | Tealium環境名。`null`を指定すると`IllegalArgumentException`がスローされます。 | [`"dev"`, `"qa"`, `"prod"`] |
 
 
-### `setPersistentData()`   
+### `setPersistentData()`
+
+
+<blockquote>
+`setPersistentData()`は非推奨です。将来のリリースでは、パブリックAPIから削除されます。`PersistentUdo`はパブリックな型ではないため、ライブラリ外部の呼び出し元は、効果のない`null`のみを渡すことができます。
+</blockquote>
+
 
 永続データを構成します。
 
 ```java
-tealium.setPersistentData(persistentData);
+builder.setPersistentData(persistentData);
 ```
 
-| パラメータ | タイプ | 説明 |  例 |
+| パラメータ | 型 | 説明 | 例 |
 | --- | --- | --- | --- |
-| `persistentData` | `PersistentUdo` | 永続的なUdoデータオブジェクト | `persistentUdoObj` |
+| `persistentData` | `PersistentUdo` | 永続Udoデータオブジェクト | `persistentUdoObj` |
+### `setTimeout()`
+
+読み取りタイムアウトをミリ秒単位で構成します。読み取りタイムアウトは、リクエスト全体ではなく、各読み取りが Tealium Collect からのデータを待機する時間を制限します。デフォルトは 5000 ミリ秒です。推奨値については、[使用上の注意](https://docs.tealium.com/platforms/java/usage-notes/#read-timeout)を参照してください。
+
+```java
+builder.setTimeout(30000);
+```
+
+| パラメータ | 型 | 説明 | 例 |
+| --- | --- | --- | --- |
+| `timeout` | `int` | 読み取りタイムアウト（ミリ秒単位）。値が 0 以下の場合は `IllegalArgumentException` をスローします。 | `30000` |

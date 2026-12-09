@@ -101,10 +101,11 @@ For more information, see [context-api-mcp-server](https://docs.tealium.com/cont
 
 ### Visitor identifiers
 
-Context API endpoints support GET requests that use both the Tealium anonymous ID and a visitor ID attribute to retrieve visitor data. 
+Context API endpoints support GET requests that use the Tealium anonymous ID, a visitor ID attribute, or a string attribute to retrieve visitor data.
 
 * **Anonymous ID**: A unique and anonymous value assigned to a visitor on each visit to a site or each use of an app. The anonymous ID tracks a visitor over multiple visits from the same browser or app, but not across different browsers or devices.
-* **Visitor ID attribute**: A special attribute type in CDP that gets its value from a user identifier and is used in visitor stitching. 
+* **Visitor ID attribute**: A special attribute type in CDP that gets its value from a user identifier and is used in visitor stitching.
+* **String attribute**: Any visitor-scoped string attribute selected as a lookup key in the engine configuration, such as a phone number or account number. String attribute lookups do not stitch visitor profiles. For more information, see [Configure a secondary visitor lookup](https://docs.tealium.com/context-api-manage-engines/#configure-a-secondary-visitor-lookup).
 
 For more information, see [Anonymous IDs, user identifiers, and visitor ID attributes](https://docs.tealium.com/anonymous-user-visitor-id-attributes/).
 
@@ -225,7 +226,7 @@ Both Context API and [Data Layer Enrichment API](https://docs.tealium.com/data-l
 |**Rates**| 200 requests/second | - |
 |**Active visitor session required** | No | Yes|
 |**Available data**| Audience, badge, or [supported attribute data types](https://docs.tealium.com/context-api-endpoint/#objects).<br> Names and IDs of audiences and badges available. | Attributes other than visitor IDs, funnels, and timelines, listed by attribute IDs. For badges and audiences, names are available.<br>For badge names, combine with [Profile Definition API](https://docs.tealium.com/get-profile-definition-api/).|
-|**Lookup ID**| Tealium anonymous ID or visitor ID attribute value | Tealium anonymous ID|
+|**Lookup ID**| Tealium anonymous ID, visitor ID attribute value, or string attribute value | Tealium anonymous ID|
 |**Authenticated endpoint**| Optional. Engines can require authentication via the Developer Portal. | No|
 |**Access to PII** | Optional. Restricted attributes can be included on authenticated engines with **Allow PII** enabled. | No |
 |**Custom response object** | Yes | No|

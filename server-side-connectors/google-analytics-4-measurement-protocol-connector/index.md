@@ -207,7 +207,7 @@ The `User ID` parameter must be set whenever user-provided data is set.
 
 | **Parameter** | **Description** |
 | --- | --- |
-| Debug | This connector uses the GA4 debug endpoint by default when using Trace. Map a boolean value to override this behavior. |
+| Debug | Set to `true` to send the event to the GA4 validation endpoint. Set to `false` to send the event to Google Analytics. If you do not map this parameter, the connector uses the validation endpoint for events sent during Trace. Google validates these events and does not record them. For more information, see [Debug](#debug). |
 
 #### Consent
 
@@ -268,7 +268,7 @@ For more information, see [Google Analytics Measurement Protocol: Geographic inf
 | User Agent | The device user agent for Google Analytics to use to derive device information for the request. |
 | IP Override | IP address of the visitor. Use this mapping if you don't use the geographic mappings. For more information, see [Google Analytics Measurement Protocol: Geographic information](https://developers.google.com/analytics/devguides/collection/protocol/ga4/reference?client_type=gtag#payload_geo_info). |
 
-For other parameters, see [Send Event (gtag.js)](#send-event-gtagjs).
+For other parameters, including **Debug**, see [Send Event (gtag.js)](#send-event-gtagjs).
 
 ### Send PageView Event (gtag.js)
 
@@ -351,7 +351,7 @@ The `User ID` parameter must be set whenever user-provided data is set.
 
 | **Parameter** | **Description** |
 | --- | --- |
-| Debug | This connector uses the GA4 debug endpoint by default when using Trace. Map a boolean value to override this behavior. |
+| Debug | Set to `true` to send the event to the GA4 validation endpoint. Set to `false` to send the event to Google Analytics. If you do not map this parameter, the connector uses the validation endpoint for events sent during Trace. Google validates these events and does not record them. For more information, see [Debug](#debug). |
 
 #### Consent
 
@@ -371,3 +371,11 @@ https://google-analytics.com/debug/mp/collect?
 ```
 
 The Tealium Google Analytics 4 Measurement Protocol connector uses this endpoint during [Trace](https://docs.tealium.com/about-trace/), giving you insights into the validation of the event data. You can view Google Analytics 4 Measurement Protocol validation messages in the HTTP response content of the API call within Trace.
+
+Google validates events sent to this endpoint and does not record them. They do not appear in Google Analytics reports. To record events in Google Analytics while you use Trace, map the **Debug** parameter in **Additional parameters** to `false`.
+
+| Debug parameter | Events sent during Trace | All other events |
+| --- | --- | --- |
+| Not mapped | Validation endpoint. Not recorded. | Google Analytics |
+| `false` | Google Analytics | Google Analytics |
+| `true` | Validation endpoint. Not recorded. | Validation endpoint. Not recorded. |

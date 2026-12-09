@@ -13,7 +13,10 @@ After adding the connector, configure the common settings that apply to every au
 
 * **Bootstrap Server**
   * (Required) The Kafka bootstrap server for the endpoint, for example, a Conduktor Gateway host or Kafka broker: `gateway.customer-domain.com:6969`.
-  * The endpoint must be reachable from Tealium, typically through PrivateLink, VPN, or network peering.
+  * The endpoint must be reachable from Tealium, typically through PrivateLink, VPN, or network peering, from both:
+    * **Your Customer Data Hub region**, which sends the data.
+    * **us-west-1**, from which the Tealium UI sends requests while you configure the connector: testing the connection, loading or creating topics, and loading Schema Registry schemas.
+  * If the endpoint is only reachable from your Customer Data Hub region, Tealium can still deliver data, but the connection test and the topic and schema lists in the connector setup fail.
 * **CA Certificate (PEM)**
   * The PEM-encoded CA certificate chain used to validate the TLS certificate presented by the Kafka broker or gateway.
   * Required when the endpoint uses an internal PKI, private CA, or self-signed certificate.
@@ -23,6 +26,7 @@ After adding the connector, configure the common settings that apply to every au
 * **Confluent Schema Registry URL**
   * (Optional) The Schema Registry URL, for example, `https://schema-registry.example.com:8081`.
   * Required when using schema validation with custom actions.
+  * The Tealium UI sends requests from us-west-1. If the URL is not reachable from that region, the schema list does not load.
 * **Confluent Schema Registry Username**
   * (Optional) The username used to authenticate with the Schema Registry using HTTP Basic authentication.
   * Required if the Schema Registry requires authentication.

@@ -23,7 +23,7 @@ Tealium Prism is built for performance and maintainability, moving away from web
 
 ### Mobile profile
 
-Most SDK configuration is set in a mobile profile. A mobile profile gives you a dedicated workspace to manage modules, extensions, barriers, and load rules through a UI. You publish the mobile profile to update a remote settings file which the SDK loads on the next app refresh or startup. No code changes or app release are required.
+Most SDK configuration is set in a mobile profile. A mobile profile gives you a dedicated workspace to manage modules, extensions, barriers, and load rules through a UI. You publish the mobile profile to update a remote settings file which the SDK loads on the next app refresh or startup. If your app already includes the modules that your settings use, no code changes or app release are required. For the modules that extensions need, see [Install transformer modules](https://docs.tealium.com/platforms/prism-mobile/transformations/#install-transformer-modules).
 
 For more information, see [create-mobile-profile](https://docs.tealium.com/create-mobile-profile/).
 
@@ -49,7 +49,7 @@ For example, Tealium Collect uses connectivity and batching barriers to optimize
 
 ### Native transformations
 
-Use native transformations, with custom logic or built-in Tag Management extensions, to modify event payloads in Swift or Kotlin before they leave the device. Native transformations are ideal for correcting data issues or updating logic without an app update.
+Use native transformations, with custom logic or built-in Tag Management extensions, to modify event payloads in Swift or Kotlin before they leave the device. Native transformations are ideal for correcting data issues or updating logic without an app update, after your app includes the transformer modules. For more information, see [Install transformer modules](https://docs.tealium.com/platforms/prism-mobile/transformations/#install-transformer-modules).
 
 ### Advanced configuration
 

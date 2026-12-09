@@ -7,6 +7,8 @@ The ChatGPT Ads Custom Audiences connector adds visitors to, or removes them fro
 
 The connector validates and SHA-256 hashes identifiers before transmission. Supported identifier types are email address, phone number, and Google Advertising ID (GAID).
 
+
+
 ## Requirements
 
 This connector requires the following:

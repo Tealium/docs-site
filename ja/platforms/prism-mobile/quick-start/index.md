@@ -3,17 +3,17 @@ title: クイックスタート
 description: SDK のインストール、構成の初期化、データレイヤー値を含む最初のイベントの送信を行い、iOS、Android、React Native 向けに Tealium Prism をセットアップします。
 url: https://docs.tealium.com/ja/platforms/prism-mobile/quick-start/
 ---
-このガイドでは、モバイルプロファイルの作成、Prism SDK のインストール、Tealium インスタンスの初期化、最初のトラッキング呼び出しの送信、結果の検証について説明します。
+このガイドでは、モバイルプロファイルの作成、Prism SDK のインストール、Tealium インスタンスの初期化、最初のトラッキングコールの送信、結果の検証について説明します。
 
-## モバイルプロファイルを作成する
+## モバイルプロファイルの作成
 
-SDK をインストールする前に、タグ管理でモバイルプロファイルを作成します。手順については、[モバイルプロファイルを作成する](https://docs.tealium.com/create-mobile-profile/)を参照してください。
+SDK をインストールする前に、タグ管理でモバイルプロファイルを作成します。手順については、[モバイルプロファイルの作成](https://docs.tealium.com/create-mobile-profile/)を参照してください。
 
 ## インストール
 
 
 
-Maven を使用して Tealium Prism Kotlin ライブラリをインストールするには、次の手順を実行します。
+Maven を使用して Tealium Prism Kotlin ライブラリをインストールするには、次の手順に従います。
 
 Android プロジェクトに、次の Maven リポジトリを追加します。
 
@@ -42,16 +42,18 @@ implementation("com.tealium.prism:prism-context-api")
 * `prism-core`（必須）
 * `prism-lifecycle`
 * `prism-context-api`
+* `prism-extensions`
+* `prism-js-transformer-rhino`
 
 AppData、Collect、ConnectivityData、DeepLink、DeviceData、TimeData、Trace の各モジュールは、`prism-core` に含まれています。
 
 
 
-Swift Package Manager を使用して Tealium Prism Swift をインストールするには、次の手順を実行します。
+Swift Package Manager を使用して Tealium Prism Swift をインストールするには、次の手順に従います。
 
 1. Xcode プロジェクトで、**File > Add Package Dependencies** を選択します。
 1. リポジトリ URL `https://github.com/tealium/tealium-prism-swift` を入力します。
-1. バージョンルールを構成します。**Up to next major** に構成することをお勧めします。現在の Tealium Prism Swift ライブラリのバージョンがリストに表示されない場合は、Swift パッケージのキャッシュをリセットしてください。
+1. バージョンルールを構成します。**Up to next major** に構成することを推奨します。現在の Tealium Prism Swift ライブラリのバージョンがリストに表示されない場合は、Swift パッケージのキャッシュをリセットしてください。
 1. インストールするモジュールを選択し、Xcode プロジェクトの **Frameworks > Libraries & Embedded Content** で、アプリの各ターゲットにモジュールを追加します。
 
 CocoaPods を使用してインストールするには、Podfile に次の行を追加します。
@@ -65,11 +67,13 @@ pod 'tealium-prism'
 * `TealiumPrismCore`（必須）
 * `TealiumPrismLifecycle`
 * `TealiumPrismContextAPI`
+* `TealiumPrismExtensions`
+* `TealiumPrismJavaScriptTransformer`
 
 AppData、Collect、ConnectivityData、DeepLink、DeviceData、DataLayer、TimeData、Trace の各モジュールは、`TealiumPrismCore` に含まれています。
 
 
-Tealium Prism React Native には、New Architecture（TurboModules）を使用する React Native 0.85 が必要です。
+Tealium Prism React Native には、新しいアーキテクチャ（TurboModules）を使用する React Native 0.85 が必要です。
 
 npm を使用して Tealium Prism React Native ライブラリをインストールするには、次のコマンドを実行します。
 
@@ -89,9 +93,11 @@ yarn add @tealium/prism-react-native @tealium/prism-react-native-lifecycle
 cd ios && pod install
 ```
 
-Android では、追加の手順は必要ありません。
+Android では追加の手順は必要ありません。
 
 
+
+モバイルプロファイルの拡張機能を使用するには、Extensions モジュールまたは JavaScript Transformer モジュールもインストールします。詳細については、[トランスフォーマーモジュールのインストール](https://docs.tealium.com/ja/platforms/prism-mobile/transformations/#install-transformer-modules)を参照してください。
 
 CocoaPods を含む詳細なインストール手順については、[インストール](https://docs.tealium.com/install/)を参照してください。
 
@@ -100,7 +106,7 @@ CocoaPods を含む詳細なインストール手順については、[インス
 
 
 
-Tealium を初期化するには、[`TealiumConfig`](https://docs.tealium.com/tealium-prism-kotlin/core/com.tealium.prism.core.api/-tealium-config/) インスタンスを [`Tealium.create()`](https://docs.tealium.com/tealium-prism-kotlin/core/com.tealium.prism.core.api/-instance-manager/) メソッドに渡します。Tealium Kotlin ライブラリは、アプリのグローバルアプリケーションクラス内の `onCreate()` メソッドで初期化することをお勧めします。
+Tealium を初期化するには、[`TealiumConfig`](https://docs.tealium.com/tealium-prism-kotlin/core/com.tealium.prism.core.api/-tealium-config/) インスタンスを [`Tealium.create()`](https://docs.tealium.com/tealium-prism-kotlin/core/com.tealium.prism.core.api/-instance-manager/) メソッドに渡します。Tealium Kotlin ライブラリは、アプリのグローバルアプリケーションクラス内の `onCreate()` メソッドで初期化することを推奨します。
 
 ```kotlin
 import com.tealium.prism.core.api.Tealium
@@ -178,7 +184,7 @@ let tealium = Tealium.create(config: config)
 
 
 
-Tealium を初期化するには、アカウント、プロファイル、[環境](https://docs.tealium.com/tealium-prism-react-native/variables/Environment.html)を指定して [`Tealium.create()`](https://docs.tealium.com/tealium-prism-react-native/classes/Tealium.html#create) を呼び出します。アプリの起動時にインスタンスを 1 つ作成し、アプリ全体で共有することをお勧めします。
+Tealium を初期化するには、アカウント、プロファイル、[環境](https://docs.tealium.com/tealium-prism-react-native/variables/Environment.html)を指定して [`Tealium.create()`](https://docs.tealium.com/tealium-prism-react-native/classes/Tealium.html#create) を呼び出します。アプリの起動時にインスタンスを 1 つ作成し、アプリ全体で共有することを推奨します。
 
 ```javascript
 import { Tealium, Environment } from "@tealium/prism-react-native";
@@ -192,7 +198,7 @@ const tealium = Tealium.create(
 );
 ```
 
-iOS では、構成ファイルをアプリターゲットに追加します。Android では、構成ファイルを `android/app/src/main/assets/` に配置します。
+iOS では、構成ファイルをアプリのターゲットに追加します。Android では、構成ファイルを `android/app/src/main/assets/` に配置します。
 
 実行されるモジュールは、インストール済みのパッケージと Tealium の構成によって決まります。
 
@@ -201,7 +207,7 @@ iOS では、構成ファイルをアプリターゲットに追加します。A
 構成オプションの詳細については、[インストール](https://docs.tealium.com/install/)を参照してください。
 ## トラッキング
 
-イベントをトラッキングするには、イベント名と、任意のタイプおよびデータを `track()` メソッドに渡します。イベント名は、データレイヤーに `tealium_event` として表示されます。
+イベントをトラッキングするには、イベント名と、任意でタイプおよびデータを `track()` メソッドに渡します。イベント名は、データレイヤーに `tealium_event` として表示されます。
 
 
 
@@ -228,7 +234,7 @@ tealium.track("homepage", type: .view)
 ```
 
 
-イベントをトラッキングするには、[`track()`](https://docs.tealium.com/tealium-prism-react-native/classes/Tealium.html#track) を呼び出します。SDK がデータをシリアル化できない場合、`track()` が返す Promise は拒否されます。
+イベントをトラッキングするには、[`track()`](https://docs.tealium.com/tealium-prism-react-native/classes/Tealium.html#track) を呼び出します。SDK がデータをシリアライズできない場合、`track()` は拒否された Promise を返します。
 
 ```javascript
 // Track an event with the default type.
@@ -246,6 +252,7 @@ await tealium.track("homepage", "view");
 トラッキングの詳細については、[トラッキング](https://docs.tealium.com/track/)を参照してください。
 
 ## データレイヤー
+
 
 データレイヤーにデータを追加するには、次のようにします。
 
@@ -267,7 +274,6 @@ tealium.dataLayer.getString("customer_id").subscribe { result ->
 ```
 
 データレイヤーオブジェクトを構成するには、`DataObject.Builder()` を使用します。
-
 ```kotlin
 val globalContext = DataObject.Builder()
     .put("customer_id", "12345")
@@ -278,7 +284,7 @@ val globalContext = DataObject.Builder()
 dataLayer.putAll(globalContext, Expiry.FOREVER)
 ```
 
-個々の `put` 操作は、アトミック性が不要な場合にのみ使用してください。各呼び出しは独立して順番に実行されるためです。複数の値を構成する際にタイミングや一貫性が重要な場合は、`transactionally` を使用して、すべての更新を単一のアトミック操作として適用します。これにより、すべての更新が成功するか、すべて失敗するかのいずれかになります。
+個々の `put` 操作は、アトミック性が不要な場合にのみ使用してください。各呼び出しは独立して順番に実行されるためです。複数の値を構成する際にタイミングや一貫性が重要な場合は、`transactionally` を使用してすべての更新を単一のアトミック操作として適用し、すべて成功するか、すべて失敗するようにします。
 
 ```kotlin
 tealium.dataLayer.transactionally { editor ->
@@ -292,7 +298,6 @@ tealium.dataLayer.transactionally { editor ->
 ```
 
 配列値を構成するには、`DataList.Builder()` を使用します。
-
 ```kotlin
 val productCategories = DataList.create {
   add("electronics")
@@ -307,7 +312,6 @@ dataLayer.put(
 ```
 
 データの有効期限を構成するには、`Expiry` を使用します。
-
 ```kotlin
 dataLayer.put(
     key = "currency",
@@ -323,7 +327,6 @@ dataLayer.put(
 
 
 データレイヤーの値を取得するには、[`get()`](https://docs.tealium.com/tealium-prism-swift/TealiumPrismCore/Protocols/DataLayer.html) メソッドを呼び出します。
-
 ```swift
 tealium.dataLayer.get(key: "customer_id",
                       as: String.self).subscribe { result in
@@ -342,7 +345,7 @@ tealium.dataLayer.get(key: "customer_id",
 tealium.dataLayer.put(key: "some_key", value: "some value")
 ```
 
-複数のデータレイヤー値を一度に構成するには、[`putAll(dataObject:)`](https://docs.tealium.com/tealium-prism-swift/TealiumPrismCore/Protocols/DataLayer.html) に辞書を渡します。
+複数のデータレイヤー値を一度に構成するには、辞書を [`putAll(dataObject:)`](https://docs.tealium.com/tealium-prism-swift/TealiumPrismCore/Protocols/DataLayer.html) に渡します。
 
 ```swift
 tealium.dataLayer.putAll(dataObject: [
@@ -354,7 +357,6 @@ tealium.dataLayer.putAll(dataObject: [
 ```
 
 データの有効期限を構成するには、[`Expiry`](https://docs.tealium.com/tealium-prism-swift/TealiumPrismCore/Enums/Expiry.html) を使用します。
-
 ```swift
 tealium.dataLayer.put(key: "currency",
                       value: "USD",
@@ -367,7 +369,7 @@ tealium.dataLayer.put(key: "order_total",
 
 
 
-データレイヤーの値を取得するには、[`tealium.dataLayer`](https://docs.tealium.com/tealium-prism-react-native/classes/Tealium.html#datalayer) で [`get()`](https://docs.tealium.com/tealium-prism-react-native/interfaces/DataLayer.html#get) を呼び出します。
+データレイヤーの値を取得するには、[`tealium.dataLayer`](https://docs.tealium.com/tealium-prism-react-native/classes/Tealium.html#datalayer) の [`get()`](https://docs.tealium.com/tealium-prism-react-native/interfaces/DataLayer.html#get) を呼び出します。
 
 ```javascript
 const customerId = await tealium.dataLayer.get("customer_id");
@@ -429,7 +431,7 @@ await tealium.dataLayer.clear();
 
 
 
-ログレベルを構成するには、`TealiumConfig` ビルダーの構成で `setLogLevel()` を呼び出します。
+ログレベルを構成するには、`TealiumConfig`ビルダーの構成で`setLogLevel()`を呼び出します。
 
 ```kotlin
 val config = TealiumConfig.Builder(...)
@@ -438,10 +440,10 @@ val config = TealiumConfig.Builder(...)
   }
 ```
 
-詳細については、[LogLevel](https://docs.tealium.com/tealium-prism-kotlin/core/com.tealium.prism.core.api.logger/-log-level/index.html) を参照してください。
+詳細については、[LogLevel](https://docs.tealium.com/tealium-prism-kotlin/core/com.tealium.prism.core.api.logger/-log-level/index.html)を参照してください。
 
 
-ログレベルを構成するには、[`TealiumConfig` ビルダー](https://docs.tealium.com/tealium-prism-swift/TealiumPrismCore/Classes/CoreSettingsBuilder.html)の構成で `setMinLogLevel()` を呼び出します。
+ログレベルを構成するには、[`TealiumConfig`ビルダー](https://docs.tealium.com/tealium-prism-swift/TealiumPrismCore/Classes/CoreSettingsBuilder.html)の構成で`setMinLogLevel()`を呼び出します。
 
 ```swift
 var config = TealiumConfig(account: "your_account",
@@ -456,7 +458,7 @@ var config = TealiumConfig(account: "your_account",
 ```
 
 
-ログレベルを構成するには、[`Tealium.create()`](https://docs.tealium.com/tealium-prism-react-native/classes/Tealium.html#create) の第6引数として [`LogLevel`](https://docs.tealium.com/tealium-prism-react-native/types/LogLevel.html) を渡します。使用しない構成引数には `undefined` を渡します。
+ログレベルを構成するには、[`Tealium.create()`](https://docs.tealium.com/tealium-prism-react-native/classes/Tealium.html#create)の第6引数として[`LogLevel`](https://docs.tealium.com/tealium-prism-react-native/types/LogLevel.html)を渡します。使用しない構成引数には`undefined`を渡します。
 
 ```javascript
 const tealium = Tealium.create(
@@ -517,7 +519,7 @@ await tealium.trace.forceEndOfVisit();
 await tealium.trace.leave();
 ```
 
-これらの呼び出しを使用するには、Tealium構成でTraceモジュールを有効にします。有効にしない場合、Promiseは拒否されます。
+これらの呼び出しを使用するには、Tealium構成でTraceモジュールを有効にします。有効になっていない場合、Promiseは拒否されます。
 
 
 

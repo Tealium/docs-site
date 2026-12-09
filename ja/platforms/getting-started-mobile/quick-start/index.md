@@ -23,7 +23,7 @@ Maven を使用して Android 向け Tealium ライブラリをインストー�
       }
       ```
 
-2. プロジェクトモジュールの `build.gradle` ファイルに、次の Maven 依存関係を追加します。
+1. プロジェクトモジュールの `build.gradle` ファイルに、次の Maven 依存関係を追加します。
 
       ```ruby
       dependencies {
@@ -32,7 +32,7 @@ Maven を使用して Android 向け Tealium ライブラリをインストー�
       ```
 
 <blockquote>
-[GitHub](https://github.com/tealium/tealium-kotlin/releases) で最新リリースを確認し、1.X.X を最新のリリース番号に置き換えてください。
+最新リリースについては [GitHub](https://github.com/tealium/tealium-kotlin/releases) を確認し、1.X.X を最新のリリース番号に置き換えてください。
 </blockquote>
 
 
@@ -41,9 +41,9 @@ Maven を使用して Android 向け Tealium ライブラリをインストー�
 Swift Package Manager を使用して iOS 向け Tealium ライブラリをインストールするには、次の手順を実行します。
 
 1. Xcode プロジェクトで、**File > Swift Packages > Add Package Dependency** を選択します。
-2. リポジトリの URL を入力します：`https://github.com/tealium/tealium-swift`
-3. バージョンルールを構成します。通常は **Up to next major** を推奨します。現在の Tealium Swift ライブラリのバージョンが一覧に表示されない場合は、Swift パッケージのキャッシュをリセットしてください。
-4. インストールするモジュールを選択し、Xcode プロジェクトの **Frameworks > Libraries & Embedded Content** で、各アプリターゲットにモジュールを追加します。
+1. リポジトリの URL `https://github.com/tealium/tealium-swift` を入力します。
+1. バージョンルールを構成します。**Up to next major** を推奨します。現在の Tealium Swift ライブラリのバージョンがリストに表示されない場合は、Swift パッケージのキャッシュをリセットしてください。
+1. インストールするモジュールを選択し、Xcode プロジェクトの **Frameworks > Libraries & Embedded Content** で、アプリの各ターゲットにモジュールを追加します。
 
 
 
@@ -54,11 +54,11 @@ Swift Package Manager を使用して iOS 向け Tealium ライブラリをイ�
 
 
 
-Tealium を初期化するには、[`TealiumConfig`](https://docs.tealium.com/ja/platforms/android-kotlin/api/tealium-config/) インスタンスを構成し、それを [`Tealium`](https://docs.tealium.com/ja/platforms/android-kotlin/api/tealium/) インスタンスに渡します。Tealium Kotlin ライブラリは、アプリのグローバルアプリケーションクラスの `onCreate()` メソッド内で初期化することを推奨します。
+Tealium を初期化するには、[`TealiumConfig`](https://docs.tealium.com/ja/platforms/android-kotlin/api/tealium-config/) インスタンスを構成し、それを [`Tealium`](https://docs.tealium.com/ja/platforms/android-kotlin/api/tealium/) インスタンスに渡します。Tealium Kotlin ライブラリは、アプリのグローバルアプリケーションクラスにある `onCreate()` メソッド内で初期化することを推奨します。
 
 
 <blockquote>
-トラッキングヘルパークラスを使用して [`Tealium`](https://docs.tealium.com/ja/platforms/android-kotlin/api/tealium/#class-tealium) インスタンスを管理してください。これにより、Tealium Kotlin ライブラリへの単一のエントリポイントが提供され、今後のアップグレードが容易になります。
+トラッキングヘルパークラスを使用して [`Tealium`](https://docs.tealium.com/ja/platforms/android-kotlin/api/tealium/#class-tealium) インスタンスを管理してください。これにより、Tealium Kotlin ライブラリへの単一のエントリポイントが提供され、今後のアップグレードが簡単になります。
 </blockquote>
 
 
@@ -85,11 +85,11 @@ object TealiumHelper {
 
 
 
-Tealium を初期化するには、[`TealiumConfig`](https://docs.tealium.com/ja/platforms/ios-swift/api/tealium-config/) インスタンスを [`Tealium()`](https://docs.tealium.com/ja/platforms/ios-swift/api/tealium/#tealium) コンストラクターに渡します。
+Tealium を初期化するには、[`TealiumConfig`](https://docs.tealium.com/ja/platforms/ios-swift/api/tealium-config/) インスタンスを [`Tealium()`](https://docs.tealium.com/ja/platforms/ios-swift/api/tealium/#tealium) コンストラクタに渡します。
 
 
 <blockquote>
-トラッキングヘルパークラスを使用して [`Tealium`](https://docs.tealium.com/ja/platforms/ios-swift/api/tealium/#class-tealium) インスタンスを管理してください。これにより、Tealium iOS ライブラリへの単一のエントリポイントが提供され、今後のアップグレードが容易になります。
+トラッキングヘルパークラスを使用して [`Tealium`](https://docs.tealium.com/ja/platforms/ios-swift/api/tealium/#class-tealium) インスタンスを管理してください。これにより、Tealium iOS ライブラリへの単一のエントリポイントが提供され、今後のアップグレードが簡単になります。
 </blockquote>
 
 
@@ -142,7 +142,7 @@ class TealiumHelper {
 
 
 <blockquote>
-モバイルパブリッシュ構成はデフォルトで有効になっているため、使用しない場合は無効にする必要があります。タグ管理でモバイルパブリッシュ構成を構成するか、`config.shouldUseRemotePublishSettings = false` を使用して無効にしてください。
+モバイルパブリッシュ構成はデフォルトで有効になっています。タグ管理でモバイルパブリッシュ構成を構成するか、`config.shouldUseRemotePublishSettings = false` を使用して無効にしてください。
 </blockquote>
 
 
@@ -201,7 +201,7 @@ tealium?.track(tealEvent)
 
 ## データレイヤー
 
-一般的なデータレイヤー値と各モジュールによって提供されるデータの管理を、[Android](https://docs.tealium.com/ja/platforms/android-kotlin/data-layer/) または [iOS](https://docs.tealium.com/ja/platforms/ios-swift/data-layer/) 向けに開始します。
+一般的なデータレイヤー値と各モジュールから提供されるデータの管理を、[Android](https://docs.tealium.com/ja/platforms/android-kotlin/data-layer/) または [iOS](https://docs.tealium.com/ja/platforms/ios-swift/data-layer/) 向けに開始します。
 
 データレイヤーにデータを追加するには、次のようにします。  
 
@@ -212,14 +212,14 @@ tealium?.track(tealEvent)
 tealium.dataLayer.putString("my_string", "my_string_value")
 ```
 
-他のデータ型についても同様に、メソッド名は `put` で始まります。たとえば、整数には [putInt()](https://docs.tealium.com/ja/platforms/android-kotlin/api/data-layer/#putint)、浮動小数点数の配列には [putDoubleArray()](https://docs.tealium.com/ja/platforms/android-kotlin/api/data-layer/#getdoublearray) を使用します。さまざまな[データ型](https://docs.tealium.com/ja/platforms/android-kotlin/data-layer/#data-types)のメソッドについて詳しく説明します。
+他のデータ型についても同様に、メソッド名は `put` で始まります。たとえば、整数には [putInt()](https://docs.tealium.com/ja/platforms/android-kotlin/api/data-layer/#putint)、浮動小数点数の配列には [putDoubleArray()](https://docs.tealium.com/ja/platforms/android-kotlin/api/data-layer/#putdoublearray) を使用します。詳細については、[データ型](https://docs.tealium.com/ja/platforms/android-kotlin/data-layer/#data-types)を参照してください。
 
 `String` 値を1日後に期限切れになるよう構成するには、次のようにします。  
 ```kotlin
 tealium.dataLayer.putString("my_string", "my_string_value", Expiry.afterTimeUnit(1, TimeUnit.DAYS))
 ```
 
-[有効期限の種類](https://docs.tealium.com/ja/platforms/android-kotlin/data-layer/#data-expiration)について詳しく説明します。
+詳細については、[有効期限の種類](https://docs.tealium.com/ja/platforms/android-kotlin/data-layer/#data-expiration)を参照してください。
 
 
 任意の型の値を構成するには、[`add()`](https://docs.tealium.com/ja/platforms/ios-swift/api/tealium-data-layer/#add) メソッドを使用します。  
@@ -236,13 +236,13 @@ tealium?.dataLayer.add(key: "my_value", value: 123456, expiry: .afterCustom((.da
 
 
 
-## IDの解決
+## ID解決
 
-Tealiumの匿名IDを使用し、独自のユーザー識別子を構成する方法について説明します。
+Tealiumの匿名IDを使用する方法と、独自のユーザー識別子を構成する方法について説明します。
 
 ### 匿名ID
 
-Tealiumライブラリは、アプリの初回起動時に一意で永続的な匿名IDを生成します。この値は `visitorId` に保存されます。また、この値は属性 `tealium_visitor_id` として、追跡される各イベントに含まれます。
+Tealiumライブラリは、アプリの初回起動時に一意で永続的な匿名IDを生成します。この値は `visitorId` に保存されます。また、追跡される各イベントに `tealium_visitor_id` 属性として含まれます。
 
 
 
@@ -271,13 +271,13 @@ class TealiumHelper {
 
 
 
-Customer Data Platform（CDP）を使用している場合、`visitorId` は訪問に関連付けられた匿名IDです。[Customer Data Platform（CDP）の匿名ID](https://docs.tealium.com/anonymous-user-visitor-id-attributes/)について詳しく説明します。
+Customer Data Platform（CDP）を使用している場合、`visitorId` は訪問に関連付けられた匿名IDです。[Customer Data Platform（CDP）の匿名ID](https://docs.tealium.com/anonymous-user-visitor-id-attributes/)の詳細を確認してください。
 
 ### ユーザー識別子
 
 既知のユーザーを識別する場合は、永続データ保存にユーザー識別子属性を追加します。
 
-[CDPのユーザー識別子](https://docs.tealium.com/anonymous-user-visitor-id-attributes/)について詳しく説明します。
+[CDPのユーザー識別子](https://docs.tealium.com/anonymous-user-visitor-id-attributes/)の詳細を確認してください。
 
 
 
@@ -304,7 +304,7 @@ func setKnownVisitorId(_ id: String) {
 
 ### ログ
 
-[Android](https://docs.tealium.com/ja/platforms/android-kotlin/install/#log-level) または [iOS](https://docs.tealium.com/ja/platforms/ios-swift/install/#log-level) のロギングを開始します。
+[Android](https://docs.tealium.com/ja/platforms/android-kotlin/install/#log-level) または [iOS](https://docs.tealium.com/ja/platforms/ios-swift/install/#log-level) 向けのログ記録を開始します。
 
 
 
@@ -325,7 +325,7 @@ config.logLevel = .debug // or .info, .error, .fault, .silent
 
 ### トレース
 
-[Android](https://docs.tealium.com/ja/platforms/android-kotlin/track/#trace) または [iOS](https://docs.tealium.com/ja/platforms/ios-swift/track/#trace) で[トレース](https://docs.tealium.com/ja/platforms/getting-started-mobile/trace/)を開始します。
+[Android](https://docs.tealium.com/ja/platforms/android-kotlin/track/#trace) または [iOS](https://docs.tealium.com/ja/platforms/ios-swift/track/#trace) 向けの[トレース](https://docs.tealium.com/ja/platforms/getting-started-mobile/trace/)を開始します。
 
 
 
@@ -335,7 +335,7 @@ config.logLevel = .debug // or .info, .error, .fault, .silent
 Tealium["INSTANCE_NAME"]?.joinTrace("TRACE_ID")
 ```
 
-トレースから離脱するには、[leaveTrace()](https://docs.tealium.com/ja/platforms/android-kotlin/api/tealium/#leavetrace) メソッドを呼び出します。
+トレースから退出するには、[leaveTrace()](https://docs.tealium.com/ja/platforms/android-kotlin/api/tealium/#leavetrace) メソッドを呼び出します。
 
 ```kotlin
 Tealium["INSTANCE_NAME"]?.leaveTrace()
@@ -348,7 +348,7 @@ Tealium["INSTANCE_NAME"]?.leaveTrace()
 tealium?.joinTrace(id: "TRACE_ID")
 ```
 
-トレースから離脱するには、[leaveTrace()](https://docs.tealium.com/ja/platforms/ios-swift/api/tealium/#leavetrace) メソッドを呼び出します。
+トレースから退出するには、[leaveTrace()](https://docs.tealium.com/ja/platforms/ios-swift/api/tealium/#leavetrace) メソッドを呼び出します。
 
 ```swift
 tealium?.leaveTrace()
@@ -357,10 +357,10 @@ tealium?.leaveTrace()
 
 
 
-[モバイルトレースツール](https://docs.tealium.com/ja/platforms/getting-started-mobile/trace/#mobile-trace-tool)は、デバイスでスキャン可能なQRコードを提供することでトレース機能をエンリッチメントし、Tealium Mobile SDKから送信されるイベントをすばやく確認できるようにします。
+[モバイルトレースツール](https://docs.tealium.com/ja/platforms/getting-started-mobile/trace/#mobile-trace-tool)は、トレース機能にQRコードを追加します。デバイスでQRコードをスキャンすると、Tealium Mobile SDKからのイベントを表示できます。
 
 ### ライブイベント
 
-Event Streamingのライブイベント機能は、[モバイルインストールのトラブルシューティング](https://docs.tealium.com/ja/platforms/getting-started-mobile/troubleshooting/)を目的として、すべてのTealiumのお客様が利用できます。
+Event Streamingのライブイベント機能は、[モバイル実装のトラブルシューティング](https://docs.tealium.com/ja/platforms/getting-started-mobile/troubleshooting/)を行うすべてのTealiumユーザーが利用できます。
 
-[ライブイベント](https://docs.tealium.com/about-live-events/)の使用方法について詳しく説明します。
+[ライブイベント](https://docs.tealium.com/about-live-events/)の使用方法について詳しく確認してください。

@@ -1,5 +1,5 @@
 ---
-title: Quick Start Guide for Mobile
+title: Quick start guide for mobile
 url: https://docs.tealium.com/platforms/getting-started-mobile/quick-start/
 ---
 ## Install
@@ -23,7 +23,7 @@ To install Tealium for Android library with Maven:
       }
       ```
 
-2. In your project module's `build.gradle` file, add the following Maven dependency:
+1. In your project module's `build.gradle` file, add the following Maven dependency:
 
       ```ruby
       dependencies {
@@ -32,7 +32,7 @@ To install Tealium for Android library with Maven:
       ```
 
 <blockquote>
-Check for the latest releases on [Github](https://github.com/tealium/tealium-kotlin/releases) and replace 1.X.X with the latest release number.
+Check for the latest releases on [GitHub](https://github.com/tealium/tealium-kotlin/releases) and replace 1.X.X with the latest release number.
 </blockquote>
 
 
@@ -40,10 +40,10 @@ Check for the latest releases on [Github](https://github.com/tealium/tealium-kot
 
 To install Tealium for iOS library with Swift Package Manager:
 
-1. In your Xcode project, select **File > Swift Packages > Add Package Dependency**
-2. Enter the repository URL: `https://github.com/tealium/tealium-swift`
-3. Configure the version rules. Typically, **Up to next major** is recommended. If the current Tealium Swift library version does not appear in the list, then reset your Swift package cache.
-4. Select the modules to install and add the modules to each of your app targets in your Xcode project, under **Frameworks > Libraries & Embedded Content**
+1. In your Xcode project, select **File > Swift Packages > Add Package Dependency**.
+1. Enter the repository URL: `https://github.com/tealium/tealium-swift`.
+1. Configure the version rules. We recommend **Up to next major**. If the current Tealium Swift library version does not appear in the list, then reset your Swift package cache.
+1. Select the modules to install and add the modules to each of your app targets in your Xcode project, under **Frameworks > Libraries & Embedded Content**.
 
 
 
@@ -54,7 +54,7 @@ Get started with initializing Tealium for [Android](https://docs.tealium.com/pla
 
 
 
-To initialize Tealium, configure a [`TealiumConfig`](https://docs.tealium.com/platforms/android-kotlin/api/tealium-config/) instance and pass it into a [`Tealium`](https://docs.tealium.com/platforms/android-kotlin/api/tealium/) instance. It's recommended to initialize the Tealium Kotlin library in the app's global application class within the `onCreate()` method.
+To initialize Tealium, configure a [`TealiumConfig`](https://docs.tealium.com/platforms/android-kotlin/api/tealium-config/) instance and pass it into a [`Tealium`](https://docs.tealium.com/platforms/android-kotlin/api/tealium/) instance. We recommend initializing the Tealium Kotlin library in the app's global application class within the `onCreate()` method.
 
 
 <blockquote>
@@ -142,7 +142,7 @@ class TealiumHelper {
 
 
 <blockquote>
-Mobile Publish Settings are enabled by default, and must be disabled if you donâ€™t want to use them. Configure the Mobile Publish Settings in Tag Management, or disable them using `config.shouldUseRemotePublishSettings = false`.
+Mobile Publish Settings are enabled by default. Configure the Mobile Publish Settings in Tag Management, or disable them with `config.shouldUseRemotePublishSettings = false`.
 </blockquote>
 
 
@@ -153,9 +153,9 @@ Mobile Publish Settings are enabled by default, and must be disabled if you donâ
 
 Get started with tracking views and events for [Android](https://docs.tealium.com/platforms/android-kotlin/track/) or [iOS](https://docs.tealium.com/platforms/ios-swift/track/).
 
-### Track Views
+### Track views
 
-To track screen views, pass an instance of `TealiumView(viewName:dataLayer:)` to the `track()` method.  `TealiumView` is comprised of a view name, which appears in the data layer as `tealium_event`, and an optional data dictionary.
+To track screen views, pass an instance of `TealiumView(viewName:dataLayer:)` to the `track()` method.  `TealiumView` consists of a view name, which appears in the data layer as `tealium_event`, and an optional data dictionary.
 
 
 
@@ -176,9 +176,9 @@ tealium?.track(tealView)
 
 
 
-### Track Events
+### Track events
 
-To track non-view events, pass an instance of `TealiumEvent(eventName:dataLayer:)` to the `track()` method.  `TealiumEvent` is comprised of an event name, which appears in the data layer as `tealium_event`, and an optional data dictionary.
+To track non-view events, pass an instance of `TealiumEvent(eventName:dataLayer:)` to the `track()` method.  `TealiumEvent` consists of an event name, which appears in the data layer as `tealium_event`, and an optional data dictionary.
 
 
 
@@ -196,12 +196,12 @@ let tealEvent = TealiumEvent("user_login", dataLayer: ["customer_id": "123456789
 tealium?.track(tealEvent)
 ```
 
-The [`track()`](https://docs.tealium.com/platforms/ios-swift/api/tealium/#track) method tracks an event by accepting a `TealiumDispatch` of type `TealiumEvent`, which is comprised of an event name and an optional data dictionary.
+The [`track()`](https://docs.tealium.com/platforms/ios-swift/api/tealium/#track) method tracks an event by accepting a `TealiumDispatch` of type `TealiumEvent`, which consists of an event name and an optional data dictionary.
 
 
 
 
-## Data Layer
+## Data layer
 
 Get started managing common data layer values and the data provided by each module for [Android](https://docs.tealium.com/platforms/android-kotlin/data-layer/) or [iOS](https://docs.tealium.com/platforms/ios-swift/data-layer/).
 
@@ -214,14 +214,14 @@ To set a `String` value use the [putString()](https://docs.tealium.com/platforms
 tealium.dataLayer.putString("my_string", "my_string_value")
 ```
 
-Similarly for different data types, the method begins with `put`, such as [putInt()](https://docs.tealium.com/platforms/android-kotlin/api/data-layer/#putint) for integers and [putDoubleArray()](https://docs.tealium.com/platforms/android-kotlin/api/data-layer/#getdoublearray) for an array of floating-point numbers. Learn more about methods for different [data type](https://docs.tealium.com/platforms/android-kotlin/data-layer/#data-types).
+Similarly for different data types, the method begins with `put`, such as [putInt()](https://docs.tealium.com/platforms/android-kotlin/api/data-layer/#putint) for integers and [putDoubleArray()](https://docs.tealium.com/platforms/android-kotlin/api/data-layer/#putdoublearray) for an array of floating-point numbers. For more information, see [data types](https://docs.tealium.com/platforms/android-kotlin/data-layer/#data-types).
 
 To set a `String` value to expire after 1 day:  
 ```kotlin
 tealium.dataLayer.putString("my_string", "my_string_value", Expiry.afterTimeUnit(1, TimeUnit.DAYS))
 ```
 
-Learn more about the [expiration types](https://docs.tealium.com/platforms/android-kotlin/data-layer/#data-expiration).
+For more information, see [expiration types](https://docs.tealium.com/platforms/android-kotlin/data-layer/#data-expiration).
 
 
 To set a value of any type, use the [`add()`](https://docs.tealium.com/platforms/ios-swift/api/tealium-data-layer/#add) method:  
@@ -238,7 +238,7 @@ tealium?.dataLayer.add(key: "my_value", value: 123456, expiry: .afterCustom((.da
 
 
 
-## Identity Resolution
+## Identity resolution
 
 Learn how to use the Tealium anonymous ID and set your own user identifiers.
 
@@ -275,7 +275,7 @@ class TealiumHelper {
 
 If you are using Customer Data Platform (CDP), `visitorId` is the anonymous ID associated with the visitor. Learn more about [anonymous IDs in Customer Data Platform (CDP)](https://docs.tealium.com/anonymous-user-visitor-id-attributes/).
 
-### User Identifier
+### User identifier
 
 When you identify known users, add a user identifier attribute to the persistent data storage.
 
@@ -359,10 +359,10 @@ tealium?.leaveTrace()
 
 
 
-The [Mobile Trace Tool](https://docs.tealium.com/platforms/getting-started-mobile/trace/#mobile-trace-tool) enhances the trace feature by providing a QR code that is scannable by your device, enabling you to quickly view events coming from the Tealium Mobile SDKs.
+The [Mobile Trace Tool](https://docs.tealium.com/platforms/getting-started-mobile/trace/#mobile-trace-tool) adds a QR code to the trace feature. Scan the QR code with your device to view events from the Tealium Mobile SDKs.
 
 ### Live Events
 
-The Live Events feature in Event Streaming is available to all Tealium customers for the purpose of [toubleshooting mobile installations](https://docs.tealium.com/platforms/getting-started-mobile/troubleshooting/).
+The Live Events feature in Event Streaming is available to all Tealium customers for [troubleshooting mobile installations](https://docs.tealium.com/platforms/getting-started-mobile/troubleshooting/).
 
 Learn more about using [Live Events](https://docs.tealium.com/about-live-events/).

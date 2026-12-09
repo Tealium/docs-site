@@ -85,8 +85,8 @@ To create a segment in Kevel Ad Server, click **Create Ad Server Segment** and e
 | **Parameter** | **Description** |
 | --- | --- |
 | Segment Name | (Required) The name of the segment, from 1 to 200 characters. |
-| Segment Category | (Optional) The category of the segment in Kevel. |
-| Segment Description | (Optional) A description of the segment. |
+| Category | (Optional) The category of the segment in Kevel. |
+| Description | (Optional) A description of the segment. |
 
 Kevel allows more than one segment with the same name. Before you create a segment, check the segment drop-down list for an existing segment with that name.
 
@@ -98,8 +98,8 @@ To change the name, category, or description of an Ad Server segment, click **Up
 | --- | --- |
 | Segment | (Required) Select the segment to update. |
 | Segment Name | (Required) The new name of the segment, from 1 to 200 characters. |
-| Segment Category | (Optional) The new category of the segment. Leave blank to keep the current category. This task can't clear a category. |
-| Segment Description | (Optional) The new description of the segment. Leave blank to keep the current description. This task can't clear a description. |
+| Category | (Optional) The new category of the segment. Leave blank to keep the current category. This task can't clear a category. |
+| Description | (Optional) The new description of the segment. Leave blank to keep the current description. This task can't clear a description. |
 
 ### Delete an Ad Server segment
 
@@ -122,8 +122,8 @@ To create a segment in Kevel Audience, click **Create Kevel Audience Segment** a
 | **Parameter** | **Description** |
 | --- | --- |
 | Segment Name | (Required) The name of the segment. If a segment with the same name exists, Kevel returns an error. |
-| Segment Category | (Optional) The category of the segment in Kevel Audience. |
-| Segment Description | (Optional) A description of the segment. |
+| Category | (Optional) The category of the segment in Kevel Audience. |
+| Description | (Optional) A description of the segment. |
 | Static Segment | (Optional) Select this checkbox to mark the segment as static. A static segment has stable membership over time. Only static segments are available in Kevel Forecast. |
 
 Kevel Audience creates the segment in the region of the **Kevel Audience Region** setting and attaches it to the **Kevel - Native Segments** destination for your network.
@@ -145,7 +145,7 @@ Click **Continue** to configure the connector actions. Enter a name for the acti
 | Add Users to Kevel Audience Segment (Batched) | ✓ | ✓ |
 | Remove Users from Kevel Audience Segment (Batched) | ✓ | ✗ |
 
-The first nine actions in the table are Ad Server actions that write to Kevel UserDB. The last three are Kevel Audience actions. For the settings that each group requires, see [Configuration](#configuration).
+The first eight actions in the table are Ad Server actions that write to Kevel UserDB. The last two are Kevel Audience actions. For the settings that each group requires, see [Configuration](#configuration).
 
 The Ad Server actions identify the user by a user key, up to 1,024 characters. The connector removes leading and trailing spaces from the user key. The user key must match the user key that your site or app sends in Kevel ad decision requests. Otherwise, Kevel can't use the stored data when it selects an ad for the user.
 

@@ -42,6 +42,8 @@ The following Prism Kotlin modules are available as individual dependencies:
 * `prism-core` (required)
 * `prism-lifecycle`
 * `prism-context-api`
+* `prism-extensions`
+* `prism-js-transformer-rhino`
 
 The AppData, Collect, ConnectivityData, DeepLink, DeviceData, TimeData, and Trace modules are included in `prism-core`.
 
@@ -65,6 +67,8 @@ The following Prism Swift modules are available as individual dependencies:
 * `TealiumPrismCore` (required)
 * `TealiumPrismLifecycle`
 * `TealiumPrismContextAPI`
+* `TealiumPrismExtensions`
+* `TealiumPrismJavaScriptTransformer`
 
 The AppData, Collect, ConnectivityData, DeepLink, DeviceData, DataLayer, TimeData, and Trace modules are included in `TealiumPrismCore`.
 
@@ -92,6 +96,8 @@ cd ios && pod install
 Android requires no additional steps.
 
 
+
+To use extensions from your mobile profile, also install the Extensions module or the JavaScript Transformer module. For more information, see [Install transformer modules](https://docs.tealium.com/platforms/prism-mobile/transformations/#install-transformer-modules).
 
 For detailed installation instructions including CocoaPods, see [Install](https://docs.tealium.com/install/).
 

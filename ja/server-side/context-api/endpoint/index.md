@@ -1,60 +1,70 @@
 ---
-title: コンテキストAPIエンドポイント
-description: この記事では、コンテキストAPIエンドポイントについて説明します。
+title: Context API エンドポイント
+description: この記事では、Context API エンドポイントについて説明します。
 url: https://docs.tealium.com/ja/server-side/context-api/endpoint/
 ---
 
 <blockquote>
-このページのエンドポイントは、**Public**アクセスを持つエンジンに適用されます。認証が必要なエンジンの場合、デベロッパーポータルでコンテキストAPIを購読し、認証済みリクエストを行うためにそこにあるAPIリファレンスを使用してください。詳細については、[dev-portal-api-catalog](https://docs.tealium.com/dev-portal-api-catalog/)を参照してください。
+このページのエンドポイントは、アクセス構成が**公開**のエンジンに適用されます。認証が必要なエンジンの場合は、Developer Portal で Context API をサブスクライブし、そこにある API リファレンスを使用して認証済みリクエストを行ってください。詳細については、[dev-portal-api-catalog](https://docs.tealium.com/dev-portal-api-catalog/)を参照してください。
 </blockquote>
 
 
-## 動作原理
+## 仕組み
 
-コンテキストAPIエンジンは、あなたの地域、アカウント、およびプロファイルに対してユニークなエンドポイントを作成します。各エンジンは、各エンドポイントにユニークなエンジンIDを割り当てます。
+Context API エンジンは、リージョン、アカウント、プロファイルに固有のエンドポイントを作成します。各エンジンは、それぞれのエンドポイントに一意のエンジン ID を割り当てます。
 
-訪問のデータは、エンジンを有効にし、訪問がアクティブなセッションをログし、システムでイベントを生成した後に利用可能になります。訪問のデータをリクエストしても、彼らがまだアクティブなセッションをログしていない場合、APIはデータを返しません。
+エンジンを有効にし、訪問がアクティブなセッションを記録してシステム内でイベントを生成すると、その訪問のデータが利用可能になります。まだアクティブなセッションを記録していない訪問のデータをリクエストした場合、API はデータを返しません。
 
-訪問データを取得するには、[Advanced JavaScript Code Extension](https://docs.tealium.com/advanced-javascript-code-extension/)を構成して、コンテキストAPIエンドポイントにリクエストを行います。
+訪問データを取得するには、[Advanced JavaScript Code Extension](https://docs.tealium.com/advanced-javascript-code-extension/) を構成して、Context API エンドポイントにリクエストを送信します。
 
-## GETメソッド
+## GET メソッド
 
-GETメソッドを使用して、コンテキストAPIエンジンで指定したオーディエンス、バッジ、および属性データを取得します。
+GET メソッドを使用して、Context API エンジンで指定したオーディエンス、バッジ、属性のデータを取得します。
 
-### ティーリウム匿名訪問ID
+### Tealium 匿名訪問 ID
 
 ```bash
 GET  https://personalization-api.{REGION}.prod.tealiumapis.com/personalization/accounts/{ACCOUNT}/profiles/{PROFILE}/engines/{ENGINE_ID}/visitors/{IDENTIFIER}?suppressNotFound={SUPPRESS_NOT_FOUND}
 ```
 
-このコマンドは以下のパラメータを使用します：
+このコマンドでは、次のパラメータを使用します。
 
-| **パラメータ** |**タイプ**| **説明**|
+| **パラメータ** |**型**| **説明**|
 |---| ---| ---|
-|`identifier` |String<br>パスパラメータ| ティーリウムの匿名訪問IDです。|
-| `suppressNotFound`| Boolean<br>クエリパラメータ | 訪問が見つからない場合の返されるレスポンスタイプを決定します。デフォルトは `false` です。 <ul><li>`true` - HTTP 200コードと空のレスポンスボディを返します。</li><li>`false` - HTTP 404コードを返します。</li></ul>|
+|`identifier` |文字列<br>パスパラメータ| Tealium 匿名訪問 ID。|
+| `suppressNotFound`| ブール値<br>クエリパラメータ | 訪問が見つからない場合に返されるレスポンスの種類を決定します。デフォルトは `false` です。<ul><li>`true` - 空のレスポンス本文とともに HTTP 200 コードを返します。</li><li>`false` - HTTP 404 コードを返します。</li></ul>|
 
-### 訪問ID属性
+<a id="visitor-id-attribute"></a>
+
+### 属性値による検索
+
+このメソッドを使用して、訪問 ID 属性の値、またはエンジンの**セカンダリ訪問検索**構成で選択した文字列属性の値によって訪問を取得します。エンジン構成の詳細については、[セカンダリ訪問検索の構成](https://docs.tealium.com/context-api-manage-engines/#configure-a-secondary-visitor-lookup)を参照してください。
 
 ```bash
 GET  https://personalization-api.{REGION}.prod.tealiumapis.com/personalization/accounts/{ACCOUNT}/profiles/{PROFILE}/engines/{ENGINE_ID}?attributeId={attributeId}&attributeValue={attributeValue}&suppressNotFound={SUPPRESS_NOT_FOUND}
 ```
 
-このコマンドは以下のパラメータを使用します：
+このコマンドでは、次のパラメータを使用します。
 
-| **パラメータ** |**タイプ**| **説明**|
+| **パラメータ** |**型**| **説明**|
 |---| ---| ---|
-|`attributeId` |String<br>クエリパラメータ| アカウントからの[訪問ID属性](https://docs.tealium.com/visitor-id-attribute/)を表す数値UIDです。|
-|`attributeValue`|String<br>クエリパラメータ | 検索する値です。特殊文字を含む値はURLエンコードする必要があります。 |
-| `suppressNotFound`| Boolean<br>クエリパラメータ | 訪問が見つからない場合の返されるレスポンスタイプを決定します。デフォルトは `false` です。 <ul><li>`true` - HTTP 200コードと空のレスポンスボディを返します。</li><li>`false` - HTTP 404コードを返します。</li></ul>|
+|`attributeId` |文字列<br>クエリパラメータ| アカウントの検索属性に割り当てられた数値 UID。検索属性は、[訪問 ID 属性](https://docs.tealium.com/visitor-id-attribute/)、またはエンジンの**文字列属性**ドロップダウンで選択した訪問スコープの文字列属性です。検索属性をエンジンのレスポンスペイロードに含める必要はありません。|
+|`attributeValue`|文字列<br>クエリパラメータ | 検索する値。特殊文字を含む値は URL エンコードする必要があります。|
+| `suppressNotFound`| ブール値<br>クエリパラメータ | 訪問が見つからない場合に返されるレスポンスの種類を決定します。デフォルトは `false` です。<ul><li>`true` - 空のレスポンス本文とともに HTTP 200 コードを返します。</li><li>`false` - HTTP 404 コードを返します。</li></ul>|
 
-匿名ID、ユーザー識別子、および訪問ID属性についての詳細は、[Anonymous IDs, user identifiers, and visitor ID attributes](https://docs.tealium.com/anonymous-user-visitor-id-attributes/)を参照してください。
+検索では、1 人の訪問のエンジンペイロードが返されます。複数の訪問が同じ属性値を共有している場合は、直近にエンジンへ書き込まれた訪問が返されます。
+
+文字列属性によって訪問プロファイルがステッチされることはありません。同じ値を共有していても、一致する訪問が単一のプロファイルに統合されることはありません。
+
+訪問の属性値が変更された場合でも、同じ値を持つ別の訪問がエンジンに書き込まれるまでは、古い値による検索でその訪問が引き続き返されます。レスポンスには、変更前に取得されたペイロードが含まれます。たとえば、電話番号が再割り当てされた後、新しい所有者が同じ番号でエンジンに書き込まれるまでは、以前の所有者のペイロードが返されます。
+
+匿名 ID とセカンダリ訪問 ID の詳細については、[匿名 ID、ユーザー識別子、訪問 ID 属性](https://docs.tealium.com/anonymous-user-visitor-id-attributes/)を参照してください。
 
 ## オブジェクト
 
-コンテキストAPIは、エンジン構成で指定したオーディエンス、バッジ、および属性フィールドを含むJSONオブジェクトとして訪問データを返します。
+Context API は、エンジン構成で指定したオーディエンス、バッジ、属性のフィールドを含む JSON オブジェクトとして訪問データを返します。
 
-次の表は、コンテキストAPIがサポートするデータタイプをまとめたものです：
+次の表は、Context API でサポートされているデータ型をまとめたものです。
 
 * バッジ
 * ブール値
@@ -62,13 +72,13 @@ GET  https://personalization-api.{REGION}.prod.tealiumapis.com/personalization/a
 * 数値
 * 文字列
 
-PIIとしてマークされた属性はサポートされていません。
+PII としてマークされた属性はサポートされていません。
 
-オーディエンスと訪問属性は、UIDまたは名前で返されるように構成できます。次のボディ例を参照してください：
+次の本文例に示すように、オーディエンスと訪問属性を UID または名前で返すように構成できます。
 
 ### 名前の例
 
-次の例は、属性の名前を使用した典型的なJSONペイロードを示しています：
+次の例は、属性名を使用する一般的な JSON ペイロードを示しています。
 
 ```json
 {
@@ -94,9 +104,9 @@ PIIとしてマークされた属性はサポートされていません。
 
 ```
 
-### UIDの例
+### UID の例
 
-次の例は、属性のUIDを使用した典型的なJSONペイロードを示しています：
+次の例は、属性の UID を使用する一般的な JSON ペイロードを示しています。
 
 ```json
 {
@@ -123,21 +133,21 @@ PIIとしてマークされた属性はサポートされていません。
 
 ## ヘッダー
 
-コンテキストAPIリクエストには次のHTTPヘッダーが必要です：
+Context API リクエストには、次の HTTP ヘッダーが必要です。
 
-* **Referer** - ドメイン許可リストと比較される値です。リファラーと許可リストが一致しない場合、リクエストは拒否されます。
+* **Referer** - ドメイン許可リストと比較される値。リファラーと許可リストが一致しない場合、リクエストは拒否されます。
   * 例：`https://www.example.com/`
-* **Origin** - JavaScriptからAPIを呼び出す際にCORSエラーを処理するために使用される値です。
+* **Origin** - JavaScript から API を呼び出す際の CORS エラーに対処するために使用される値。
   * 例：`https://www.example.com/`
 
 ### エラーメッセージ
 
-このエンドポイントの潜在的なエラーメッセージ：
+このエンドポイントで発生する可能性のあるエラーメッセージは次のとおりです。
 
 |**ステータスコード**|**説明**|
 |---|---|
-|200 |ステータスOK。リクエストは成功しました。|
+|200 |ステータス OK。リクエストは成功しました。|
 |400 |不正なリクエストです。|
-|401 |エンジンは認証を必要とします。デベロッパーポータルでコンテキストAPIを購読し、`Authorization`ヘッダーにベアラートークンを含めてください。詳細については、[dev-portal-subscriptions](https://docs.tealium.com/dev-portal-subscriptions/)を参照してください。|
-|403 |コンテキストAPIエンジンが有効になっていません。|
-|404 |見つかりません。ティーリウムの訪問IDにはデータベースにデータが保存されていません。|
+|401 |エンジンには認証が必要です。Developer Portal で Context API をサブスクライブし、`Authorization` ヘッダーにベアラートークンを含めてください。詳細については、[dev-portal-subscriptions](https://docs.tealium.com/dev-portal-subscriptions/)を参照してください。|
+|403 |Context API エンジンが有効になっていません。|
+|404 |見つかりません。Tealium 訪問 ID のデータはデータベースに保存されていません。|
