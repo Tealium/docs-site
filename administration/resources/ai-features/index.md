@@ -7,85 +7,66 @@ url: https://docs.tealium.com/administration/resources/ai-features/
 
 Tealium AI features are designed to enhance your experience by providing intelligent assistance within the product interface. These features are released independently, allowing for incremental updates and improvements.
 
-Access to AI features is managed at the account level and the profile level to allow flexible control over how AI functionality is used within your organization.
+An account admin controls which AI features are available and which profiles can use each one from AI Settings.
 
-## Settings
+## AI Settings
 
-AI settings are controlled at the account level to determine which AI features are available and at the profile level where you enable or disable those features.
+Use AI Settings to manage AI features for the account. When a feature is on, the admin selects the profiles that can use it. When a feature is off, the feature is unavailable in all profiles. AI Settings stages changes until the admin clicks **Save**.
 
 ### Requirements
 
-Access to Tealium AI settings requires the following:
+Access to AI Settings requires the following:
 
 * Account admin role
 
-### Account-level settings
+### Access AI Settings
 
-Account-level settings determine whether AI functionality is enabled for the account and which features can be managed at the profile level. These settings let you control which AI features can be used across all profiles.
+To open AI Settings, click your initials in the upper-right corner and select **AI Settings**.
 
-There are two types of account-level settings: global AI functionality and individual AI features.
+### Manage an AI feature
 
-**Global AI Functionality**
+To turn an AI feature on and select the profiles that can use it:
 
-The global AI setting controls whether AI features are available for the account and all profiles.
+1. Open **AI Settings**.
+1. Set the toggle for the feature to **On**. The **Assign to Profiles** slideout opens.
+1. Select the profiles that can use the feature. To narrow the list, use the search box. To select every eligible profile, select the checkbox in the column header.
+1. Click **Done** to stage the selection.
+1. Click **Save** to apply all staged changes to the account.
 
-* **Enabled**: Enables AI functionality for the account and activates the AI feature toggles.
-* **Disabled**: Disables AI functionality for the account and all profiles and deactivates the AI feature toggles.
+To turn a feature off, set the toggle to **Off** and click **Save**. Turning a feature off makes it unavailable in all profiles. Turning the feature back on restores the previous profile selection.
 
-**Individual AI Features**
+Only eligible profile types appear in the profile picker for each feature. For example, AI Enrichments is only available for server-side profiles.
 
-The individual feature setting controls whether that feature is allowed to be enabled at the profile level.
+### Edit assigned profiles
 
-* **Enabled**: Allows the feature to be turned on or off at the profile level.
-* **Disabled**: Deactivates the feature for all profiles, preventing it from being managed at the profile level.
+To edit the profiles assigned to a feature:
 
-### Profile-level settings
+1. Open **AI Settings**.
+1. Next to the feature, click the profile selector (shown as **N profiles enabled**). The **Assign to Profiles** slideout opens.
+1. Update your selection.
+1. Click **Done**, then click **Save**.
 
-Profile-level settings control which AI features are active within a specific profile.
+### View AI Settings as a non-admin
 
-To enable or disable a feature at the profile level, it must first be enabled at the account level. By default, AI features are disabled at the profile level.
+Non-admin users can open AI Settings to see which AI features are available in the current profile. The page is read-only and displays this message: `AI features available in the profile you're working in. Contact an Account Admin to request changes.`
 
-**Individual AI Features**
-
-* **Enabled**: Turns on the feature for all users in the profile.
-* **Disabled**: Turns off the feature for all users in the profile.
+To change which features are available in a profile, contact an account admin.
 
 ## Features
 
-Tealium AI features include the following:
+Tealium AI features include the following.
 
-### AI recommendations
 
-AI recommendations analyzes your attributes and visitor data to suggest audiences to create. It applies an industry-specific knowledge base to generate each recommendation. Each recommendation includes suggested conditions, an explanation of why the audience was recommended, next best actions, and an estimated audience size.
+<blockquote>
+You may not see all features in AI Settings. Some features are only available to select customers. If you are interested in a feature that is not available in your account, [contact support](https://docs.tealium.com/support/).
+</blockquote>
 
-When this feature is enabled at the account level, you can turn it on or off in each profile.
 
-![](https://docs.tealium.com/images/server-side/audiences/ai-recommendations-tab.png)
+### AI Assistant - Knowledge Base
 
-For more information, see [AI audience recommendations](https://docs.tealium.com/ai-audience-recommendations/).
+The AI Assistant answers questions about how to configure and use Tealium products based on official documentation. The AI Assistant is available for tag management profiles. For server-side profiles, the AI Assistant is available only when Tealium Studio is not turned on.
 
-### AI Note Generation
-
-The AI Note Generation feature (also known as NoteGen Agent) automatically generates clear, contextually relevant notes for supported configuration components, such as Tag Management variables and Customer Data Platform (CDP) audiences. This makes it easier for users to quickly understand a component's configuration and purpose.
-
-![](https://docs.tealium.com/images/administration/notegen.png)
-
-Click **AI Note** below the **Notes** field to generate a note for the selected configuration component.
-
-![](https://docs.tealium.com/images/administration/notegen-accept.png)
-
-Click **Accept** to use that note.
-
-AI Note Generation is currently available for the following configuration components:
-
-* Tag Management variables
-* CDP audiences
-
-AI Note Generation for additional configuration components will be added in the future.
-
-### Tealium AI Assistant
-
-The Tealium AI Assistant provides answers to questions about configuring and using Tealium. In addition to general queries, the AI Assistant includes preconfigured buttons for advanced tasks:
+In addition to general queries, the AI Assistant includes preconfigured buttons for advanced tasks:
 
 * **Latest Profile Version Summary**: Provides a summary of configuration changes made to the profile in the latest published version. Works for both client-side and server-side profiles.
 * **Find an Attribute**: Assists in locating server-side attributes based on natural language searches. For example, to find any attributes that use rolling sum enrichments or any attributes referenced by badges.
@@ -112,21 +93,104 @@ The following example shows an expanded **Sources** link at the end of the respo
 
 ![](https://docs.tealium.com/images/administration/ai-assistant-sources-link.png)
 
-### Functions AI Assistant
+### Productivity Agents
 
-The functions writer is a context-aware AI assistant built into the functions code editor. It generates JavaScript code, trigger rules, and test payloads for any function type based on plain-language descriptions. When this feature is enabled at the account level, you can turn it on or off in each profile.
 
-For more information, see [Functions writer AI assistant](https://docs.tealium.com/functions-writer/).
+<blockquote>
+Productivity Agents is only available to select customers. If you are interested in trying this feature, [contact support](https://docs.tealium.com/support/).
+</blockquote>
+
+
+Productivity Agents is a collection of AI writing assistants that help you work faster in Tealium. Turning Productivity Agents on makes all agents in the collection available in the selected profiles. An account admin selects which profiles can use Productivity Agents in AI Settings.
+
+The collection includes the following agents:
+
+#### Functions AI assistant
+
+The functions writer is a context-aware AI assistant built into the functions code editor. It generates JavaScript code, trigger rules, and test payloads for any function type based on plain-language descriptions.
+
+The functions writer is part of Productivity Agents. For more information, see [Functions writer AI assistant](https://docs.tealium.com/functions-writer/).
 
 ![](https://docs.tealium.com/images/server-side/functions-ai-assistant.png)
 
-### SQL writer
+#### AI Note Generation
 
-The SQL writer AI assistant generates SQL queries from natural language prompts against specified cloud data source tables, views, schemas, or databases. When this feature is enabled at the account level, you can turn it on or off in each profile.
+The AI Note Generation feature (also known as NoteGen Agent, Note Generator) generates note suggestions for supported configuration components, such as Tag Management variables and Customer Data Platform (CDP) audiences. The user clicks **AI Note** to generate a suggested note for the selected component.
 
-This assistant is available in the advanced query configuration when creating or editing a cloud data source. For more information, see [Manage a cloud data source](https://docs.tealium.com/manage-cloud-data-source/#sql-writer).
+![](https://docs.tealium.com/images/administration/notegen.png)
+
+Click **AI Note** below the **Notes** field to generate a note for the selected configuration component.
+
+![](https://docs.tealium.com/images/administration/notegen-accept.png)
+
+Click **Accept** to use that note.
+
+AI Note Generation is currently available for the following configuration components:
+
+* Tag Management variables
+* CDP audiences
+
+AI Note Generation for additional configuration components will be added in the future.
+
+#### SQL writer
+
+The SQL writer AI assistant generates SQL queries from plain-language prompts against cloud data source tables, views, schemas, or databases.
+
+The SQL writer is available in the advanced query configuration when creating or editing a cloud data source and is part of Productivity Agents. For more information, see [Manage a cloud data source](https://docs.tealium.com/manage-cloud-data-source/#sql-writer).
 
 ![](https://docs.tealium.com/images/administration/sql-writer-ai-assistant.png)
+
+### Tealium Studio
+
+
+<blockquote>
+Tealium Studio is only available by request. If you are interested in trying this feature, [contact support](https://docs.tealium.com/support/).
+</blockquote>
+
+
+Tealium Studio is a conversational AI interface for exploring and understanding the objects in your server-side profiles. An account admin grants additional access through Platform Permissions.
+
+For more information, see [Studio](https://docs.tealium.com/ai-studio/).
+
+### Tealium Configuration MCP
+
+
+<blockquote>
+Tealium Configuration MCP is only available to select customers. If you are interested in trying this feature, [contact support](https://docs.tealium.com/support/).
+</blockquote>
+
+
+Tealium Configuration MCP allows external AI agents to access and interact with your server-side profile through the Model Context Protocol (MCP). Tealium Configuration MCP is available for server-side profiles.
+
+For more information, see [About Tealium Configuration MCP](https://docs.tealium.com/about-config-mcp/).
+
+### AI Enrichments
+
+
+<blockquote>
+AI Enrichments is only available to select customers. If you are interested in trying this feature, [contact support](https://docs.tealium.com/support/).
+</blockquote>
+
+
+AI Enrichments applies AI processing to visitor and event data and routes AI-generated attributes back into the data pipeline. AI Enrichments is available for server-side profiles.
+
+For more information, see [AI enrichments](https://docs.tealium.com/ai-enrichments/).
+
+### AI recommendations
+
+
+<blockquote>
+AI recommendations is only available to select customers. If you are interested in trying this feature, [contact support](https://docs.tealium.com/support/).
+</blockquote>
+
+
+AI recommendations analyzes your attributes and visitor data to suggest audiences to create. It applies an industry-specific knowledge base to generate each recommendation. Each recommendation includes suggested conditions, an explanation of why the audience was recommended, next best actions, and an estimated audience size.
+
+An account admin selects which profiles can use AI recommendations in AI Settings.
+
+![](https://docs.tealium.com/images/server-side/audiences/ai-recommendations-tab.png)
+
+For more information, see [AI audience recommendations](https://docs.tealium.com/ai-audience-recommendations/).
 
 ----
 

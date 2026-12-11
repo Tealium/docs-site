@@ -20,7 +20,7 @@ Attributes marked as **Restricted Data** are never sent to the AI.
 This feature requires the following:
 
 * An active server-side profile.
-* **AI Recommendations** enabled at both the account and profile levels in **AI Settings** by an account admin. For more information, see [Tealium AI features](https://docs.tealium.com/ai-features/).
+* **AI Recommendations** turned on in **AI Settings** by an account admin, with the profile selected. For more information, see [Tealium AI features](https://docs.tealium.com/ai-features/).
 
 To access **AI Settings**, click your profile icon and select **AI Settings**.
 

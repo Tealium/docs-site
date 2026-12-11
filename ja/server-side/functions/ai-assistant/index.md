@@ -1,129 +1,129 @@
 ---
-title: 関数ライターAIアシスタント
-description: 関数ライターAIアシスタントを使用して、データ変換、イベント、および訪問関数のJavaScriptコードを生成、編集、デバッグします。
+title: Functions ライター AI アシスタント
+description: Functions ライター AI アシスタントを使用して、データ変換関数、イベント関数、訪問関数の JavaScript コードを生成、編集、デバッグします。
 url: https://docs.tealium.com/ja/server-side/functions/ai-assistant/
 ---
-関数ライターは、関数コードエディター専用に構築されたAIアシスタントの機能です。
+Functions ライターは、関数コードエディター専用に構築された AI アシスタントの機能です。
 
-関数AIアシスタントは以下のことができます：
+Functions AI アシスタントでは、次のことができます。
 
-* 関数コードの作成と編集。
-* テストペイロードの生成。
-* 既存の関数コードのデバッグと説明。
-* パフォーマンス、個人識別情報（PII）の取り扱い、エラー処理に関するベストプラクティスのアドバイス。
+* 関数コードを作成および編集する。
+* テストペイロードを生成する。
+* 既存の関数コードをデバッグし、説明する。
+* パフォーマンス、個人を特定できる情報（PII）の処理、エラー処理に関するベストプラクティスを提案する。
 
-AIアシスタントを開くには、関数コードエディターで**AIに尋ねる**をクリックします。
+AI アシスタントを開くには、関数コードエディターで **AI に質問**をクリックします。
 
 ![](https://docs.tealium.com/images/server-side/functions-ai-assistant.png)
 
 ## 要件
 
-この機能には以下が必要です：
+この機能を使用するには、次の要件を満たす必要があります。
 
-* アカウント管理者はアカウントレベルとプロファイルレベルで**関数AIアシスタント**を有効にする必要があります。詳細については、[Tealium AI機能](https://docs.tealium.com/ai-features/)を参照してください。
+* アカウント管理者が **AI 構成**で **Productivity Agents** を有効にし、使用可能にするプロファイルを選択する必要があります。Functions ライターは Productivity Agents の一部です。詳細については、[Tealium AI の機能](https://docs.tealium.com/ai-features/)を参照してください。
 
-## 動作原理
+## 仕組み
 
-関数AIアシスタントは、現在開いている関数について専用のチャットセッションを提供します。AIアシスタントを開き、簡単な英語で必要なことを説明します。関数AIアシスタントは応答し、現在の関数のためのJavaScriptコード、トリガールール、またはテストペイロードを生成します。
+Functions AI アシスタントは、現在開いている関数専用のチャットセッションを提供します。AI アシスタントを開き、必要な内容を平易な英語で説明します。Functions AI アシスタントは、現在の関数に対応する JavaScript コード、トリガールール、またはテストペイロードを生成して応答します。
 
-AIアシスタントは、関数構成を変更する前に常にそのアクションを確認します。
+AI アシスタントは、関数の構成を変更する前に、必ず操作の確認を求めます。
 
 ![](https://docs.tealium.com/images/server-side/functions-ai-assistant-response.png)
 
 ### セッションコンテキスト
 
-AIアシスタントは自動的に現在の関数のコンテキストを含みます。このコンテキストには、関数コード、アクティブなトリガールール、テストペイロード、アカウントおよびプロファイルの詳細、および定義された属性が含まれます。関数が開いている間、AIアシスタントはチャットウィンドウを閉じて再度開いてもコンテキストを維持します。
+AI アシスタントには、現在の関数のコンテキストが自動的に含まれます。このコンテキストには、関数コード、有効なトリガールール、テストペイロード、アカウントとプロファイルの詳細、および定義済み属性が含まれます。関数が開いている間は、チャットウィンドウを閉じて再度開いた場合でも、AI アシスタントによってコンテキストが維持されます。
 
-セッションは30分間の非活動後、または関数ウィンドウを閉じると期限切れになります。開いた各関数は新しいAIチャットセッションを開始します。
+セッションは、操作がない状態が 30 分間続いた場合、または関数ウィンドウを閉じた場合に期限切れになります。関数を開くたびに、新しい AI チャットセッションが開始されます。
 
 ### データ変換関数
 
-AIアシスタントはアクティブなランタイムを読み取り、それに応じてコードを生成します。データ変換関数が開いている場合、以下の制約が適用されます：
+AI アシスタントは、有効なランタイムを読み取り、それに応じてコードを生成します。データ変換関数を開いている場合は、次の制約が適用されます。
 
-* AIアシスタントは同期コードのみを生成します。`fetch`、`async`、`await`、Promises、およびネットワークI/Oの呼び出しは除外されます。
-* 生成されたコードは`event.data.udo`を直接変更し、`event`を再割り当てしません。
-* 生成されたコードは`tealium_`プレフィックスの属性に書き込むことはできません。
+* AI アシスタントは同期コードのみを生成します。`fetch`、`async`、`await`、Promise、およびネットワーク I/O の呼び出しは除外されます。
+* 生成されたコードは `event.data.udo` を直接変更し、`event` を再代入しません。
+* 生成されたコードは、`tealium_` プレフィックスを持つ属性に書き込むことができません。
 
 詳細については、[データ変換関数について](https://docs.tealium.com/about-data-transformation-functions/)を参照してください。
 
-### イベントと訪問関数
+### イベント関数と訪問関数
 
-イベントと訪問関数は、非同期操作と外部HTTP呼び出しをサポートするランタイムで実行されます。イベントまたは訪問関数が開いている場合、AIアシスタントは次のようなコードを生成できます：
+イベント関数と訪問関数は、非同期操作と外部 HTTP 呼び出しをサポートするランタイムで実行されます。イベント関数または訪問関数を開いている場合、AI アシスタントは次の処理を行うコードを生成できます。
 
-* 外部HTTP呼び出しを行う。
-* `helper.getAuth()`を使用して保存された認証情報にアクセスする。
-* `track()`を使用してイベントを再送信する。
+* 外部 HTTP 呼び出しを行う。
+* `helper.getAuth()` を使用して、保存されている認証資格情報にアクセスする。
+* `track()` を使用してイベントを再送信する。
 
-詳細については、[イベントと訪問関数](https://docs.tealium.com/event-visitor-functions-v3/)を参照してください。
+詳細については、[イベント関数と訪問関数](https://docs.tealium.com/event-visitor-functions-v3/)を参照してください。
 
-## 関数AIアシスタントの使用方法
+## Functions AI アシスタントを使用する
 
-関数AIアシスタントを使用するには：
+Functions AI アシスタントを使用するには、次の手順に従います。
 
 1. **サーバーサイド > 関数**に移動します。
-1. 関数を開くか、新しく作成します。
-1. コードエディターで**AIに尋ねる**をクリックしてAIアシスタントパネルを開きます。
-1. 関数に何をさせたいか、または関数についての質問を説明します。説明が具体的であればあるほど、結果は正確になります。例については、[例のプロンプト](#example-prompts)を参照してください。
-1. 応答を確認し、変更を適用するか、調整を続けるためにチャットを続けます。
+1. 関数を開くか、新しい関数を作成します。
+1. コードエディターで **AI に質問**をクリックし、AI アシスタントパネルを開きます。
+1. 関数に実行させる処理を説明するか、関数について質問します。説明が具体的であるほど、結果の精度が高くなります。例については、[プロンプトの例](#example-prompts)を参照してください。
+1. 応答を確認して変更を適用するか、チャットを続けて調整します。
 
-### 変更の適用
+### 変更を適用する
 
-AIアシスタントがコードまたはテストペイロードを生成すると、現在の関数またはペイロードを生成されたものに置き換えることを確認するボタンが表示されます。
+AI アシスタントがコードまたはテストペイロードを生成すると、現在の関数またはペイロードを生成された内容で置き換えることを確認するボタンが表示されます。
 
-**このコードを関数で使用する**または**このテストペイロードを使用する**をクリックして、すべての既存のコードまたはテストペイロードを置き換えます。
+**このコードを関数で使用**または**このテストペイロードを使用**をクリックすると、既存のコードまたはテストペイロードがすべて置き換えられます。
 
-## 例のプロンプト
+## プロンプトの例
 
-以下の例は、各関数タイプのためのタスクを説明する方法を示しています。
+次の例は、関数タイプごとにタスクを説明する方法を示しています。
 
 **データ変換関数**
 
 ```wrap
-customer_emailフィールドの空白をトリムし、小文字に変換します。
+Trim whitespace and lowercase the customer_email field.
 ```
 
 ```wrap
-customer_emailをSHA-256でハッシュし、結果をcustomer_email_hashedに保存します。ハッシュする前にメールを小文字にします。元のフィールドは保持します。
+Hash customer_email with SHA-256 and store the result in customer_email_hashed. Lowercase the email before hashing. Keep the original field.
 ```
 
 ```wrap
-order_totalが500より大きい場合はcustomer_segmentをhigh_valueに構成し、それ以外の場合はstandardに構成します。
+Set customer_segment to high_value if order_total is greater than 500, otherwise set it to standard.
 ```
 
-**イベントと訪問関数**
+**イベント関数と訪問関数**
 
 ```wrap
-tealium_eventがpurchaseに等しい場合、event.data.udoからorder_id、order_total、customer_emailをhttps://api.example.com/ordersにJSONとしてPOSTします。認証キー「orders_token」からBearerトークンを使用します。order_idが欠けている場合は呼び出しをスキップします。
+When tealium_event equals purchase, POST order_id, order_total, and customer_email from event.data.udo to https://api.example.com/orders as JSON. Use a Bearer token from auth key "orders_token". Skip the call if order_id is missing.
 ```
 
 ```wrap
-event.data.udoからcustomer_idを使用して、認証キー「crm_token」からBearerトークンを使用してGET https://api.example.com/customers/{customer_id}を呼び出します。応答からloyalty_tierを抽出し、元のtealium_eventと一緒にtrack()で再トラックします。
+Using customer_id from event.data.udo, call GET https://api.example.com/customers/{customer_id} with a Bearer token from auth key "crm_token". Extract loyalty_tier from the response and re-track it with track() alongside the original tealium_event.
 ```
 
 **テストペイロード**
 
 ```wrap
-2つの製品を含む購入イベントのテストペイロードを生成します。
+Generate a test payload for a purchase event with two products.
 ```
 
 ```wrap
-customer_emailが欠けているテストペイロードを作成し、nullガードをテストします。
+Create a test payload where customer_email is missing, to test the null guard.
 ```
 
 ```wrap
-作成したばかりのトリガールールを満たすテストペイロードをください。
+Give me a test payload that satisfies the trigger rule you just created.
 ```
 
-**既存のコードのデバッグと説明**
+**既存コードのデバッグと説明**
 
 ```wrap
-現在のコードをレビューし、まだ対処していないエッジケースを特定してください。
+Review my current code and identify any edge cases I have not handled.
 ```
 
 ```wrap
-現在のトリガールールがどのように機能するか説明してください。
+Explain how my current trigger rule works.
 ```
 
-## 制限レート
+## レート制限
 
-Tealiumはアカウントレベルで複数のAI機能を横断してトークン使用を追跡します。アカウントレベルの制限を超えると、制限がリセットされるまでAI機能を使用できません。制限に達したとき、AIアシスタントはリセット時間を表示します。
+Tealium は、複数の AI 機能にわたるトークン使用量をアカウントレベルで追跡します。アカウントレベルの上限を超えた場合、上限がリセットされるまで AI 機能を使用できません。上限に達すると、AI アシスタントにリセット時刻が表示されます。

@@ -13,13 +13,14 @@ Setting up Tealium Configuration MCP involves steps for both admins and end user
 
 ## Step 1: Enable Tealium Configuration MCP in Tealium AI Settings (admin)
 
-Enable Tealium Configuration MCP at both the account level and the profile level in the Tealium UI.
+Turn on Tealium Configuration MCP in AI Settings and select the server-side profiles where it should be available.
 
 1. In Tealium, click your initials in the upper-right corner and click **AI Settings**.
-1. Set the **MCP Server** toggle to **On** for the account.
-1. Switch to each profile where you want to enable Tealium Configuration MCP and repeat: set the **MCP Server** toggle to **On** at the profile level.
+1. Set the **Tealium Configuration MCP** toggle to **On**.
+1. Next to **Tealium Configuration MCP**, click the profile selector and select the server-side profiles where Tealium Configuration MCP should be available.
+1. Click **Done**, then click **Save**.
 
-You can disable Tealium Configuration MCP for a specific profile at any time by returning to AI Settings and setting the toggle to **Off**.
+To stop using Tealium Configuration MCP for a profile, open AI Settings, click the profile selector, clear the profile, and save.
 
 ![](https://docs.tealium.com/images/server-side/config-mcp-setup-ai-settings-toggle.png)
 
@@ -190,7 +191,7 @@ Complete the Tealium sign-in challenge to activate the Tealium Configuration MCP
 
 If you see an error such as "Your account was authorized, but Tealium MCP Early Access returned an error when connecting," verify the following in the Tealium UI before contacting support:
 
-* The **MCP Server** toggle is set to **On** for both the account and the profile in AI Settings.
+* **Tealium Configuration MCP** is turned on in AI Settings and the profile is selected.
 * Your user permissions are configured correctly for Tealium Configuration MCP access (see [Step 2](#step-2-enable-tealium-configuration-mcp-access-delegation-admin)).
 * You have selected a default account and profile under **Edit/View User Settings** (see [Step 3](#step-3-select-a-profile-in-user-preferences-user)).
 

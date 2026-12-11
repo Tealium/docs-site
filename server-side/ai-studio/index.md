@@ -40,14 +40,14 @@ For instructions on enabling AI features, see [Tealium AI Features](https://docs
 
 ## Enable Studio
 
-An account admin must enable Studio at the account-level and profile-level before users in the account can access it.
+An account admin must turn on Studio and select the server-side profiles where it should be available before users can access it.
 
 To enable Studio:
 
 1. In Tealium Classic, open **AI Settings**.
-1. Turn on the **Tealium Studio** setting at the account level.
-1. Turn on the **Tealium Studio** setting for each server-side profile where it should be available.
-1. Save the settings.
+1. Set the **Tealium Studio** toggle to **On**.
+1. Next to **Tealium Studio**, click the profile selector and select the server-side profiles where Studio should be available.
+1. Click **Done**, then click **Save**.
 1. Assign users access through platform permissions, or confirm their existing profile role if your organization uses legacy permissions.
 
 ## Assign user permissions

@@ -20,7 +20,7 @@ To open the AI assistant, click **Ask AI** in the functions code editor.
 
 This feature requires the following:
 
-* An account admin must enable the **Functions AI assistant** at the account level and profile level in **AI Settings**. For more information, see [Tealium AI features](https://docs.tealium.com/ai-features/).
+* An account admin must turn on **Productivity Agents** in **AI Settings** and select the profiles where it should be available. The functions writer is part of Productivity Agents. For more information, see [Tealium AI features](https://docs.tealium.com/ai-features/).
 
 ## How it works
 
